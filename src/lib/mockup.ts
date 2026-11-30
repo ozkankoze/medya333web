@@ -34,6 +34,7 @@ const ORAN: Record<string, Oran> = {
   // "Bir dilimin anatomisi" bölümü kaydırdıkça kuruluyor: yufka uçuşuyor,
   // fıstık dökülüyor, şerbet iniyor. O kareler de görselin içinde.
   gaziefendibaklava: { d: 6.188, m: 12.983 },
+  koseisguvenligi: { d: 3.301, m: 7.692 },
 };
 
 const VARSAYILAN: Oran = { d: 2.6, m: 6.0 };

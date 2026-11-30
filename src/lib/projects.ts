@@ -237,6 +237,20 @@ export const seedProjects: Project[] = [
     sort_order: 16,
     published: true,
   },
+  {
+    id: -17,
+    title: "Köse İş Güvenliği",
+    url: "https://www.koseisguvenligi.com/",
+    category: "E-Ticaret",
+    description:
+      "EKED / LOTO kilitleme ve etiketleme ekipmanları için 185 ürünlük katalog. Ürün koduyla arama, enerji kaynağına göre kategoriler, adet girişiyle teklif sepeti ve WhatsApp'tan tek dokunuşla teklif akışı.",
+    image_url: "koseisguvenligi",
+    metrics: "SEO Uyumlu · Gelişmiş Site Hızı · Mobil Uyumlu · Teklif Sepeti",
+    tags: "E-Ticaret,İş Güvenliği,Katalog",
+    accent: "#C8101C",
+    sort_order: 17,
+    published: true,
+  },
 ];
 
 /** Adresleri karşılaştırmak için sadeleştirir: protokol, www ve son / atılır. */
