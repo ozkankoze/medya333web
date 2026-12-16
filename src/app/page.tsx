@@ -1,19 +1,16 @@
 import Cursor from "@/components/Cursor";
 import Hero from "@/components/Hero";
-import Desktop from "@/components/Desktop";
 import Hizmetler from "@/components/Hizmetler";
 import Surec from "@/components/Surec";
 import Sss from "@/components/Sss";
 import Chat from "@/components/Chat";
 import Footer from "@/components/Footer";
-import { getProjects } from "@/lib/projects";
 import { faqs } from "@/lib/content";
 import { sssSemasi } from "@/lib/seo";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const projects = await getProjects();
 
   /**
    * ⚠️ FAQPage ŞEMASI SAYFADA ÜRETİLİR, bileşenin içinde değil: aynı
@@ -29,7 +26,6 @@ export default async function Home() {
       <Cursor />
       <main>
         <Hero />
-        <Desktop projects={projects} />
         <Hizmetler />
         <Surec />
         <Sss />

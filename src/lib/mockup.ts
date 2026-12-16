@@ -26,9 +26,7 @@ const ORAN: Record<string, Oran> = {
   kkdmarkt: { d: 2.7, m: 6.153 },
   ekedurunleri: { d: 3.611, m: 6.153 },
   nextopluluk: { d: 2.2, m: 6.153 },
-  // Masaüstü görseli, sitenin kaydırma animasyonunun kareleri:
-  // oda boşken başlayıp duvar kâğıdı, perde, halı ve koltukla doluyor.
-  beyperde: { d: 5.806, m: 6.5 },
+  beyperde: { d: 5.959, m: 6.537 },
   salonkolay: { d: 3.354, m: 6.5 },
   nexdoviz: { d: 1.262, m: 6.153 },
   // "Bir dilimin anatomisi" bölümü kaydırdıkça kuruluyor: yufka uçuşuyor,
