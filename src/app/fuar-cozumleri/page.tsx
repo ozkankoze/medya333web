@@ -3,15 +3,20 @@ import Cursor from "@/components/Cursor";
 import Chat from "@/components/Chat";
 import Footer from "@/components/Footer";
 import { getProjects, metricList, prettyHost } from "@/lib/projects";
+import { mockupSrc } from "@/lib/mockup";
 import { site, waLink } from "@/lib/site";
 import { hizmetSemasi, kirintiSemasi, sssSemasi } from "@/lib/seo";
 import KatalogDemo from "./KatalogDemo";
 import AnalizFormu from "./AnalizFormu";
 import OlayLink from "./OlayLink";
+import StickyCta from "./StickyCta";
 
 export const revalidate = 60;
 
 const ACCENT = "#3B6EF0";
+
+/* Gövde metni rengi — koyu zeminde WCAG AA için açık gri (#050508 üzerinde ~11:1). */
+const GOVDE = "text-[#c9c7c4]";
 
 const ACIKLAMA =
   "Fuar katılımcılarına özel kurumsal web tasarımı, dijital ürün kataloğu, QR katalog ve online teklif sistemleri. Ücretsiz ön analiz alın.";
@@ -179,7 +184,9 @@ const SEKTORLER = [
   "İhracat odaklı üreticiler",
 ];
 
-const PAKETLER: { ad: string; not: string; icerik: string[] }[] = [
+type Paket = { ad: string; not: string; icerik: string[]; one?: boolean; etiket?: string };
+
+const PAKETLER: Paket[] = [
   {
     ad: "Fuar Başlangıç",
     not: "Tek bir fuara odaklı, hızlı yayına alınan sayfa.",
@@ -192,7 +199,9 @@ const PAKETLER: { ad: string; not: string; icerik: string[] }[] = [
   },
   {
     ad: "Fuar Profesyonel",
-    not: "Fuar ve sonrası için kalıcı dijital vitrin.",
+    not: "Fuar ve sonrası için kalıcı dijital vitrin. En çok tercih edilen.",
+    one: true,
+    etiket: "En çok tercih edilen",
     icerik: [
       "Kurumsal web sitesi",
       "Dijital ürün kataloğu",
@@ -246,7 +255,7 @@ const SSS: { q: string; a: string }[] = [
   },
 ];
 
-/** Fuar sayfasında gösterilecek sanayi / B2B referansları. */
+/** Fuar sayfasında gösterilecek sanayi / B2B referansları (gerçek projeler). */
 const REFERANS_ANAHTARLARI = [
   "locksansafety",
   "lockoutturkey",
@@ -254,8 +263,35 @@ const REFERANS_ANAHTARLARI = [
   "sofilx",
   "sofilxloto",
   "otocentermarket",
-  "ekedurunleri",
 ];
+
+/* Bölüm başlığı — numarasız, okunur etiket. */
+function Etiket({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#7f94e8]">
+      {children}
+    </span>
+  );
+}
+
+/* Dönüşüm bandı — katalog ve referanslardan sonra. */
+function AnalizBandi({ metin }: { metin: string }) {
+  return (
+    <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[14px] border border-[#3B6EF0]/35 bg-[#3B6EF0]/[0.07] p-6 sm:flex-row sm:items-center sm:p-7">
+      <p className="max-w-[46ch] text-[16px] leading-[1.5] text-chalk">{metin}</p>
+      <OlayLink
+        href="#analiz"
+        olay="fair_analysis_cta_click"
+        className="inline-flex h-[50px] shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#3B6EF0] px-7 text-[15px] font-semibold text-white transition-colors hover:bg-[#2f5bd0]"
+      >
+        Ücretsiz Ön Analiz Al
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </OlayLink>
+    </div>
+  );
+}
 
 export default async function FuarCozumleri() {
   const tumu = await getProjects();
@@ -273,8 +309,6 @@ export default async function FuarCozumleri() {
     { ad: "Fuar Çözümleri", yol: "/fuar-cozumleri" },
   ]);
   const sss = sssSemasi(SSS);
-
-  const sayi = (n: number) => String(n).padStart(2, "0");
 
   return (
     <>
@@ -296,7 +330,27 @@ export default async function FuarCozumleri() {
       <Cursor />
       <main style={{ ["--vurgu" as string]: ACCENT }}>
         {/* ---------- başlık + hero ---------- */}
-        <section className="border-b border-[var(--line)]">
+        <section className="relative overflow-hidden border-b border-[var(--line)]">
+          {/* fuar atmosferi — hafif spot ışığı + ızgara zemin (sadece CSS) */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              background:
+                "radial-gradient(60% 55% at 72% 18%, rgba(59,110,240,0.16) 0%, rgba(59,110,240,0) 60%)",
+            }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[46%] opacity-[0.5]"
+            style={{
+              background:
+                "linear-gradient(transparent, rgba(59,110,240,0.05)), repeating-linear-gradient(90deg, rgba(244,242,240,0.05) 0 1px, transparent 1px 64px)",
+              maskImage: "linear-gradient(transparent, #000 85%)",
+              WebkitMaskImage: "linear-gradient(transparent, #000 85%)",
+            }}
+          />
+
           <div className="gutter">
             <header className="flex items-center justify-between gap-4 py-[15px]">
               <a href="/" className="block">
@@ -320,67 +374,80 @@ export default async function FuarCozumleri() {
               </OlayLink>
             </header>
 
-            <div className="grid items-center gap-12 py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
-              <div className="min-w-0 lg:col-span-7">
-                <span className="mono text-faint">Medya333 / Fuar Çözümleri</span>
-                <h1 className="display mt-6 text-[clamp(2.4rem,6.2vw,4.6rem)]">
+            <div className="grid items-center gap-12 py-14 lg:grid-cols-12 lg:gap-10 lg:py-24">
+              <div className="min-w-0 lg:col-span-6">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#3B6EF0]/40 bg-[#3B6EF0]/10 px-3.5 py-1.5 text-[12.5px] font-medium text-[#9fb2f3]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#3B6EF0]" />
+                  Fuar Çözümleri
+                </span>
+                <h1 className="display mt-6 text-[clamp(2.5rem,6.4vw,4.8rem)]">
                   Fuar yatırımınızı dijital satış fırsatına dönüştürün.
                 </h1>
-                <p className="mt-7 max-w-[52ch] text-[16px] leading-[1.65] text-mute lg:text-[17px]">
+                <p className={`mt-7 max-w-[52ch] text-[16.5px] leading-[1.65] lg:text-[18px] ${GOVDE}`}>
                   Fuar öncesinde, sırasında ve sonrasında müşterilerinize
                   ulaşmanızı kolaylaştıran kurumsal web siteleri, dijital ürün
-                  katalogları ve online teklif sistemleri geliştiriyoruz.
+                  katalogları ve QR'lı online teklif sistemleri geliştiriyoruz.
                 </p>
                 <div className="mt-9 flex flex-wrap gap-3">
                   <OlayLink
                     href="#analiz"
                     olay="fair_analysis_cta_click"
-                    className="inline-flex h-[50px] items-center justify-center bg-[#3B6EF0] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#2f5bd0]"
+                    className="inline-flex h-[54px] items-center justify-center rounded-[10px] bg-[#3B6EF0] px-8 text-[15.5px] font-semibold text-white transition-colors hover:bg-[#2f5bd0]"
                   >
                     Ücretsiz Ön Analiz Alın
                   </OlayLink>
                   <a
-                    href="#cozumler"
-                    className="inline-flex h-[50px] items-center justify-center border border-[var(--line)] px-7 text-[15px] font-medium text-chalk transition-colors hover:border-chalk"
+                    href="#katalog"
+                    className="inline-flex h-[54px] items-center justify-center rounded-[10px] border border-[var(--line)] px-8 text-[15.5px] font-medium text-chalk transition-colors hover:border-chalk"
                   >
-                    Çözümleri İnceleyin
+                    Canlı Demoyu İnceleyin
                   </a>
                 </div>
+                <p className={`mt-7 text-[14px] ${GOVDE}`}>
+                  İş güvenliği, makine, otomotiv ve ihracat firmalarıyla çalışıyoruz.
+                </p>
               </div>
 
-              {/* dijital vitrin görseli — gerçek müşteri siteleri */}
-              <div className="lg:col-span-5">
-                <div className="relative mx-auto max-w-[460px]">
-                  {/* dizüstü */}
-                  <div className="rounded-[14px] border border-[var(--line)] bg-[#0e0e13] p-2.5 shadow-[0_40px_90px_-40px_rgba(0,0,0,.9)]">
-                    <div className="aspect-[16/10] overflow-hidden rounded-[7px] bg-[#0b0b10]">
+              {/* dijital vitrin kompozisyonu — gerçek müşteri projeleri + QR */}
+              <div className="lg:col-span-6">
+                <div className="relative mx-auto max-w-[520px] pb-10 pr-6 sm:pr-10">
+                  {/* dizüstü — kurumsal site */}
+                  <div className="rounded-[16px] border border-[var(--line)] bg-[#0e0e13] p-2.5 shadow-[0_50px_110px_-50px_rgba(0,0,0,.95)]">
+                    <div className="aspect-[16/10] overflow-hidden rounded-[9px] bg-[#0b0b10]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="/mockup/sofilx-d.webp"
                         alt="Endüstriyel ürün kataloğu — Medya333 projesi"
-                        loading="lazy"
-                        className="block w-full object-cover object-top"
-                        style={{ height: "100%" }}
+                        loading="eager"
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   </div>
-                  {/* telefon */}
-                  <div className="absolute -bottom-6 -right-2 w-[112px] rounded-[18px] border border-[var(--line)] bg-[#0e0e13] p-1.5 shadow-[0_30px_60px_-30px_rgba(0,0,0,.9)] sm:w-[128px]">
-                    <div className="aspect-[9/19] overflow-hidden rounded-[13px] bg-[#0b0b10]">
+                  {/* telefon — mobil katalog */}
+                  <div className="absolute -bottom-2 right-0 w-[116px] rounded-[20px] border border-[var(--line)] bg-[#0e0e13] p-1.5 shadow-[0_30px_60px_-28px_rgba(0,0,0,.95)] sm:w-[134px]">
+                    <div className="aspect-[9/19] overflow-hidden rounded-[15px] bg-[#0b0b10]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="/mockup/koseisguvenligi-m.webp"
                         alt="QR ile mobil katalog — Medya333 projesi"
                         loading="lazy"
-                        className="block w-full object-cover object-top"
-                        style={{ height: "100%" }}
+                        className="block h-full w-full object-cover object-top"
                       />
                     </div>
                   </div>
+                  {/* QR çipi */}
+                  <div className="absolute -bottom-3 left-2 flex items-center gap-3 rounded-[12px] border border-[var(--line)] bg-[#0b0b10]/95 p-2.5 shadow-[0_24px_50px_-24px_rgba(0,0,0,.95)] backdrop-blur-sm">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-[8px] bg-white p-1">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/fuar/qr-katalog.svg" alt="QR katalog" className="h-full w-full" />
+                    </span>
+                    <span className="pr-1 text-[11px] leading-[1.3] text-chalk">
+                      Okut, kataloğu
+                      <br />
+                      telefonda aç
+                    </span>
+                  </div>
                 </div>
-                <p className="mono mt-10 text-center text-faint lg:text-right">
-                  Görseller Medya333 projelerinden
-                </p>
               </div>
             </div>
           </div>
@@ -388,26 +455,28 @@ export default async function FuarCozumleri() {
 
         {/* ---------- problem / fırsat ---------- */}
         <section id="neden" className="border-b border-[var(--line)]">
-          <div className="gutter py-14 lg:py-20">
-            <span className="mono text-faint">{sayi(1)} — Fırsat</span>
-            <h2 className="display mt-7 max-w-[20ch] text-[clamp(2rem,5.2vw,3.6rem)]">
+          <div className="gutter py-16 lg:py-24">
+            <Etiket>Fırsat</Etiket>
+            <h2 className="display mt-5 max-w-[20ch] text-[clamp(2rem,5.2vw,3.6rem)]">
               Fuarınız birkaç gün sürer. Dijital vitriniz 365 gün çalışır.
             </h2>
-            <p className="mt-6 max-w-[60ch] text-[15.5px] leading-[1.65] text-mute">
+            <p className={`mt-6 max-w-[62ch] text-[16px] leading-[1.65] ${GOVDE}`}>
               Aşağıdakiler her firmada mutlaka vardır demiyoruz; fuara hazırlanan
               firmaların sık karşılaştığı olası ihtiyaçlar. Hangisi sizin için
               anlamlıysa onun üzerine kuruyoruz.
             </p>
-            <div className="mt-10 grid gap-x-12 gap-y-9 border-t border-[var(--line)] pt-10 sm:grid-cols-2">
-              {PROBLEMLER.map((pr, i) => (
-                <div key={pr.t}>
-                  <span className="mono text-faint">{sayi(i + 1)}</span>
-                  <h3 className="duz mt-3 text-[clamp(1.15rem,2.4vw,1.45rem)] text-chalk">
-                    {pr.t}
-                  </h3>
-                  <p className="mt-2.5 max-w-[46ch] text-[14.5px] leading-[1.6] text-mute">
-                    {pr.d}
-                  </p>
+            <div className="mt-11 grid gap-x-12 gap-y-10 border-t border-[var(--line)] pt-11 sm:grid-cols-2">
+              {PROBLEMLER.map((pr) => (
+                <div key={pr.t} className="flex gap-4">
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-[2px] bg-[#3B6EF0]" />
+                  <div>
+                    <h3 className="duz text-[clamp(1.15rem,2.4vw,1.45rem)] text-chalk">
+                      {pr.t}
+                    </h3>
+                    <p className={`mt-2.5 max-w-[46ch] text-[15px] leading-[1.6] ${GOVDE}`}>
+                      {pr.d}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -416,21 +485,21 @@ export default async function FuarCozumleri() {
 
         {/* ---------- hizmetler ---------- */}
         <section id="cozumler" className="border-b border-[var(--line)]">
-          <div className="gutter py-14 lg:py-20">
-            <span className="mono text-faint">{sayi(2)} — Çözümler</span>
-            <h2 className="display mt-7 text-[clamp(2rem,5.2vw,3.6rem)]">
+          <div className="gutter py-16 lg:py-24">
+            <Etiket>Çözümler</Etiket>
+            <h2 className="display mt-5 text-[clamp(2rem,5.2vw,3.6rem)]">
               Fuar başarınızı destekleyecek dijital çözümler.
             </h2>
-            <div className="mt-10 grid gap-px overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-11 grid gap-px overflow-hidden rounded-[16px] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
               {HIZMETLER.map((h) => (
                 <div key={h.ad} className="flex flex-col bg-[#0b0b10] p-6 sm:p-7">
-                  <span className="text-[#3B6EF0]">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#3B6EF0]/12 text-[#3B6EF0]">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                       {h.ikon}
                     </svg>
                   </span>
-                  <h3 className="duz mt-5 text-[1.25rem] text-chalk">{h.ad}</h3>
-                  <p className="mt-3 text-[14.5px] leading-[1.6] text-mute">{h.d}</p>
+                  <h3 className="duz mt-5 text-[1.3rem] text-chalk">{h.ad}</h3>
+                  <p className={`mt-3 text-[15px] leading-[1.6] ${GOVDE}`}>{h.d}</p>
                 </div>
               ))}
             </div>
@@ -439,118 +508,220 @@ export default async function FuarCozumleri() {
 
         {/* ---------- katalog demosu ---------- */}
         <section id="katalog" className="border-b border-[var(--line)]">
-          <div className="gutter py-14 lg:py-20">
-            <span className="mono text-faint">{sayi(3)} — Canlı demo</span>
-            <h2 className="display mt-7 max-w-[22ch] text-[clamp(2rem,5.2vw,3.6rem)]">
+          <div className="gutter py-16 lg:py-24">
+            <Etiket>Canlı demo</Etiket>
+            <h2 className="display mt-5 max-w-[22ch] text-[clamp(2rem,5.2vw,3.6rem)]">
               Müşteriniz kataloğu okumaz — deneyimler.
             </h2>
-            <p className="mt-6 max-w-[58ch] text-[15.5px] leading-[1.65] text-mute">
+            <p className={`mt-6 max-w-[60ch] text-[16px] leading-[1.65] ${GOVDE}`}>
               Ürün arasın, kategori seçsin, teknik özellikleri incelesin ve
               teklif listesine eklesin. Aşağıdaki demo, müşteri projelerinde
               kurduğumuz sistemin birebir önizlemesidir.
             </p>
-            <div className="mt-10">
+            <div className="mt-11">
               <KatalogDemo />
             </div>
           </div>
         </section>
 
+        {/* ---------- QR mobil katalog deneyimi ---------- */}
+        <section id="qr" className="border-b border-[var(--line)]">
+          <div className="gutter py-16 lg:py-24">
+            <div className="grid items-center gap-10 rounded-[18px] border border-[var(--line)] bg-[#0b0b10] p-7 sm:p-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-7">
+                <Etiket>Mobil deneyim</Etiket>
+                <h2 className="display mt-5 text-[clamp(1.9rem,4.6vw,3rem)]">
+                  Bir fuar ziyaretçisi gibi deneyin.
+                </h2>
+                <p className={`mt-5 max-w-[52ch] text-[16px] leading-[1.65] ${GOVDE}`}>
+                  Telefonunuzun kamerasını QR koda tutun. Ürün kataloğunu inceleyin,
+                  teklif listenizi oluşturun — tıpkı standınıza gelen müşterinin
+                  göreceği gibi. Bu QR çalışan bir demo kataloğu açar.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <a
+                    href="/fuar-cozumleri/katalog"
+                    className="inline-flex h-[50px] items-center justify-center gap-2 rounded-[10px] border border-[var(--line)] px-6 text-[15px] font-medium text-chalk transition-colors hover:border-[#3B6EF0]"
+                  >
+                    Demo kataloğu aç
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </a>
+                  <span className={`text-[13.5px] ${GOVDE}`}>
+                    Masaüstündeyseniz butonla açabilirsiniz.
+                  </span>
+                </div>
+              </div>
+              <div className="lg:col-span-5">
+                <div className="mx-auto flex max-w-[280px] flex-col items-center rounded-[16px] border border-[var(--line)] bg-white p-6 text-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/fuar/qr-katalog.svg"
+                    alt="Demo kataloğu açan QR kod"
+                    width={220}
+                    height={220}
+                    className="h-auto w-full max-w-[220px]"
+                  />
+                  <span className="mt-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[#0a0a0f]">
+                    Kamerayla okutun
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <AnalizBandi metin="Bu kataloğun firmanıza özel sürümünü fuarınıza hazırlayalım." />
+          </div>
+        </section>
+
         {/* ---------- süreç ---------- */}
         <section id="surec" className="border-b border-[var(--line)]">
-          <div className="gutter py-14 lg:py-20">
-            <span className="mono text-faint">{sayi(4)} — Süreç</span>
-            <h2 className="display mt-7 text-[clamp(2rem,5.2vw,3.6rem)]">
+          <div className="gutter py-16 lg:py-24">
+            <Etiket>Süreç</Etiket>
+            <h2 className="display mt-5 text-[clamp(2rem,5.2vw,3.6rem)]">
               Fuar öncesi, sırası ve sonrası.
             </h2>
-            <div className="mt-10 grid gap-px overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--line)] lg:grid-cols-3">
-              {SUREC.map((a, i) => (
+            <div className="mt-11 grid gap-px overflow-hidden rounded-[16px] border border-[var(--line)] bg-[var(--line)] lg:grid-cols-3">
+              {SUREC.map((a) => (
                 <div key={a.ad} className="bg-[#0b0b10] p-6 sm:p-8">
-                  <span className="mono text-[#3B6EF0]">{sayi(i + 1)}</span>
-                  <h3 className="duz mt-4 text-[1.3rem] text-chalk">{a.ad}</h3>
-                  <p className="mt-3 text-[14.5px] leading-[1.6] text-mute">{a.d}</p>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3B6EF0]/40 text-[#3B6EF0]">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                  <h3 className="duz mt-5 text-[1.35rem] text-chalk">{a.ad}</h3>
+                  <p className={`mt-3 text-[15px] leading-[1.6] ${GOVDE}`}>{a.d}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-8 max-w-[62ch] text-[15.5px] leading-[1.65] text-mute">
-              Bu süreç müşterinizin zihninde sadece bir web sitesi değil, fuar
-              yatırımını destekleyen bir satış sistemi oluşturur.
-            </p>
           </div>
         </section>
 
         {/* ---------- sektörler ---------- */}
         <section id="sektorler" className="border-b border-[var(--line)]">
-          <div className="gutter py-14 lg:py-20">
-            <span className="mono text-faint">{sayi(5)} — Hedef sektörler</span>
-            <h2 className="display mt-7 text-[clamp(2rem,5.2vw,3.6rem)]">
+          <div className="gutter py-16 lg:py-24">
+            <Etiket>Hedef sektörler</Etiket>
+            <h2 className="display mt-5 text-[clamp(2rem,5.2vw,3.6rem)]">
               Sanayinin diline çalışıyoruz.
             </h2>
-            <div className="mt-10 grid gap-px overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-11 grid gap-px overflow-hidden rounded-[16px] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
               {SEKTORLER.map((sx) => (
-                <div
-                  key={sx}
-                  className="flex items-center gap-3 bg-[#0b0b10] p-5"
-                >
+                <div key={sx} className="flex items-center gap-3 bg-[#0b0b10] p-5">
                   <span className="h-2 w-2 shrink-0 rounded-[2px] bg-[#3B6EF0]" />
-                  <span className="text-[14.5px] leading-[1.35] text-chalk">{sx}</span>
+                  <span className="text-[15px] leading-[1.35] text-chalk">{sx}</span>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ---------- referanslar ---------- */}
+        {/* ---------- referanslar — görsel portföy ---------- */}
         {referanslar.length > 0 && (
           <section id="referanslar" className="border-b border-[var(--line)]">
-            <div className="gutter py-14 lg:py-20">
-              <span className="mono text-faint">{sayi(6)} — İşler</span>
-              <h2 className="display mt-7 text-[clamp(2rem,5.2vw,3.6rem)]">
+            <div className="gutter py-16 lg:py-24">
+              <Etiket>İşler</Etiket>
+              <h2 className="display mt-5 text-[clamp(2rem,5.2vw,3.6rem)]">
                 Sanayi ve ihracat tarafında yayında olan işler.
               </h2>
-              <div className="mt-10 border-t border-[var(--line)]">
-                {referanslar.map((p) => (
-                  <a
-                    key={p.id ?? p.url}
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="grid grid-cols-[1fr_auto] items-baseline gap-x-5 gap-y-1 border-b border-[var(--line)] py-5 transition-[padding] duration-300 hover:pl-2.5 sm:grid-cols-[minmax(0,1fr)_14rem_auto]"
-                  >
-                    <span className="display text-[clamp(1.4rem,3.4vw,2rem)]">
-                      {p.title}{" "}
-                      <span className="mono text-faint">{prettyHost(p.url)}</span>
-                    </span>
-                    <span className="mono text-mute">
-                      {metricList(p.metrics).slice(0, 2).join(" · ")}
-                    </span>
-                    <span className="mono text-faint">Siteyi aç ↗</span>
-                  </a>
-                ))}
+              <p className={`mt-6 max-w-[58ch] text-[16px] leading-[1.65] ${GOVDE}`}>
+                İş güvenliği, filtre, otomotiv ve kilitleme-etiketleme alanında
+                yayında olan, gerçek projeler.
+              </p>
+              <div className="mt-11 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {referanslar.map((p) => {
+                  const { masa } = mockupSrc(p.image_url);
+                  return (
+                    <a
+                      key={p.id ?? p.url}
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex flex-col overflow-hidden rounded-[14px] border border-[var(--line)] bg-[#0b0b10] transition-colors hover:border-[#3B6EF0]/60"
+                    >
+                      {/* gerçek site ekran görüntüsü — tarayıcı çerçevesi */}
+                      <div className="border-b border-[var(--line)] bg-[#0e0e13]">
+                        <div className="flex items-center gap-1.5 px-3 py-2.5">
+                          <span className="h-2 w-2 rounded-full bg-[#2a2a31]" />
+                          <span className="h-2 w-2 rounded-full bg-[#2a2a31]" />
+                          <span className="h-2 w-2 rounded-full bg-[#2a2a31]" />
+                          <span className="mono ml-2 truncate text-mute">{prettyHost(p.url)}</span>
+                        </div>
+                        <div className="aspect-[16/10] overflow-hidden bg-[#0b0b10]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={masa}
+                            alt={`${p.title} — gerçek proje ekran görüntüsü`}
+                            loading="lazy"
+                            className="block h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                        </div>
+                      </div>
+                      {/* künye */}
+                      <div className="flex flex-1 flex-col p-5">
+                        <div className="flex items-center justify-between gap-3">
+                          <h3 className="duz text-[1.25rem] text-chalk">{p.title}</h3>
+                          <span className="mono shrink-0 text-[#7f94e8]">{p.category}</span>
+                        </div>
+                        <div className="mt-3 flex flex-1 flex-wrap content-start gap-1.5">
+                          {metricList(p.metrics).slice(0, 3).map((m) => (
+                            <span
+                              key={m}
+                              className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[12px] text-[#c9c7c4]"
+                            >
+                              {m}
+                            </span>
+                          ))}
+                        </div>
+                        <span className="mono mt-5 inline-flex items-center gap-1.5 text-chalk">
+                          <span className="border-b border-[#3B6EF0] pb-0.5">Projeyi incele ↗</span>
+                        </span>
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
+
+              <AnalizBandi metin="Sıradaki iş sizinki olsun — fuara özel dijital kurgunuzu konuşalım." />
             </div>
           </section>
         )}
 
         {/* ---------- paketler ---------- */}
         <section id="paketler" className="border-b border-[var(--line)]">
-          <div className="gutter py-14 lg:py-20">
-            <span className="mono text-faint">{sayi(7)} — Çözüm paketleri</span>
-            <h2 className="display mt-7 text-[clamp(2rem,5.2vw,3.6rem)]">
+          <div className="gutter py-16 lg:py-24">
+            <Etiket>Çözüm paketleri</Etiket>
+            <h2 className="display mt-5 text-[clamp(2rem,5.2vw,3.6rem)]">
               İhtiyaca göre üç başlangıç noktası.
             </h2>
-            <p className="mt-6 max-w-[56ch] text-[15.5px] leading-[1.65] text-mute">
+            <p className={`mt-6 max-w-[56ch] text-[16px] leading-[1.65] ${GOVDE}`}>
               Sabit fiyat ve teslim süresi yazmıyoruz; her paket kapsamı
               firmanıza göre özelleştirilir ve ön analiz sonrası tekliflendirilir.
             </p>
-            <div className="mt-10 grid gap-px overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--line)] lg:grid-cols-3">
+            <div className="mt-11 grid items-start gap-5 lg:grid-cols-3">
               {PAKETLER.map((pk) => (
-                <div key={pk.ad} className="flex flex-col bg-[#0b0b10] p-6 sm:p-8">
-                  <h3 className="duz text-[1.4rem] text-chalk">{pk.ad}</h3>
-                  <p className="mt-2 text-[14px] leading-[1.55] text-mute">{pk.not}</p>
-                  <ul className="mt-6 flex-1 space-y-2.5 border-t border-[var(--line)] pt-6">
+                <div
+                  key={pk.ad}
+                  className={`flex flex-col rounded-[16px] p-6 sm:p-8 ${
+                    pk.one
+                      ? "border-2 border-[#3B6EF0] bg-[#3B6EF0]/[0.06] shadow-[0_40px_90px_-50px_rgba(59,110,240,0.6)] lg:-mt-3"
+                      : "border border-[var(--line)] bg-[#0b0b10]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="duz text-[1.5rem] text-chalk">{pk.ad}</h3>
+                    {pk.etiket && (
+                      <span className="rounded-full bg-[#3B6EF0] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-white">
+                        {pk.etiket}
+                      </span>
+                    )}
+                  </div>
+                  <p className={`mt-2 text-[14.5px] leading-[1.55] ${GOVDE}`}>{pk.not}</p>
+                  <ul className="mt-6 flex-1 space-y-3 border-t border-[var(--line)] pt-6">
                     {pk.icerik.map((it) => (
-                      <li key={it} className="flex items-start gap-2.5 text-[14px] text-chalk">
-                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B6EF0]" />
+                      <li key={it} className="flex items-start gap-2.5 text-[14.5px] text-chalk">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3B6EF0" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
                         {it}
                       </li>
                     ))}
@@ -558,11 +729,13 @@ export default async function FuarCozumleri() {
                   <OlayLink
                     href="#analiz"
                     olay="fair_analysis_cta_click"
-                    className="mono mt-7 inline-flex items-center gap-1.5 text-chalk"
+                    className={`mt-7 inline-flex h-[50px] items-center justify-center gap-2 rounded-[10px] text-[14.5px] font-semibold transition-colors ${
+                      pk.one
+                        ? "bg-[#3B6EF0] text-white hover:bg-[#2f5bd0]"
+                        : "border border-[var(--line)] text-chalk hover:border-[#3B6EF0]"
+                    }`}
                   >
-                    <span className="border-b border-[#3B6EF0] pb-0.5">
-                      Bu paketi konuşalım ↗
-                    </span>
+                    Bu paketi konuşalım
                   </OlayLink>
                 </div>
               ))}
@@ -571,14 +744,14 @@ export default async function FuarCozumleri() {
         </section>
 
         {/* ---------- ön analiz formu ---------- */}
-        <section id="analiz" className="border-b border-[var(--line)] scroll-mt-10">
-          <div className="gutter grid gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
+        <section id="analiz" className="border-b border-[var(--line)] scroll-mt-4">
+          <div className="gutter grid gap-10 py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
             <div className="lg:col-span-5">
-              <span className="mono text-faint">{sayi(8)} — Ücretsiz ön analiz</span>
-              <h2 className="display mt-7 text-[clamp(2rem,5vw,3.2rem)]">
+              <Etiket>Ücretsiz ön analiz</Etiket>
+              <h2 className="display mt-5 text-[clamp(2rem,5vw,3.2rem)]">
                 Fuar öncesi dijital hazırlığınızı birlikte değerlendirelim.
               </h2>
-              <p className="mt-6 max-w-[44ch] text-[15.5px] leading-[1.65] text-mute">
+              <p className={`mt-6 max-w-[44ch] text-[16px] leading-[1.65] ${GOVDE}`}>
                 Mevcut web sitenizi ve ürün kataloğunuzu inceleyerek firmanıza
                 özel geliştirme önerileri sunalım. Bağlayıcı değildir.
               </p>
@@ -604,22 +777,21 @@ export default async function FuarCozumleri() {
 
         {/* ---------- S.S.S. ---------- */}
         <section id="sss" className="border-b border-[var(--line)]">
-          <div className="gutter grid gap-8 py-14 lg:grid-cols-12 lg:py-20">
+          <div className="gutter grid gap-8 py-16 lg:grid-cols-12 lg:py-24">
             <div className="lg:col-span-4">
-              <span className="mono text-faint">{sayi(9)} — Sorular</span>
-              <h2 className="display mt-7 text-[clamp(2rem,5vw,3.2rem)]">
+              <Etiket>Sorular</Etiket>
+              <h2 className="display mt-5 text-[clamp(2rem,5vw,3.2rem)]">
                 Sık sorulanlar.
               </h2>
             </div>
             <div className="lg:col-span-8">
               <div className="border-t border-[var(--line)]">
-                {SSS.map((f, i) => (
+                {SSS.map((f) => (
                   <details
                     key={f.q}
                     className="group border-b border-[var(--line)] [&_summary::-webkit-details-marker]:hidden"
                   >
                     <summary className="flex cursor-pointer list-none items-start gap-5 py-5">
-                      <span className="mono mt-1.5 shrink-0 text-faint">{sayi(i + 1)}</span>
                       <span className="duz flex-1 text-[clamp(1.05rem,2.1vw,1.3rem)] text-chalk">
                         {f.q}
                       </span>
@@ -628,7 +800,7 @@ export default async function FuarCozumleri() {
                         <span className="absolute left-1/2 top-0 h-3 w-px -translate-x-1/2 bg-chalk transition-transform duration-300 group-open:rotate-90 group-open:opacity-0" />
                       </span>
                     </summary>
-                    <p className="max-w-[62ch] pb-6 pl-10 text-[15px] leading-[1.7] text-mute">
+                    <p className={`max-w-[62ch] pb-6 text-[15.5px] leading-[1.7] ${GOVDE}`}>
                       {f.a}
                     </p>
                   </details>
@@ -640,6 +812,7 @@ export default async function FuarCozumleri() {
 
         <Chat />
       </main>
+      <StickyCta />
       <Footer />
     </>
   );

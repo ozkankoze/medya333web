@@ -137,39 +137,39 @@ export default function AnalizFormu() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5">
-          <span className="mono text-faint">Firma adı *</span>
+          <span className="mono text-mute">Firma adı *</span>
           <input name="firma" required maxLength={120} className={alanSinif} placeholder="Örn. Akın Makine" />
         </label>
         <label className="grid gap-1.5">
-          <span className="mono text-faint">Ad soyad *</span>
+          <span className="mono text-mute">Ad soyad *</span>
           <input name="ad" required maxLength={80} className={alanSinif} placeholder="Adınız soyadınız" />
         </label>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5">
-          <span className="mono text-faint">Kurumsal e-posta *</span>
+          <span className="mono text-mute">Kurumsal e-posta *</span>
           <input name="email" type="email" required maxLength={120} className={alanSinif} placeholder="ad@firma.com" />
         </label>
         <label className="grid gap-1.5">
-          <span className="mono text-faint">Web siteniz</span>
+          <span className="mono text-mute">Web siteniz</span>
           <input name="website" maxLength={160} className={alanSinif} placeholder="www.firma.com" />
         </label>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5">
-          <span className="mono text-faint">Telefon (opsiyonel)</span>
+          <span className="mono text-mute">Telefon (opsiyonel)</span>
           <input name="telefon" type="tel" maxLength={30} className={alanSinif} placeholder="05xx xxx xx xx" />
         </label>
         <label className="grid gap-1.5">
-          <span className="mono text-faint">Katılacağınız fuar (opsiyonel)</span>
+          <span className="mono text-mute">Katılacağınız fuar (opsiyonel)</span>
           <input name="fuar" maxLength={120} className={alanSinif} placeholder="Örn. WIN EURASIA 2027" />
         </label>
       </div>
 
       <div className="grid gap-2">
-        <span className="mono text-faint">İhtiyaç duyulan hizmetler</span>
+        <span className="mono text-mute">İhtiyaç duyulan hizmetler</span>
         <div className="flex flex-wrap gap-2">
           {HIZMETLER.map((h) => {
             const aktif = secili.includes(h);
@@ -193,7 +193,7 @@ export default function AnalizFormu() {
       </div>
 
       <label className="grid gap-1.5">
-        <span className="mono text-faint">Ek açıklama (opsiyonel)</span>
+        <span className="mono text-mute">Ek açıklama (opsiyonel)</span>
         <textarea
           name="aciklama"
           rows={4}
@@ -217,7 +217,7 @@ export default function AnalizFormu() {
         >
           {durum === "gonderiliyor" ? "Gönderiliyor…" : "Ücretsiz Ön Analiz Talep Et"}
         </button>
-        <p className="max-w-[46ch] text-[12.5px] leading-[1.5] text-faint">
+        <p className="max-w-[46ch] text-[13px] leading-[1.5] text-mute">
           Göndererek, bilgilerinizin bu talebi değerlendirmek amacıyla KVKK
           kapsamında işlenmesini kabul etmiş olursunuz. Bilgileriniz üçüncü
           kişilerle paylaşılmaz.
