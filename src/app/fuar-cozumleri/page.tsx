@@ -10,6 +10,7 @@ import KatalogDemo from "./KatalogDemo";
 import AnalizFormu from "./AnalizFormu";
 import OlayLink from "./OlayLink";
 import StickyCta from "./StickyCta";
+import HeroKampanya from "./HeroKampanya";
 
 export const revalidate = 60;
 
@@ -265,6 +266,20 @@ const REFERANS_ANAHTARLARI = [
   "otocentermarket",
 ];
 
+/**
+ * Referans kartlarında gösterilecek, her projeye özgü GERÇEK özellikler.
+ * Genel "SEO uyumlu / mobil uyumlu" etiketleri yerine, o projede gerçekten
+ * geliştirdiğimiz, sitelerinde doğrulanabilir işlevler.
+ */
+const REFERANS_OZELLIK: Record<string, string[]> = {
+  locksansafety: ["E-ticaret altyapısı", "Ürün filtreleme", "Katalog indirme"],
+  lockoutturkey: ["Görsel ürün seçici", "Set oluşturucu", "Teklif sepeti"],
+  koseisguvenligi: ["185 ürünlük katalog", "Kod ile arama", "WhatsApp teklif"],
+  sofilx: ["Çapraz referans arama", "Muadil eşleştirme", "Teklif listesi"],
+  sofilxloto: ["Ürün vitrini", "Kampanya alanı", "WhatsApp teklif"],
+  otocentermarket: ["OEM/motor kodu arama", "Araç uyumluluğu", "2.600+ ürün"],
+};
+
 /* Bölüm başlığı — numarasız, okunur etiket. */
 function Etiket({ children }: { children: React.ReactNode }) {
   return (
@@ -376,18 +391,7 @@ export default async function FuarCozumleri() {
 
             <div className="grid items-center gap-12 py-14 lg:grid-cols-12 lg:gap-10 lg:py-24">
               <div className="min-w-0 lg:col-span-6">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#3B6EF0]/40 bg-[#3B6EF0]/10 px-3.5 py-1.5 text-[12.5px] font-medium text-[#9fb2f3]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#3B6EF0]" />
-                  Fuar Çözümleri
-                </span>
-                <h1 className="display mt-6 text-[clamp(2.5rem,6.4vw,4.8rem)]">
-                  Fuar yatırımınızı dijital satış fırsatına dönüştürün.
-                </h1>
-                <p className={`mt-7 max-w-[52ch] text-[16.5px] leading-[1.65] lg:text-[18px] ${GOVDE}`}>
-                  Fuar öncesinde, sırasında ve sonrasında müşterilerinize
-                  ulaşmanızı kolaylaştıran kurumsal web siteleri, dijital ürün
-                  katalogları ve QR'lı online teklif sistemleri geliştiriyoruz.
-                </p>
+                <HeroKampanya />
                 <div className="mt-9 flex flex-wrap gap-3">
                   <OlayLink
                     href="#analiz"
@@ -461,9 +465,10 @@ export default async function FuarCozumleri() {
               Fuarınız birkaç gün sürer. Dijital vitriniz 365 gün çalışır.
             </h2>
             <p className={`mt-6 max-w-[62ch] text-[16px] leading-[1.65] ${GOVDE}`}>
-              Aşağıdakiler her firmada mutlaka vardır demiyoruz; fuara hazırlanan
-              firmaların sık karşılaştığı olası ihtiyaçlar. Hangisi sizin için
-              anlamlıysa onun üzerine kuruyoruz.
+              Fuar hazırlığında dijital altyapınızı güçlendirerek ürünlerinizi
+              daha etkili sunabilir, potansiyel müşterilerinizin size ulaşmasını
+              kolaylaştırabilirsiniz. Aşağıdaki başlıklarda firmanıza en çok
+              değer katacak olanlardan başlıyoruz.
             </p>
             <div className="mt-11 grid gap-x-12 gap-y-10 border-t border-[var(--line)] pt-11 sm:grid-cols-2">
               {PROBLEMLER.map((pr) => (
@@ -663,7 +668,7 @@ export default async function FuarCozumleri() {
                           <span className="mono shrink-0 text-[#7f94e8]">{p.category}</span>
                         </div>
                         <div className="mt-3 flex flex-1 flex-wrap content-start gap-1.5">
-                          {metricList(p.metrics).slice(0, 3).map((m) => (
+                          {(REFERANS_OZELLIK[p.image_url] ?? metricList(p.metrics)).slice(0, 3).map((m) => (
                             <span
                               key={m}
                               className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[12px] text-[#c9c7c4]"

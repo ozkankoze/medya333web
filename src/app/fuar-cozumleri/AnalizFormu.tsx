@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { KAMPANYALAR } from "@/lib/kampanya";
 
 /**
  * Ücretsiz ön analiz formu.
@@ -29,6 +30,7 @@ export default function AnalizFormu() {
   const [secili, setSecili] = useState<string[]>([]);
   const [durum, setDurum] = useState<Durum>("bos");
   const [hata, setHata] = useState("");
+  const [fuar, setFuar] = useState("");
   const utm = useRef<{ source: string; medium: string; campaign: string }>({
     source: "",
     medium: "",
@@ -38,11 +40,15 @@ export default function AnalizFormu() {
   useEffect(() => {
     try {
       const q = new URLSearchParams(window.location.search);
+      const campaign = q.get("utm_campaign") || "";
       utm.current = {
         source: q.get("utm_source") || "",
         medium: q.get("utm_medium") || "",
-        campaign: q.get("utm_campaign") || "",
+        campaign,
       };
+      // Bilinen bir fuar kampanyasıysa "Katılacağınız fuar" alanını önceden doldur.
+      const k = KAMPANYALAR[campaign.toLowerCase().trim()];
+      if (k) setFuar(k.etiket);
     } catch {
       /* adres okunamadı — sorun değil */
     }
@@ -164,7 +170,7 @@ export default function AnalizFormu() {
         </label>
         <label className="grid gap-1.5">
           <span className="mono text-mute">Katılacağınız fuar (opsiyonel)</span>
-          <input name="fuar" maxLength={120} className={alanSinif} placeholder="Örn. WIN EURASIA 2027" />
+          <input name="fuar" value={fuar} onChange={(e) => setFuar(e.target.value)} maxLength={120} className={alanSinif} placeholder="Örn. WIN EURASIA 2027" />
         </label>
       </div>
 
