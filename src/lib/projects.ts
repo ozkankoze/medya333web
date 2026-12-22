@@ -24,7 +24,7 @@ export type Project = {
  * Veritabanı yokken (veya boşken) gösterilecek referanslar.
  * Sıra, ana sayfadaki sıradır.
  */
-export const seedProjects: Project[
+export const seedProjects: Project[] = [
   {
     id: -1,
     title: "Locksan Safety",
