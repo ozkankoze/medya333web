@@ -33,6 +33,9 @@ const ORAN: Record<string, Oran> = {
   // fıstık dökülüyor, şerbet iniyor. O kareler de görselin içinde.
   gaziefendibaklava: { d: 6.188, m: 12.983 },
   koseisguvenligi: { d: 3.301, m: 7.692 },
+  maisonazelia: { d: 5.07, m: 20.38 },
+  sunpide: { d: 5.666, m: 13.333 },
+  ismailin: { d: 0.632, m: 4.123 },
 };
 
 const VARSAYILAN: Oran = { d: 2.6, m: 6.0 };

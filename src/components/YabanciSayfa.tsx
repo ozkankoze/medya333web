@@ -70,6 +70,7 @@ export default async function YabanciSayfa({
               ilkBaslik={s.vitrinBaslik}
               ilkMetin={s.vitrinMetin}
               metrikSozluk={METRIK[kod]}
+              ziyaretMetni={kod === "bs" ? "Posjetite stranicu" : "Visit the site"}
             />
           </div>
         </section>

@@ -40,7 +40,7 @@ export const sektorler: Sektor[] = [
       "Lockout Turkey",
       "Sofilx LOTO",
       "KKD Markt",
-      "SOFT Safety",
+      "Köse İş Güvenliği",
     ],
     problemler: [
       {

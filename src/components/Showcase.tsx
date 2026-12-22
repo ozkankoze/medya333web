@@ -20,12 +20,15 @@ export default function Showcase({
   ilkBaslik,
   ilkMetin,
   metrikSozluk,
+  ziyaretMetni = "Siteye gitmek için tıkla",
 }: {
   projects: Project[];
   ilkBaslik: string[];
   ilkMetin: string;
   /** Yabancı dil sayfalarında etiketleri çevirmek için. */
   metrikSozluk?: Record<string, string>;
+  /** Dizüstünün altındaki bağlantının yazısı. */
+  ziyaretMetni?: string;
 }) {
   const [aktif, setAktif] = useState<number | null>(null);
   const [mobil, setMobil] = useState(false);
@@ -148,7 +151,12 @@ export default function Showcase({
   }, [satirAnahtari]);
 
   return (
-    <div className="relative z-2 flex min-w-0 flex-1 flex-col gap-[18px] pb-[26px] pt-[6px] lg:grid lg:grid-cols-[minmax(150px,185px)_minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr_auto] lg:gap-x-[30px] lg:gap-y-0 lg:pb-[30px] lg:pt-1">
+    <div
+      // Seçim, fare vitrinden çıkınca sıfırlanır; hapların üstünden ayrılınca
+      // değil. Yoksa cihaza giderken marka değişir, bağlantı yanlış siteye gider.
+      onMouseLeave={birak}
+      className="relative z-2 flex min-w-0 flex-1 flex-col gap-[18px] pb-[26px] pt-[6px] lg:grid lg:grid-cols-[minmax(150px,185px)_minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr_auto] lg:gap-x-[30px] lg:gap-y-0 lg:pb-[30px] lg:pt-1"
+    >
       {/* dev iddia */}
       <h1
         ref={baslikRef}
@@ -182,6 +190,13 @@ export default function Showcase({
 
       {/* cihazlar */}
       <div className="gir mt-auto [animation-delay:.42s] lg:col-start-3 lg:row-start-2 lg:mt-0 lg:self-end lg:justify-self-end">
+      <a
+        href={p?.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={p ? `${p.title}: ${ziyaretMetni}` : undefined}
+        className="group block text-chalk no-underline"
+      >
       <div className="flex items-end justify-center lg:justify-end">
         <div className="w-[min(66vw,258px)] flex-none lg:w-[300px] xl:w-[370px]">
           <div className="rounded-[10px] border border-white/20 bg-[#121218]/80 p-[7px] pb-2 shadow-[0_26px_60px_-22px_rgba(0,0,0,.95)] backdrop-blur-[10px]">
@@ -213,6 +228,17 @@ export default function Showcase({
           </div>
         </div>
       </div>
+      {p && (
+        <span className="mt-4 flex flex-wrap items-baseline justify-center gap-x-2 text-[13.5px] lg:justify-end">
+          <span className="border-b border-white/40 pb-0.5 transition-colors group-hover:border-white">
+            {ziyaretMetni}
+          </span>
+          <span className="font-mono text-[11px] text-mute transition-colors group-hover:text-chalk">
+            {prettyHost(p.url)} ↗
+          </span>
+        </span>
+      )}
+      </a>
       </div>
 
       {/* etiket şeridi */}
@@ -223,23 +249,12 @@ export default function Showcase({
         {!secili && !mobil && (
           <span className="text-faint">Bir markanın üstüne gelin</span>
         )}
-        {p && (
-          <a
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-[10.5px] tracking-[0.06em] text-chalk underline-offset-4 hover:underline lg:hidden"
-          >
-            {prettyHost(p.url)} ↗
-          </a>
-        )}
       </div>
 
       {/* marka hapları — mobilde yatay şerit, masaüstünde sol sütun */}
       <div
         role="list"
-        onMouseLeave={birak}
-        className="gir -mx-[18px] flex snap-x snap-mandatory content-start gap-1.5 overflow-x-auto px-[18px] pb-1 [animation-delay:.58s] [mask-image:linear-gradient(to_right,#000_80%,transparent_99%)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:col-start-1 lg:[mask-image:none] lg:row-span-3 lg:row-start-1 lg:mx-0 lg:flex-col lg:flex-nowrap lg:items-start lg:gap-[5px] lg:overflow-visible lg:px-0 lg:pt-[38px]"
+        className="gir -mx-[18px] flex snap-x snap-mandatory content-start gap-1.5 overflow-x-auto px-[18px] pb-1 [animation-delay:.58s] [mask-image:linear-gradient(to_right,#000_80%,transparent_99%)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:col-start-1 lg:[mask-image:none] lg:row-span-3 lg:row-start-1 lg:mx-0 lg:flex-col lg:flex-nowrap lg:items-start lg:gap-[5px] lg:overflow-visible lg:px-0 lg:pt-[38px] lg:[@media(max-height:920px)]:gap-[2px] lg:[@media(max-height:920px)]:pt-[14px]"
       >
         {projects.map((x, i) => (
           <button
@@ -250,7 +265,7 @@ export default function Showcase({
             onMouseEnter={() => goster(i)}
             onFocus={() => goster(i)}
             onClick={() => tikla(i)}
-            className={`inline-flex flex-none origin-left snap-start items-center whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] tracking-[-0.01em] backdrop-blur-[14px] transition-all duration-300 ${
+            className={`inline-flex flex-none origin-left snap-start items-center whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] tracking-[-0.01em] lg:[@media(max-height:920px)]:py-[5px] lg:[@media(max-height:920px)]:text-[12.5px] backdrop-blur-[14px] transition-all duration-300 ${
               gosterilenIndeks === i
                 ? "scale-[1.07] bg-chalk font-medium text-void shadow-[0_8px_26px_-10px_rgba(0,0,0,.9)] lg:translate-x-1.5"
                 : "bg-white/[0.09] text-chalk hover:bg-white/[0.22] lg:hover:translate-x-1"

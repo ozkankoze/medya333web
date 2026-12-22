@@ -7,7 +7,7 @@ etiket: Sektör
 renk: "#E03131"
 ---
 
-İş güvenliği ekipmanı satan bir firmanın web sitesi, tişört satan bir mağazanın sitesine benzemez. Bunu beş ayrı projede öğrendik: Locksan Safety, Lockout Turkey, Sofilx LOTO, KKD Markt ve SOFT Safety. Hepsi yayında, hepsi farklı bir problemi çözüyor.
+İş güvenliği ekipmanı satan bir firmanın web sitesi, tişört satan bir mağazanın sitesine benzemez. Bunu beş ayrı projede öğrendik: Locksan Safety, Lockout Turkey, Sofilx LOTO, KKD Markt ve Köse İş Güvenliği. Hepsi yayında, hepsi farklı bir problemi çözüyor.
 
 Bu yazıda o beş projeden çıkardığımız somut dersleri topladık. Site yaptıracaksanız teklif almadan önce okuyun; yaptıracak değilseniz bile kendi sitenizde neyin eksik olduğunu göreceksiniz.
 
@@ -60,7 +60,7 @@ Bu yüzden beş projede de mobil tarafı ikinci plana atmadık. Küçük dokunma
 
 İş güvenliği, denetime tabi bir alan. Karşınızdaki firma sizden ekipman alırken kendi yasal sorumluluğunu da devralıyor. Belgeler, sertifikalar, kaç yıldır bu işte olduğunuz — bunlar süs değil, **satın alma kararının parçası**.
 
-SOFT Safety'de ürünleri tek tek anlatmak yerine prosedür odaklı bir anlatım kurduk: ekipman neyin parçası, hangi adımda kullanılıyor. Sofilx LOTO'da 2010'dan beri bu işte olmaları ön planda. Bunlar sayfa doldurma değil, güven inşası.
+Sofilx LOTO'da 2010'dan beri bu işte olmaları ön planda. Bu, sayfa doldurma değil, güven inşası.
 
 ## Peki ne yapmalı?
 

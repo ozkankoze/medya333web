@@ -57,14 +57,28 @@ export const seedProjects: Project[] = [
     id: -18,
     title: "Maison Azelia",
     url: "https://www.maisonazelia.com",
-    category: "E-Ticaret",
+    category: "Kurumsal",
     description:
-      "Fransız moda butiği için zarif e-ticaret: giyim, aksesuar, ayakkabı ve takı. Krem-siyah premium arayüz, sezonluk koleksiyon vitrini ve Fransa geneli teslimat.",
+      "Fransız moda butiği için çevrimiçi vitrin: giyim, aksesuar, ayakkabı ve takı. Krem-siyah premium arayüz, sezonluk koleksiyon ve ürün bilgisi hazır gelen e-postayla sipariş.",
     image_url: "maisonazelia",
     metrics: "SEO Uyumlu · Gelişmiş Site Hızı · Mobil Uyumlu · Koleksiyon Vitrini",
-    tags: "E-Ticaret,Moda,Vitrin",
+    tags: "Katalog,Moda,Vitrin",
     accent: "#B98E5A",
     sort_order: 3,
+    published: true,
+  },
+  {
+    id: -20,
+    title: "Sunpide",
+    url: "https://www.sunpide.com",
+    category: "Kurumsal",
+    description:
+      "Ankara'daki Karadeniz pide restoranının vitrini. Tarihi Samsun, Trabzon ve Görele pidelerini anlatan pide rehberi ile fiyatları açık dijital menü tek sitede.",
+    image_url: "sunpide",
+    metrics: "SEO Uyumlu · Gelişmiş Site Hızı · Mobil Uyumlu · Dijital Menü",
+    tags: "Kurumsal,Gastronomi,Dijital Menü",
+    accent: "#C2963A",
+    sort_order: 4,
     published: true,
   },
   {
@@ -78,7 +92,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Gelişmiş Site Hızı · Mobil Uyumlu · Çok Dilli",
     tags: "Kurumsal,Katalog,Dekorasyon",
     accent: "#8A6A45",
-    sort_order: 4,
+    sort_order: 5,
     published: true,
   },
   {
@@ -92,7 +106,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Gelişmiş Site Hızı · Mobil Uyumlu · Teklif Sepeti",
     tags: "E-Ticaret,Ürün Seçici,Teklif Sepeti",
     accent: "#D62839",
-    sort_order: 5,
+    sort_order: 6,
     published: true,
   },
   {
@@ -101,12 +115,12 @@ export const seedProjects: Project[] = [
     url: "https://www.ismailin.com",
     category: "Özel Tasarım",
     description:
-      "Dry bulk gemi kiralama brokeri için kişisel web sitesi: özgeçmiş, piyasa notları ve referanslar. Koyu, premium ve çok bölümlü tek sayfa tasarım.",
+      "Dry bulk gemi kiralama brokeri için kişisel web sitesi: genel bakış, özgeçmiş, piyasa yazıları ve iletişim. Koyu, premium ve beş sekmeli panel görünümlü tasarım.",
     image_url: "ismailin",
     metrics: "Özel Tasarım · Mobil Uyumlu · Gelişmiş Site Hızı · Çok Bölümlü",
     tags: "Kişisel,Özel Tasarım,Portföy",
     accent: "#E8A13A",
-    sort_order: 6,
+    sort_order: 7,
     published: true,
   },
   {
@@ -121,7 +135,7 @@ export const seedProjects: Project[] = [
       "SEO Uyumlu · Gelişmiş Site Hızı · Mobil Uyumlu · Parça Arama Motoru",
     tags: "E-Ticaret,Ürün Arama,Entegrasyon",
     accent: "#3B6EF0",
-    sort_order: 7,
+    sort_order: 8,
     published: true,
   },
   {
@@ -135,7 +149,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Mobil Uyumlu · Üyelik Sistemi · Oylama ve Yorum",
     tags: "Platform,Topluluk,Üyelik",
     accent: "#15803D",
-    sort_order: 8,
+    sort_order: 9,
     published: true,
   },
   {
@@ -149,7 +163,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Gelişmiş Site Hızı · Mobil Uyumlu · Teklif Sepeti",
     tags: "E-Ticaret,İş Güvenliği,Katalog",
     accent: "#C8101C",
-    sort_order: 9,
+    sort_order: 10,
     published: true,
   },
   {
@@ -163,7 +177,7 @@ export const seedProjects: Project[] = [
     metrics: "Mobil Uyumlu · Özel Tasarım · WebGL Animasyon",
     tags: "Özel Tasarım,Animasyon,WebGL",
     accent: "#B06CF5",
-    sort_order: 10,
+    sort_order: 11,
     published: true,
   },
   {
@@ -177,7 +191,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Mobil Uyumlu · Çapraz Referans Arama · Teklif Listesi",
     tags: "E-Ticaret,Çapraz Referans,Teklif",
     accent: "#1FB85C",
-    sort_order: 11,
+    sort_order: 12,
     published: true,
   },
   {
@@ -191,7 +205,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Gelişmiş Site Hızı · Mobil Uyumlu · Yol Tarifi",
     tags: "Kurumsal,Gastronomi,Vitrin",
     accent: "#D0AD69",
-    sort_order: 12,
+    sort_order: 13,
     published: true,
   },
   {
@@ -205,7 +219,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Mobil Uyumlu · Ürün Vitrini · WhatsApp Teklif",
     tags: "E-Ticaret,LOTO,Teklif",
     accent: "#D13343",
-    sort_order: 13,
+    sort_order: 14,
     published: true,
   },
   {
@@ -219,7 +233,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Mobil Uyumlu · Çok Dilli · Rezervasyon",
     tags: "Platform,Rezervasyon,Çok Dilli",
     accent: "#F0529B",
-    sort_order: 14,
+    sort_order: 15,
     published: true,
   },
   {
@@ -234,7 +248,7 @@ export const seedProjects: Project[] = [
       "SEO Uyumlu · Gelişmiş Site Hızı · Mobil Uyumlu · Kategori Filtreleme",
     tags: "E-Ticaret,KKD,Filtreleme",
     accent: "#F0405E",
-    sort_order: 15,
+    sort_order: 16,
     published: true,
   },
   {
@@ -248,7 +262,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Mobil Uyumlu · Proje Galerisi",
     tags: "Kurumsal,Katalog,Galeri",
     accent: "#C9A227",
-    sort_order: 16,
+    sort_order: 17,
     published: true,
   },
   {
@@ -262,7 +276,7 @@ export const seedProjects: Project[] = [
     metrics: "SEO Uyumlu · Mobil Uyumlu · İçerik Mimarisi · Bilgi Talebi Formu",
     tags: "Platform,Sigorta,İçerik",
     accent: "#2563EB",
-    sort_order: 17,
+    sort_order: 18,
     published: true,
   },
 
@@ -277,6 +291,12 @@ function anahtarla(url: string): string {
     .replace(/^www\./, "")
     .replace(/\/+$/, "");
 }
+
+/**
+ * Sitede artık gösterilmeyen referanslar (adrese göre).
+ * Veritabanında kaydı dursa bile hiçbir sayfada görünmez.
+ */
+const GIZLI = new Set(["ekedurunleri.com"]);
 
 export async function getProjects(
   includeUnpublished = false
@@ -301,7 +321,9 @@ export async function getProjects(
     // olmayan seed kayıtlarını listeye ekliyoruz (adrese göre eşleştirme).
     // Not: buradan gelen bir referansı panelden silersen koddan da
     // silmen gerekir, yoksa tekrar görünür.
-    const dbRows = rows as Project[];
+    const dbRows = (rows as Project[]).filter(
+      (r) => includeUnpublished || !GIZLI.has(anahtarla(r.url))
+    );
     const mevcut = new Set(dbRows.map((r) => anahtarla(r.url)));
     const eksik = seedProjects.filter(
       (p) => !mevcut.has(anahtarla(p.url)) && (includeUnpublished || p.published)
