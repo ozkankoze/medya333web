@@ -10,17 +10,15 @@ import Sahne from "@/components/atolye/Sahne";
 import Tezgah from "@/components/atolye/Tezgah";
 import { Konusalim } from "@/components/atolye/UstCubuk";
 import { Film } from "@/components/atolye/Video";
-import { HizmetSahnesi, ILGILI } from "./Hizmetler";
+import { gosterilecek, HizmetSahnesi, ONE_CIKAN, sade, SITELER } from "./Hizmetler";
 import ProjeListesi from "./ProjeListesi";
 import "@/components/atolye/atolye.css";
 import "./studyo.css";
 
-/** Yayındaki siteler hangi hizmetin altında dursun? */
-const SITELER: Partial<Record<Hizmet["kod"], (p: Project) => boolean>> = {
-  web: (p) => p.category !== "Platform",
-  yazilim: (p) => p.category === "Platform",
+const sirasi = (ad: string) => {
+  const i = ONE_CIKAN.indexOf(ad);
+  return i < 0 ? ONE_CIKAN.length : i;
 };
-const sade = (s: string) => s.toLocaleLowerCase("tr").replace(/[^a-z0-9çğıöşü]/g, "");
 
 /**
  * Tek bir hizmetin sayfası: sahne, yapılan işler, atölyedeki projeler,
@@ -43,7 +41,7 @@ export default function HizmetPaneli({
 }) {
   const t = STUDYO[dil].hizmet;
   const a = ATOLYE_SOZLUK[dil];
-  const ilgili = isler.filter(ILGILI[h.kod]);
+  const ilgili = gosterilecek(isler, h.kod);
   // Boydan boya duran iş başa geçer; tek kalan dikey kart künyesini yanına alır.
   const devam = ilgili
     .filter((p) => p.durum === "devam")
@@ -61,7 +59,10 @@ export default function HizmetPaneli({
   const olur = SITELER[h.kod];
   const liste = olur
     ? projeleriCevir(
-        siteler.filter((p) => olur(p) && !gorulen.has(sade(p.title)) && sade(p.title) !== "stoicum"),
+        siteler
+          .filter((p) => olur(p) && !gorulen.has(sade(p.title)) && p.title !== "Stoicum")
+          // Öne çıkanlar başta, kalanlar kendi sırasında.
+          .sort((x, y) => sirasi(x.title) - sirasi(y.title)),
         dil
       )
     : [];

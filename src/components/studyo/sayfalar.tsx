@@ -95,7 +95,7 @@ function Kabuk({
 }
 
 export async function HizmetlerSayfasi({ dil }: { dil: DilKodu }) {
-  const isler = await getAtolye();
+  const [isler, siteler] = await Promise.all([getAtolye(), getProjects()]);
   return (
     <Kabuk
       s="hizmet"
@@ -110,7 +110,7 @@ export async function HizmetlerSayfasi({ dil }: { dil: DilKodu }) {
         serviceType: h.ad[dil],
       }))}
     >
-      <Hizmetler dil={dil} ayrinti isler={isler} />
+      <Hizmetler dil={dil} ayrinti isler={isler} siteler={siteler} />
     </Kabuk>
   );
 }

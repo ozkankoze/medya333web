@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import type { DilKodu } from "@/lib/diller";
 import { ATOLYE_SOZLUK, atolyeYolu, cevir } from "@/lib/atolye-dil";
 import type { AtolyeProje } from "@/lib/atolye";
+import type { Project } from "@/lib/projects";
+import { projeleriCevir } from "@/lib/proje-ceviri";
 import { hizmetler, hizmetYolu, wa, type Hizmet, type HizmetKodu } from "@/lib/hizmetler";
 import { STUDYO, yol } from "@/lib/studyo-dil";
 import Gorsel from "@/components/atolye/Gorsel";
@@ -184,6 +186,59 @@ export const ILGILI: Record<HizmetKodu, (p: AtolyeProje) => boolean> = {
   film: (p) => p.tur === "film",
 };
 
+/**
+ * Hizmetin altında gösterilecek işler: biten iş varsa yalnızca bitenler.
+ * Devam edenler Açık Atölye'de durur; hiç biteni olmayan hizmette (oyun)
+ * devam edenler gösterilir.
+ */
+export function gosterilecek(isler: AtolyeProje[], kod: HizmetKodu) {
+  const l = isler.filter(ILGILI[kod]);
+  const biten = l.filter((p) => p.durum === "tamam");
+  return biten.length ? biten : l;
+}
+
+/** Yayındaki siteler hangi hizmetin altında dursun? */
+export const SITELER: Partial<Record<HizmetKodu, (p: Project) => boolean>> = {
+  web: (p) => p.category !== "Platform",
+  yazilim: (p) => p.category === "Platform",
+};
+export const sade = (s: string) =>
+  s.toLocaleLowerCase("tr").replace(/[^a-z0-9çğıöşü]/g, "");
+
+/** /hizmetler sayfasında web tasarımın altında adı geçen işler, bu sırayla. */
+export const ONE_CIKAN = ["Locksan Safety", "Oto Center Market", "Sofilx Filtre", "Sunpide"];
+
+type Satir = { ad: string; bilgi: string; yol: string; disari?: boolean };
+
+/** /hizmetler sayfasındaki kısa iş listesi. */
+function satirlar(
+  kod: HizmetKodu,
+  dil: DilKodu,
+  isler: AtolyeProje[],
+  siteler: Project[]
+): Satir[] {
+  const atolyeden = gosterilecek(isler, kod).map((p) => ({
+    ad: p.ad,
+    bilgi: cevir(p.hizmet, dil),
+    yol: atolyeYolu(dil, p.slug),
+  }));
+  const olur = SITELER[kod];
+  if (!olur) return atolyeden;
+  const siteden = projeleriCevir(siteler.filter(olur), dil).map((p) => ({
+    ad: p.title,
+    bilgi: p.category,
+    yol: p.url,
+    disari: true,
+  }));
+  const varolan = new Set(atolyeden.map((s) => sade(s.ad)));
+  const hepsi: Satir[] = [
+    ...atolyeden,
+    ...siteden.filter((s) => !varolan.has(sade(s.ad)) && s.ad !== "Stoicum"),
+  ];
+  if (kod !== "web") return hepsi;
+  return ONE_CIKAN.flatMap((ad) => hepsi.find((s) => sade(s.ad) === sade(ad)) ?? []);
+}
+
 /** Bir disiplinin sinema karesi: görsel, iddia, kısa metin ve kendi iletişim düğmesi. */
 export function HizmetSahnesi({
   h,
@@ -240,10 +295,12 @@ export default function Hizmetler({
   dil,
   ayrinti = false,
   isler = [],
+  siteler = [],
 }: {
   dil: DilKodu;
   ayrinti?: boolean;
   isler?: AtolyeProje[];
+  siteler?: Project[];
 }) {
   const t = STUDYO[dil].hizmet;
   const B = ayrinti ? "h1" : "h2";
@@ -263,7 +320,7 @@ export default function Hizmetler({
 
       <div className="hz-yigin">
         {hizmetler.map((h, i) => {
-          const ilgili = isler.filter(ILGILI[h.kod]);
+          const ilgili = ayrinti ? satirlar(h.kod, dil, isler, siteler) : [];
           return (
             <article key={h.kod} id={h.kod} className={`hz-kare hz-${h.kod}`}>
               <HizmetSahnesi h={h} dil={dil} sesli={ayrinti} bagli />
@@ -282,10 +339,16 @@ export default function Hizmetler({
                       <h4>{t.ornekler}</h4>
                       <ul className="hz-isler">
                         {ilgili.map((p) => (
-                          <li key={p.slug}>
-                            <a href={atolyeYolu(dil, p.slug)}>
+                          <li key={p.ad}>
+                            <a
+                              href={p.yol}
+                              {...(p.disari && { target: "_blank", rel: "noopener noreferrer" })}
+                            >
                               <span className="display">{p.ad}</span>
-                              <span>{cevir(p.hizmet, dil)}</span>
+                              <span>
+                                {p.bilgi}
+                                {p.disari && " ↗"}
+                              </span>
                             </a>
                           </li>
                         ))}
