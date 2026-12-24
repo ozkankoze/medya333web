@@ -22,6 +22,7 @@ export default function Showcase({
   metrikSozluk,
   ziyaretMetni = "Siteye gitmek için tıkla",
   ipucu = "Bir markanın üstüne gelin",
+  duzey: B = "h1",
 }: {
   projects: Project[];
   ilkBaslik: string[];
@@ -32,6 +33,8 @@ export default function Showcase({
   ziyaretMetni?: string;
   /** Hiçbir marka seçili değilken görünen kısa not. */
   ipucu?: string;
+  /** Hizmet sayfalarında ana başlık hizmete aittir; iddia düz metne döner. */
+  duzey?: "h1" | "p";
 }) {
   const [aktif, setAktif] = useState<number | null>(null);
   const [mobil, setMobil] = useState(false);
@@ -161,8 +164,8 @@ export default function Showcase({
       className="relative z-2 flex min-w-0 flex-1 flex-col gap-[18px] pb-[26px] pt-[6px] lg:grid lg:grid-cols-[minmax(150px,185px)_minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr_auto] lg:gap-x-[30px] lg:gap-y-0 lg:pb-[30px] lg:pt-1"
     >
       {/* dev iddia */}
-      <h1
-        ref={baslikRef}
+      <B
+        ref={baslikRef as React.RefObject<HTMLHeadingElement & HTMLParagraphElement>}
         className={`display m-0 lg:col-start-2 lg:row-start-2 lg:self-end ${
           secili && !mobil
             ? "text-[clamp(2.3rem,6.4vw,5rem)] lg:max-w-[12ch]"
@@ -187,7 +190,7 @@ export default function Showcase({
             </span>
           </span>
         ))}
-      </h1>
+      </B>
 
       {/* kısa metin */}
       <p className="gir max-w-[32ch] text-[14.5px] leading-[1.52] text-chalk [animation-delay:.3s] lg:col-start-2 lg:col-end-4 lg:row-start-1 lg:min-h-[4.6em] lg:max-w-[28ch] lg:justify-self-end lg:pt-[42px]">

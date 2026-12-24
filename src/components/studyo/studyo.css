@@ -40,19 +40,58 @@
   font-size: 21px;
 }
 
-/* ---------------- ilk ekranın alt şeridi ---------------- */
+/* ---------------- hizmet şeridi: ilk ekranın alt kenarı ----------------
+   Hiçbir hizmet seçili değilken ilk ekranın parçasıdır. Seçilince ekranın
+   tepesine tutunur ve seçili hizmetin altı ışıkla çizilir. */
 
+:root {
+  --serit-yazi: clamp(1.35rem, 1.75vw, 1.75rem);
+  --serit: calc(42px + var(--serit-yazi));
+}
+.ds-isaret {
+  height: 0;
+  margin-top: calc(var(--serit) * -1);
+}
 .ds {
   position: relative;
-  z-index: 3;
-  padding-bottom: 18px;
+  z-index: 30;
+  height: var(--serit);
+  color: var(--color-chalk);
+}
+.ds[data-secili] {
+  position: sticky;
+  top: 0;
+}
+.ds::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 8, 0.93);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.ds[data-yapisik]::before {
+  opacity: 1;
+}
+.ds > div {
+  position: relative;
+  display: flex;
+  height: 100%;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.35s ease;
+}
+.ds[data-yapisik] > div {
+  border-color: transparent;
 }
 .ds ul {
   display: flex;
+  flex: 1;
+  min-width: 0;
   justify-content: space-between;
   gap: 8px 26px;
-  border-top: 1px solid var(--line);
-  padding-top: 15px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -62,21 +101,341 @@
 .ds li {
   flex: none;
 }
-.ds a {
+.ds li a {
+  position: relative;
   display: block;
-  padding-block: 4px;
-  font-size: clamp(1.35rem, 1.75vw, 1.75rem);
+  height: 100%;
+  padding-top: 19px;
+  font-size: var(--serit-yazi);
+  line-height: 1;
   color: rgba(244, 242, 240, 0.82);
-  transition: color 0.3s ease;
+  transition: color 0.45s ease;
 }
-.ds a:hover {
+.ds li a:hover {
   color: var(--color-chalk);
 }
+.ds[data-secili] li a {
+  color: rgba(244, 242, 240, 0.62);
+}
+.ds[data-secili] li a:hover,
+.ds li a[aria-current] {
+  color: var(--color-chalk);
+}
+/* Yapım çizgisinin ışığı: seçili hizmetin altında soldan sağa çizilir. */
+.ds li a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff 45%, #fff 55%, transparent);
+  box-shadow: 0 0 18px 1px rgba(107, 92, 240, 0.9);
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s ease;
+}
+.ds li a[aria-current]::after {
+  transform: none;
+  opacity: 1;
+}
+/* Ana sayfaya dönüş: yalnızca bir hizmet açıkken yer kaplar. */
+.ds-ev {
+  display: grid;
+  flex: none;
+  grid-template-columns: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  font-size: 14px;
+  color: rgba(244, 242, 240, 0.82);
+  transition:
+    grid-template-columns 0.8s cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 0.5s ease,
+    visibility 0.5s;
+}
+.ds-ev:hover {
+  color: var(--color-chalk);
+}
+.ds-ev > span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ds-ev svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+}
+.ds-ev > span > span {
+  padding-right: clamp(26px, 4vw, 64px);
+}
+.ds[data-secili] .ds-ev {
+  grid-template-columns: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
 @media (max-width: 899px) {
-  .ds ul {
+  .ds > div {
     margin-inline: -18px;
-    padding-inline: 18px;
+  }
+  .ds ul {
+    padding-inline: 18px 64px;
     mask-image: linear-gradient(to right, #000 84%, transparent);
+  }
+  .ds[data-secili] ul {
+    padding-left: 14px;
+    mask-image: linear-gradient(to right, transparent, #000 14px, #000 84%, transparent);
+  }
+  .ds-ev > span > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ds-ev svg {
+    width: 50px;
+    height: 44px;
+    margin: 0;
+    padding: 13px 14px 13px 18px;
+  }
+}
+
+/* ---------------- hizmetler arası geçiş ----------------
+   Şerit iki görüntüde de aynı parçadır; perde onun kenarından açılır. */
+
+html[data-perde] .ds {
+  view-transition-name: hizmet-serit;
+}
+html[data-perde] .cursor {
+  view-transition-name: imlec;
+}
+/* Şeridin zemini perdeyle birlikte hazır olsun, altından sayfa görünmesin. */
+html[data-perde] .ds::before {
+  transition: none;
+  background: #060509;
+}
+html[data-perde="kapa"] .ds::before {
+  opacity: 1;
+}
+/* Proje kapakları yalnızca detay sayfasına geçerken ayrı taşınır. */
+html[data-perde] .tz-kadraj,
+html[data-perde] .sh-kadraj {
+  view-transition-name: none !important;
+}
+html[data-perde]::view-transition {
+  pointer-events: none;
+}
+html[data-perde]::view-transition-group(*) {
+  animation-duration: 0.85s;
+  animation-timing-function: cubic-bezier(0.3, 0.75, 0.15, 1);
+}
+html[data-perde]::view-transition-old(root),
+html[data-perde]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-perde]::view-transition-old(hizmet-serit),
+html[data-perde]::view-transition-old(imlec) {
+  display: none;
+}
+html[data-perde]::view-transition-new(hizmet-serit),
+html[data-perde]::view-transition-new(imlec) {
+  animation: none;
+}
+@keyframes perde-uzaklas {
+  to {
+    transform: scale(0.94);
+    filter: brightness(0.3);
+  }
+}
+@keyframes perde-yaklas {
+  from {
+    transform: scale(0.94);
+    filter: brightness(0.3);
+  }
+}
+@keyframes perde-yukari {
+  from {
+    clip-path: inset(var(--perde-y) 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes perde-asagi {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(var(--perde-y) 0 0 0);
+  }
+}
+@keyframes perde-sagdan {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes perde-soldan {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+html[data-perde="ac"]::view-transition-old(root),
+html[data-perde="ileri"]::view-transition-old(root),
+html[data-perde="geri"]::view-transition-old(root) {
+  animation: perde-uzaklas 0.85s cubic-bezier(0.3, 0.75, 0.15, 1) both;
+}
+html[data-perde="ac"]::view-transition-new(root) {
+  animation: perde-yukari 0.85s cubic-bezier(0.3, 0.75, 0.15, 1) both;
+}
+html[data-perde="ileri"]::view-transition-new(root) {
+  animation: perde-sagdan 0.85s cubic-bezier(0.3, 0.75, 0.15, 1) both;
+}
+html[data-perde="geri"]::view-transition-new(root) {
+  animation: perde-soldan 0.85s cubic-bezier(0.3, 0.75, 0.15, 1) both;
+}
+html[data-perde="kapa"]::view-transition-old(root) {
+  z-index: 1;
+  animation: perde-asagi 0.85s cubic-bezier(0.3, 0.75, 0.15, 1) both;
+}
+html[data-perde="kapa"]::view-transition-new(root) {
+  animation: perde-yaklas 0.85s cubic-bezier(0.3, 0.75, 0.15, 1) both;
+}
+/* Bu özelliği bilmeyen tarayıcıda yumuşak bir açılış yeter. */
+@supports not (view-transition-name: a) {
+  .hs {
+    animation: hs-gir 0.6s ease both;
+  }
+  @keyframes hs-gir {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* ---------------- tek hizmetin sayfası ---------------- */
+
+.hs {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+}
+.hs-baslik {
+  max-width: 14ch;
+  font-size: clamp(2.7rem, 6.4vw, 6.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+.hs-isler {
+  padding-bottom: clamp(90px, 11vw, 180px);
+}
+.hs-isler > * + .tz-izgara,
+.hs-isler > * + .sh-akis {
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.hs-filmler {
+  padding-bottom: clamp(90px, 11vw, 180px);
+}
+.hs-filmler figure {
+  margin: 0;
+}
+.hs-filmler figcaption {
+  padding-top: 13px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-mute);
+}
+.hs-siteler {
+  padding-bottom: clamp(80px, 10vw, 150px);
+}
+.hs-siteler .pr-liste {
+  margin-top: clamp(40px, 5vw, 80px);
+}
+.tz-ozet {
+  order: 1;
+  flex: 1 1 100%;
+  max-width: 52ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--color-mute);
+}
+.tz-ozet + .at-incele {
+  order: 2;
+}
+@media (min-width: 900px) {
+  /* Hizmet sayfasında işin künyesi görselin yanında durur. */
+  .hs-isler .sh-dikey,
+  .hs-isler .sh-yatay {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: clamp(26px, 5vw, 90px);
+    align-items: end;
+    margin-top: 0;
+    padding-inline: 26px;
+  }
+  .hs-isler .sh-yatay .sh-kadraj {
+    order: 1;
+    margin-right: -26px;
+  }
+  .hs-isler .sh-dikey .sh-kunye,
+  .hs-isler .sh-yatay .sh-kunye {
+    padding: 0 0 clamp(10px, 3vw, 50px);
+  }
+  .hs-isler .sh-dikey ~ .sh-dikey {
+    grid-template-columns: 7fr 5fr;
+  }
+  .hs-isler .sh-dikey ~ .sh-dikey .sh-kadraj {
+    order: 1;
+  }
+  .tz-yalniz .tz-dikey {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .tz-yalniz .tz-dikey .tz-bag {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    column-gap: clamp(26px, 5vw, 90px);
+  }
+  .tz-yalniz .tz-dikey .tz-kadraj {
+    aspect-ratio: 16 / 10;
+  }
+  .tz-yalniz .tz-dikey .tz-cetvel {
+    grid-row: 2;
+  }
+  .tz-yalniz .tz-dikey .tz-kunye {
+    align-content: end;
+    padding-bottom: clamp(10px, 3vw, 50px);
+  }
+  .tz-yalniz .tz-dikey .tz-ad {
+    font-size: clamp(3rem, 6.6vw, 6.6rem);
+    line-height: 0.92;
+  }
+  /* Sahne, tepedeki şeridin altında kalan ekranı doldurur. */
+  .hs .hz-sahne {
+    height: calc(100svh - var(--serit));
+    min-height: 580px;
+  }
+  /* Filmler uzun durur; hangi hizmette olunduğu ilk bakışta görünsün. */
+  .hs .hz-uzun .hz-kare.hz-film .hz-sahne {
+    grid-template-rows: auto auto;
+    height: auto;
+    padding: 34px 0 0;
+  }
+  .hs .hz-kare.hz-film .hz-yazi {
+    order: -1;
+    padding-bottom: 40px;
   }
 }
 
@@ -138,7 +497,7 @@
 .hz-ad {
   font-size: 15.5px;
 }
-.hz-yazi h3 {
+.hz-yazi :is(h1, h2, h3) {
   margin-top: 14px;
   font-size: clamp(2.7rem, 5.4vw, 5.6rem);
   line-height: 0.95;
@@ -447,7 +806,7 @@
     margin-left: auto;
     padding-right: 26px;
   }
-  .hz-yazilim .hz-yazi h3 {
+  .hz-yazilim .hz-yazi :is(h1, h2, h3) {
     font-size: clamp(2.7rem, 4.6vw, 4.9rem);
   }
 
@@ -482,10 +841,10 @@
     grid-column: 3;
   }
   .hz-mobil .hz-yazi > .hz-ad,
-  .hz-mobil .hz-yazi > h3 {
+  .hz-mobil .hz-yazi > :is(h1, h2, h3) {
     grid-column: 1;
   }
-  .hz-mobil .hz-yazi > h3 {
+  .hz-mobil .hz-yazi > :is(h1, h2, h3) {
     grid-row: 2 / 6;
     font-size: clamp(2.7rem, 5vw, 5.4rem);
   }
@@ -516,10 +875,10 @@
   .hz-oyun .hz-ad {
     grid-column: 1 / -1;
   }
-  .hz-oyun h3 {
+  .hz-oyun :is(h1, h2, h3) {
     grid-row: 2 / 5;
   }
-  .hz-oyun .hz-yazi > *:not(.hz-ad):not(h3) {
+  .hz-oyun .hz-yazi > *:not(.hz-ad):not(:is(h1, h2, h3)) {
     grid-column: 2;
   }
 
@@ -553,7 +912,7 @@
   .hz-kare.hz-film .hz-ad {
     grid-column: 1 / -1;
   }
-  .hz-kare.hz-film h3 {
+  .hz-kare.hz-film :is(h1, h2, h3) {
     font-size: clamp(2.7rem, 4.6vw, 4.8rem);
   }
   .hz-kare.hz-film .hz-metin,
@@ -626,14 +985,15 @@
   gap: 44px 26px;
   padding-block: clamp(48px, 6vw, 96px) clamp(80px, 10vw, 160px);
 }
-.hz-ek h4 {
+.hz-ek :is(h3, h4) {
   font-size: 15px;
   color: var(--color-mute);
 }
-.hz-ek ul {
+.hz-ek > div > ul {
   margin-top: 14px;
 }
-.hz-ek > div:first-child li {
+.hz-ek > div:first-child li,
+.hz-ek > ul li {
   border-top: 1px solid var(--line);
   padding-block: 13px;
   font-size: 17px;

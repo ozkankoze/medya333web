@@ -16,6 +16,10 @@ export type HizmetKodu = (typeof HIZMET_KODLARI)[number];
 
 export type Hizmet = {
   kod: HizmetKodu;
+  /** Bağımsız sayfanın adresi: /hizmetler/<slug>. Yayındayken değiştirmeyin. */
+  slug: string;
+  /** Bağımsız sayfanın arama sonucunda görünen başlığı ve açıklaması. */
+  meta: { baslik: UcDil; aciklama: UcDil };
   /** Tam ad: menü, başlık altı ve şemada kullanılır. */
   ad: UcDil;
   /** Hero şeridindeki kısa ad. */
@@ -32,6 +36,19 @@ export type Hizmet = {
 export const hizmetler: Hizmet[] = [
   {
     kod: "web",
+    slug: "web-tasarim-e-ticaret",
+    meta: {
+      baslik: {
+        tr: "Web Tasarım ve E-Ticaret Sitesi",
+        en: "Web Design & E-Commerce",
+        bs: "Web dizajn i web trgovina",
+      },
+      aciklama: {
+        tr: "Kurumsal web sitesi, e-ticaret, ürün kataloğu ve landing page. Hazır tema yok, her site sıfırdan yazılıyor. Yayındaki işlerimizi görün, WhatsApp'tan yazın.",
+        en: "Company websites, online stores, product catalogues and landing pages, coded from scratch without themes. See the sites we have live and write to us.",
+        bs: "Poslovne stranice, web trgovine, katalozi i landing stranice, pisane od nule, bez gotovih tema. Pogledajte objavljene radove i pišite nam.",
+      },
+    },
     ad: {
       tr: "Web Tasarım & E-Ticaret",
       en: "Web Design & E-Commerce",
@@ -79,6 +96,19 @@ export const hizmetler: Hizmet[] = [
   },
   {
     kod: "yazilim",
+    slug: "ozel-yazilim-erp",
+    meta: {
+      baslik: {
+        tr: "Özel Yazılım ve ERP Geliştirme",
+        en: "Custom Software & ERP",
+        bs: "Softver po mjeri i ERP",
+      },
+      aciklama: {
+        tr: "Randevu, stok, kasa, cari ve irsaliye takibi için işinize göre yazılan panel ve ERP yazılımı. SalonKolay ve diğer projelerimizi inceleyin.",
+        en: "Panels and ERP software written around your work: appointments, stock, cash, accounts and delivery notes. See SalonKolay and our other projects.",
+        bs: "Paneli i ERP softver pisani prema vašem poslu: termini, zalihe, blagajna, računi i otpremnice. Pogledajte SalonKolay i druge projekte.",
+      },
+    },
     ad: {
       tr: "Özel Yazılım & ERP",
       en: "Custom Software & ERP",
@@ -126,6 +156,19 @@ export const hizmetler: Hizmet[] = [
   },
   {
     kod: "mobil",
+    slug: "mobil-uygulama-gelistirme",
+    meta: {
+      baslik: {
+        tr: "Mobil Uygulama Geliştirme: iOS ve Android",
+        en: "Mobile App Development: iOS & Android",
+        bs: "Razvoj mobilnih aplikacija: iOS i Android",
+      },
+      aciklama: {
+        tr: "iPhone ve Android uygulaması: tasarım, kod, abonelik ve mağaza süreci tek stüdyoda. App Store'daki STOICUM'u ve SalonKolay uygulamasını görün.",
+        en: "iPhone and Android apps: design, code, subscriptions and store release in one studio. See STOICUM on the App Store and the SalonKolay app.",
+        bs: "Aplikacije za iPhone i Android: dizajn, kod, pretplate i objava u jednom studiju. Pogledajte STOICUM u App Storeu i aplikaciju SalonKolay.",
+      },
+    },
     ad: {
       tr: "Mobil Uygulama Geliştirme",
       en: "Mobile App Development",
@@ -173,6 +216,19 @@ export const hizmetler: Hizmet[] = [
   },
   {
     kod: "oyun",
+    slug: "oyun-gelistirme",
+    meta: {
+      baslik: {
+        tr: "Oyun Geliştirme: Unreal Engine, PC ve Mobil",
+        en: "Game Development: Unreal Engine, PC & Mobile",
+        bs: "Razvoj igara: Unreal Engine, PC i mobilne igre",
+      },
+      aciklama: {
+        tr: "Unreal Engine 5 ile PC ve Steam oyunu, iOS ve Android için mobil oyun geliştirme. Istanbul Life ve Altı Üstü Futbol'un gelişimini izleyin.",
+        en: "PC and Steam games with Unreal Engine 5, and mobile games for iOS and Android. Follow the development of Istanbul Life and Altı Üstü Futbol.",
+        bs: "Igre za PC i Steam u Unreal Engine 5 te mobilne igre za iOS i Android. Pratite razvoj igara Istanbul Life i Altı Üstü Futbol.",
+      },
+    },
     ad: { tr: "Oyun Geliştirme", en: "Game Development", bs: "Razvoj igara" },
     kisa: { tr: "Oyun", en: "Games", bs: "Igre" },
     baslik: {
@@ -216,6 +272,19 @@ export const hizmetler: Hizmet[] = [
   },
   {
     kod: "film",
+    slug: "ai-reklam-filmleri",
+    meta: {
+      baslik: {
+        tr: "AI Reklam Filmi: Yapay Zekâ ile Ürün Tanıtımı",
+        en: "AI Ad Films: Product Videos Made with AI",
+        bs: "AI reklamni filmovi za proizvode i brendove",
+      },
+      aciklama: {
+        tr: "Ürün fotoğrafınızdan yapay zekâ ile sinema dilinde reklam filmi: senaryo, sahne, seslendirme ve kurgu. Örnek filmlerimizi sesli izleyin.",
+        en: "Cinematic ad films made with AI from your product photo: script, scenes, voice-over and editing. Watch our sample films with sound.",
+        bs: "Filmske reklame napravljene pomoću AI od fotografije proizvoda: scenarij, scene, glas i montaža. Pogledajte naše filmove sa zvukom.",
+      },
+    },
     ad: { tr: "AI Reklam Filmleri", en: "AI Ad Films", bs: "AI reklamni filmovi" },
     kisa: { tr: "AI Reklam Filmi", en: "AI Films", bs: "AI filmovi" },
     baslik: {
@@ -271,3 +340,8 @@ export function wa(dil: DilKodu, kod?: HizmetKodu) {
   const m = kod ? hizmetler.find((h) => h.kod === kod)!.mesaj[dil] : GENEL_MESAJ[dil];
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(m)}`;
 }
+
+/** Hizmetin bağımsız sayfası; ana sayfadaki sekme de aynı adresi kullanır. */
+export const hizmetYolu = (dil: DilKodu, kod: HizmetKodu) =>
+  `${dil === "tr" ? "" : `/${dil}`}/hizmetler/${hizmetler.find((h) => h.kod === kod)!.slug}`;
+export const hizmetBul = (slug: string) => hizmetler.find((h) => h.slug === slug);

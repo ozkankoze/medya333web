@@ -45,3 +45,7 @@ export const site = {
 export const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
   site.whatsappMessage
 )}`;
+
+/** Ana sayfanın arama sonucundaki başlığı; sekmeden dönünce de bu yazılır. */
+export const ANA_BASLIK =
+  "Web Tasarım Ajansı | Kurumsal ve E-Ticaret Siteleri — Medya 333";

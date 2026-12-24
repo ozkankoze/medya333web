@@ -7,12 +7,12 @@ import Showcase from "./Showcase";
 import Form3D from "./Form3D";
 import Footer from "./Footer";
 import Menu from "./studyo/Menu";
-import Disiplinler from "./studyo/Disiplinler";
+import HizmetAlani from "./studyo/HizmetAlani";
 import Hizmetler from "./studyo/Hizmetler";
 import Originals from "./studyo/Originals";
 import { getAtolye } from "@/lib/atolye";
 import { projeleriCevir } from "@/lib/proje-ceviri";
-import { hizmetler, wa } from "@/lib/hizmetler";
+import { hizmetler, wa, type HizmetKodu } from "@/lib/hizmetler";
 import { STUDYO } from "@/lib/studyo-dil";
 import AcikAtolye from "./atolye/AcikAtolye";
 import { METRIK, type DilKodu, type Sozluk } from "@/lib/diller";
@@ -25,9 +25,12 @@ import { METRIK, type DilKodu, type Sozluk } from "@/lib/diller";
 export default async function YabanciSayfa({
   kod,
   s,
+  hizmet,
 }: {
   kod: Exclude<DilKodu, "tr">;
   s: Sozluk;
+  /** Sayfa bir hizmetin kendi adresiyle açıldıysa. */
+  hizmet?: HizmetKodu;
 }) {
   const projects = projeleriCevir(await getProjects(), kod);
   const ilk = projects[0] ? mockupSrc(projects[0].image_url) : null;
@@ -38,8 +41,8 @@ export default async function YabanciSayfa({
       <Cursor />
       <main lang={kod}>
         {/* ---------- üst bölüm ---------- */}
-        <section className="relative isolate flex min-h-[620px] flex-col overflow-hidden lg:min-h-[min(840px,94svh)]">
-          {ilk && (
+        <section className="relative isolate flex min-h-[620px] flex-col overflow-hidden pb-[var(--serit)] lg:min-h-[min(840px,94svh)]">
+          {ilk && !hizmet && (
             <>
               <link rel="preload" as="image" href={ilk.masa} fetchPriority="high" />
               <link rel="preload" as="image" href={ilk.mobil} fetchPriority="high" />
@@ -60,6 +63,7 @@ export default async function YabanciSayfa({
           <div className="gutter relative z-[2] flex flex-1">
             <Showcase
               projects={projects}
+              duzey={hizmet ? "p" : "h1"}
               ilkBaslik={STUDYO[kod].slogan}
               ilkMetin={STUDYO[kod].heroMetin}
               metrikSozluk={METRIK[kod]}
@@ -67,8 +71,9 @@ export default async function YabanciSayfa({
               ipucu={kod === "bs" ? "Pređite mišem preko brenda" : "Hover over a brand"}
             />
           </div>
-          <Disiplinler dil={kod} />
         </section>
+
+        <HizmetAlani dil={kod} kod={hizmet}>
 
         {/* ---------- stüdyo: üretilenler, disiplinler, bitenler, kendi ürünlerimiz ---------- */}
         <AcikAtolye dil={kod} secili bolum="devam" />
@@ -252,6 +257,7 @@ export default async function YabanciSayfa({
             </div>
           </div>
         </section>
+        </HizmetAlani>
       </main>
 
       <Footer dil={kod} />

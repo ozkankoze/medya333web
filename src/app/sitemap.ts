@@ -4,6 +4,7 @@ import { sektorler } from "@/lib/sektor";
 import { yazilar } from "@/lib/blog";
 import { getAtolye } from "@/lib/atolye";
 import { atolyeDilleri } from "@/lib/atolye-dil";
+import { hizmetler } from "@/lib/hizmetler";
 import { ucYol } from "@/lib/studyo-dil";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -40,7 +41,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     // Stüdyo sayfaları, üç dilde
-    ...["/hizmetler", "/projeler", "/originals"].flatMap((s) => {
+    ...[
+      "/hizmetler",
+      ...hizmetler.map((h) => `/hizmetler/${h.slug}`),
+      "/projeler",
+      "/originals",
+    ].flatMap((s) => {
       const diller = ucYol(s);
       return Object.values(diller).map((yol) => ({
         url: `${site.url}${yol}`,

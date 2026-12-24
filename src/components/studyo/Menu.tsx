@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import DilSecici from "@/components/DilSecici";
 import type { DilKodu } from "@/lib/diller";
 import { site } from "@/lib/site";
-import { STUDYO, yol } from "@/lib/studyo-dil";
+import { STUDYO, ucYol, yol } from "@/lib/studyo-dil";
 import "./studyo.css";
 
 const WA =
@@ -35,7 +35,11 @@ export default function Menu({
   const panel = useRef<HTMLDivElement>(null);
 
   // İletişim bölümü ana sayfada; başka sayfadaysak oraya götür.
-  const evde = yer === yol(dil);
+  // Hizmet sekmeleri de ana sayfanın içindedir, iletişim orada da vardır.
+  const hizmette = yer.startsWith(yol(dil, "/hizmetler/"));
+  const evde = yer === yol(dil) || hizmette;
+  const diller =
+    yollar ?? (hizmette ? ucYol(dil === "tr" ? yer : yer.slice(dil.length + 1)) : undefined);
   const bag = [
     { ad: t.hizmetler, y: yol(dil, "/hizmetler") },
     { ad: t.atolye, y: yol(dil, "/atolye") },
@@ -128,7 +132,7 @@ export default function Menu({
       </a>
 
       <div className="flex items-center gap-2.5 justify-self-end">
-        <DilSecici aktif={dil} yollar={yollar} />
+        <DilSecici aktif={dil} yollar={diller} />
         <a
           href={`tel:${site.phoneRaw}`}
           className="mono hidden text-chalk xl:inline"

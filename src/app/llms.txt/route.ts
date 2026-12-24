@@ -1,6 +1,7 @@
 import { getProjects } from "@/lib/projects";
 import { yazilar } from "@/lib/blog";
 import { sektorler } from "@/lib/sektor";
+import { hizmetler, hizmetYolu } from "@/lib/hizmetler";
 import { site } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -49,6 +50,7 @@ export async function GET() {
     "## Stüdyo sayfaları",
     "",
     `- Hizmetler: ${site.url}/hizmetler`,
+    ...hizmetler.map((h) => `- ${h.ad.tr}: ${site.url}${hizmetYolu("tr", h.kod)}`),
     `- Açık Atölye (devam eden ve yeni tamamlanan projeler): ${site.url}/atolye`,
     `- Projeler: ${site.url}/projeler`,
     `- Medya333 Originals (kendi ürünlerimiz): ${site.url}/originals`,

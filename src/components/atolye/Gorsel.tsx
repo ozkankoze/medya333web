@@ -2,6 +2,14 @@ import olculer from "@/lib/atolye-gorseller.json";
 
 const OLCU = olculer as unknown as Record<string, [number, number, number?]>;
 
+/** Görselin adresi ve varsa telefona giden küçük kopyası. */
+export function kaynak(src: string): { src: string; srcSet?: string } {
+  const o = OLCU[src];
+  return o?.[2]
+    ? { src, srcSet: `${src.replace(/\.webp$/, "-s.webp")} 900w, ${src} ${o[0]}w` }
+    : { src };
+}
+
 /**
  * Açık Atölye görseli.
  *
@@ -30,9 +38,7 @@ export default function Gorsel({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
-      srcSet={
-        o?.[2] ? `${src.replace(/\.webp$/, "-s.webp")} 900w, ${src} ${o[0]}w` : undefined
-      }
+      srcSet={kaynak(src).srcSet}
       sizes={o?.[2] ? sizes : undefined}
       width={o?.[0]}
       height={o?.[1]}

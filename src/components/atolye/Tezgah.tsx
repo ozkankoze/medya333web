@@ -80,7 +80,16 @@ const ALAN: Record<string, string> = {
 };
 
 /** Devam eden iş kartı. */
-export default function Tezgah({ p, dil }: { p: AtolyeProje; dil: DilKodu }) {
+export default function Tezgah({
+  p,
+  dil,
+  ozetli = false,
+}: {
+  p: AtolyeProje;
+  dil: DilKodu;
+  /** Künyede projenin tek cümlelik özeti de görünsün mü? */
+  ozetli?: boolean;
+}) {
   const t = ATOLYE_SOZLUK[dil];
   return (
     <li className={`tz tz-${p.boy}`} style={cizgiStili(p)} data-goz="">
@@ -97,6 +106,7 @@ export default function Tezgah({ p, dil }: { p: AtolyeProje; dil: DilKodu }) {
               {p.kapakEtiketi?.tr ? cevir(p.kapakEtiketi, dil) : STUDYO[dil].konsept}
             </span>
           )}
+          {ozetli && <span className="tz-ozet">{cevir(p.ozet, dil)}</span>}
           <span className="at-incele">{t.incele}</span>
         </div>
       </a>

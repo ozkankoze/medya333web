@@ -1,22 +1,10 @@
-import Cursor from "@/components/Cursor";
-import Hero from "@/components/Hero";
-import AcikAtolye from "@/components/atolye/AcikAtolye";
-import Disiplinler from "@/components/studyo/Hizmetler";
-import Originals from "@/components/studyo/Originals";
-import Hizmetler from "@/components/Hizmetler";
-import Surec from "@/components/Surec";
-import Sss from "@/components/Sss";
-import Chat from "@/components/Chat";
-import Footer from "@/components/Footer";
+import AnaSayfa from "@/components/AnaSayfa";
 import { faqs } from "@/lib/content";
 import { sssSemasi } from "@/lib/seo";
-import { getAtolye } from "@/lib/atolye";
 
 export const revalidate = 60;
 
-export default async function Home() {
-  const isler = await getAtolye();
-
+export default function Home() {
   /**
    * ⚠️ FAQPage ŞEMASI SAYFADA ÜRETİLİR, bileşenin içinde değil: aynı
    * sayfada iki FAQPage bulunması doğrulama hatası verir.
@@ -28,19 +16,7 @@ export default async function Home() {
 
   return (
     <>
-      <Cursor />
-      <main>
-        <Hero />
-        <AcikAtolye dil="tr" secili bolum="devam" />
-        <Disiplinler dil="tr" />
-        <AcikAtolye dil="tr" secili bolum="tamam" />
-        <Originals dil="tr" isler={isler} />
-        <Hizmetler />
-        <Surec />
-        <Sss />
-        <Chat />
-      </main>
-      <Footer />
+      <AnaSayfa />
       {sss && (
         <script
           type="application/ld+json"

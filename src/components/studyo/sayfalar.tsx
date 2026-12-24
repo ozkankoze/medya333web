@@ -6,9 +6,8 @@ import { Konusalim } from "@/components/atolye/UstCubuk";
 import { getAtolye } from "@/lib/atolye";
 import { ATOLYE_SOZLUK, LOCALE } from "@/lib/atolye-dil";
 import type { DilKodu } from "@/lib/diller";
-import { hizmetler, wa } from "@/lib/hizmetler";
-import { mockupSrc } from "@/lib/mockup";
-import { getProjects, prettyHost } from "@/lib/projects";
+import { hizmetler, hizmetYolu, wa } from "@/lib/hizmetler";
+import { getProjects } from "@/lib/projects";
 import { projeleriCevir } from "@/lib/proje-ceviri";
 import { kirintiSemasi } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -16,6 +15,7 @@ import { STUDYO, ucYol, yol } from "@/lib/studyo-dil";
 import Hizmetler from "./Hizmetler";
 import Menu from "./Menu";
 import Originals from "./Originals";
+import ProjeListesi from "./ProjeListesi";
 import "@/components/atolye/atolye.css";
 import "./studyo.css";
 
@@ -105,7 +105,7 @@ export async function HizmetlerSayfasi({ dil }: { dil: DilKodu }) {
         "@type": "Service",
         name: h.ad[dil],
         description: h.metin[dil],
-        url: `${site.url}${yol(dil, YOL.hizmet)}#${h.kod}`,
+        url: `${site.url}${hizmetYolu(dil, h.kod)}`,
         provider: { "@id": `${site.url}/#kurum` },
         serviceType: h.ad[dil],
       }))}
@@ -155,29 +155,7 @@ export async function ProjelerSayfasi({ dil }: { dil: DilKodu }) {
           </h1>
           <p className="at-giris">{t.metin}</p>
         </div>
-        <ul className="gutter pr-liste">
-          {projeler.map((p) => (
-            <li key={p.id ?? p.url}>
-              <a href={p.url} target="_blank" rel="noopener noreferrer">
-                <h2 className="display pr-ad">{p.title}</h2>
-                <p className="pr-aciklama">{p.description}</p>
-                <span className="pr-bilgi">
-                  <span>{p.category}</span>
-                  <span>{prettyHost(p.url)} ↗</span>
-                </span>
-                <span className="pr-gorsel">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={mockupSrc(p.image_url).masa}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <ProjeListesi projeler={projeler} />
       </section>
     </Kabuk>
   );

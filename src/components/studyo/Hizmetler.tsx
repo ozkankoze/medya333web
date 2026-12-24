@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { DilKodu } from "@/lib/diller";
 import { ATOLYE_SOZLUK, atolyeYolu, cevir } from "@/lib/atolye-dil";
 import type { AtolyeProje } from "@/lib/atolye";
-import { hizmetler, wa, type HizmetKodu } from "@/lib/hizmetler";
+import { hizmetler, hizmetYolu, wa, type Hizmet, type HizmetKodu } from "@/lib/hizmetler";
 import { STUDYO, yol } from "@/lib/studyo-dil";
 import Gorsel from "@/components/atolye/Gorsel";
 import { Dongu, Film } from "@/components/atolye/Video";
@@ -16,14 +16,14 @@ const DUVAR = [
   ["beyperde", "sofilx", "lockoutturkey"],
 ];
 
-function Web() {
+function Web({ hemen }: { hemen: boolean }) {
   return (
     <div className="hz-duvar" aria-hidden>
       {DUVAR.map((s, i) => (
         <div key={i} className="hz-sutun">
-          {s.map((a) => (
+          {s.map((a, sira) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={a} src={`/mockup/${a}-d.webp`} alt="" loading="lazy" decoding="async" />
+            <img key={a} src={`/mockup/${a}-d.webp`} alt="" loading={hemen && sira < 2 ? "eager" : "lazy"} decoding="async" />
           ))}
         </div>
       ))}
@@ -146,7 +146,7 @@ function Filmler({ dil, sesli }: { dil: DilKodu; sesli: boolean }) {
 function gorsel(kod: HizmetKodu, dil: DilKodu, sesli: boolean): ReactNode {
   switch (kod) {
     case "web":
-      return <Web />;
+      return <Web hemen={sesli} />;
     case "yazilim":
       return <Yazilim dil={dil} />;
     case "mobil":
@@ -158,8 +158,24 @@ function gorsel(kod: HizmetKodu, dil: DilKodu, sesli: boolean): ReactNode {
   }
 }
 
+/** Sahnelerin ilk ekranda görünen kareleri: [adres, sizes]. Sekmenin üstüne gelince önden istenir. */
+export const ILK_KARELER: Record<HizmetKodu, [string, string?][]> = {
+  web: DUVAR.flatMap((s) => s.slice(0, 2)).map((a) => [`/mockup/${a}-d.webp`]),
+  yazilim: [
+    ["/atolye/salonkolay-panel-hafta.webp", "(min-width: 900px) 52vw, 90vw"],
+    ["/atolye/salonkolay-panel-gun.webp", "(min-width: 900px) 52vw, 90vw"],
+  ],
+  mobil: [
+    ["/atolye/salonkolay-uyg.webp", "100vw"],
+    ["/atolye/stoicum-2.webp", "100vw"],
+    ["/atolye/salonkolay-randevu.webp", "100vw"],
+  ],
+  oyun: [["/atolye/istanbul-life.webp", "100vw"]],
+  film: FILMLER.map((f) => [`/atolye/${f.ad}.webp`, "(min-width: 900px) 34vw, 90vw"]),
+};
+
 /** Her disiplinin altında gösterilecek işler, projenin türünden bulunur. */
-const ILGILI: Record<HizmetKodu, (p: AtolyeProje) => boolean> = {
+export const ILGILI: Record<HizmetKodu, (p: AtolyeProje) => boolean> = {
   web: (p) => p.tur === "web",
   yazilim: (p) => p.tur === "yazilim",
   mobil: (p) =>
@@ -167,6 +183,51 @@ const ILGILI: Record<HizmetKodu, (p: AtolyeProje) => boolean> = {
   oyun: (p) => p.tur === "oyun",
   film: (p) => p.tur === "film",
 };
+
+/** Bir disiplinin sinema karesi: görsel, iddia, kısa metin ve kendi iletişim düğmesi. */
+export function HizmetSahnesi({
+  h,
+  dil,
+  sesli = false,
+  duzey: B = "h3",
+  bagli = false,
+}: {
+  h: Hizmet;
+  dil: DilKodu;
+  /** Filmler sesli oynatıcıyla mı gelsin? */
+  sesli?: boolean;
+  duzey?: "h1" | "h2" | "h3";
+  /** İddia, hizmetin kendi sayfasına bağlansın mı? */
+  bagli?: boolean;
+}) {
+  const t = STUDYO[dil].hizmet;
+  const not: Partial<Record<HizmetKodu, string>> = {
+    yazilim: t.ornekVeri,
+    mobil: t.ornekVeri,
+    oyun: t.oyunNot,
+  };
+  return (
+    <div className="hz-sahne">
+      {gorsel(h.kod, dil, sesli)}
+      <div className="hz-yazi">
+        <p className="hz-ad">{h.ad[dil]}</p>
+        <B className="display">
+          {bagli ? <a href={hizmetYolu(dil, h.kod)}>{h.baslik[dil]}</a> : h.baslik[dil]}
+        </B>
+        <p className="hz-metin">{h.metin[dil]}</p>
+        <a
+          href={wa(dil, h.kod)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn hz-btn"
+        >
+          {t.konus}
+        </a>
+        {not[h.kod] && <p className="hz-not">{not[h.kod]}</p>}
+      </div>
+    </div>
+  );
+}
 
 /**
  * Beş disiplin, beş sahne.
@@ -186,11 +247,6 @@ export default function Hizmetler({
 }) {
   const t = STUDYO[dil].hizmet;
   const B = ayrinti ? "h1" : "h2";
-  const not: Partial<Record<HizmetKodu, string>> = {
-    yazilim: t.ornekVeri,
-    mobil: t.ornekVeri,
-    oyun: t.oyunNot,
-  };
 
   return (
     <section className={`hz ${ayrinti ? "hz-uzun" : ""}`} id="hizmetler" lang={dil}>
@@ -210,23 +266,7 @@ export default function Hizmetler({
           const ilgili = isler.filter(ILGILI[h.kod]);
           return (
             <article key={h.kod} id={h.kod} className={`hz-kare hz-${h.kod}`}>
-              <div className="hz-sahne">
-                {gorsel(h.kod, dil, ayrinti)}
-                <div className="hz-yazi">
-                  <p className="hz-ad">{h.ad[dil]}</p>
-                  <h3 className="display">{h.baslik[dil]}</h3>
-                  <p className="hz-metin">{h.metin[dil]}</p>
-                  <a
-                    href={wa(dil, h.kod)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn hz-btn"
-                  >
-                    {t.konus}
-                  </a>
-                  {not[h.kod] && <p className="hz-not">{not[h.kod]}</p>}
-                </div>
-              </div>
+              <HizmetSahnesi h={h} dil={dil} sesli={ayrinti} bagli />
               {ayrinti && (
                 <div className="gutter hz-ek">
                   <div>

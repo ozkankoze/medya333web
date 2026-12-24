@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { ANA_BASLIK, site } from "@/lib/site";
 import { gtagId } from "@/lib/gtag";
 import { yaziSiniflari } from "@/lib/yazitipi";
 import { kurumSemasi } from "@/lib/seo";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: {
     // ⚠️ ARAMA SONUCUNDA GÖRÜNEN BAŞLIK. Marka sloganı değil, insanların
     // Google'a yazdığı ifade başta durmalı — "web tasarım ajansı".
-    default: "Web Tasarım Ajansı | Kurumsal ve E-Ticaret Siteleri — Medya 333",
+    default: ANA_BASLIK,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     url: site.url,
     siteName: site.name,
-    title: "Web Tasarım Ajansı | Kurumsal ve E-Ticaret Siteleri — Medya 333",
+    title: ANA_BASLIK,
     description: site.description,
     // ⚠️ PAYLAŞIM GÖRSELİ OLMADAN link önizlemesi boş çıkıyordu; WhatsApp ve
     // LinkedIn'de tıklanma oranını doğrudan düşüren bir eksikti.
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Tasarım Ajansı | Kurumsal ve E-Ticaret Siteleri — Medya 333",
+    title: ANA_BASLIK,
     description: site.description,
     images: ["/og.jpg"],
   },
