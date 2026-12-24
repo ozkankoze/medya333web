@@ -1,0 +1,8 @@
+import { ListeSayfasi, listeMeta } from "@/components/atolye/sayfalar";
+
+export const revalidate = 60;
+export const metadata = listeMeta("en");
+
+export default function Sayfa() {
+  return <ListeSayfasi dil="en" />;
+}

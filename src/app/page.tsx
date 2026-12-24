@@ -1,5 +1,6 @@
 import Cursor from "@/components/Cursor";
 import Hero from "@/components/Hero";
+import AcikAtolye from "@/components/atolye/AcikAtolye";
 import Hizmetler from "@/components/Hizmetler";
 import Surec from "@/components/Surec";
 import Sss from "@/components/Sss";
@@ -26,6 +27,7 @@ export default async function Home() {
       <Cursor />
       <main>
         <Hero />
+        <AcikAtolye dil="tr" secili />
         <Hizmetler />
         <Surec />
         <Sss />

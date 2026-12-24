@@ -6,7 +6,14 @@ import { DILLER, type DilKodu } from "@/lib/diller";
  * Bayraklı dil seçici. Üstteki başlık çubuğunda durur.
  * Aktif dil altın çerçeveyle belli olur.
  */
-export default function DilSecici({ aktif }: { aktif: DilKodu }) {
+export default function DilSecici({
+  aktif,
+  yollar,
+}: {
+  aktif: DilKodu;
+  /** Verilirse bayraklar ana sayfa yerine aynı sayfanın diğer dillerine gider. */
+  yollar?: Record<DilKodu, string>;
+}) {
   return (
     <nav
       aria-label="Dil / Language"
@@ -17,7 +24,7 @@ export default function DilSecici({ aktif }: { aktif: DilKodu }) {
         return (
           <Link
             key={d.kod}
-            href={d.yol}
+            href={yollar?.[d.kod] ?? d.yol}
             hrefLang={d.kod}
             title={d.ad}
             aria-label={d.ad}

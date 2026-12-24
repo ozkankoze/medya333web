@@ -2,10 +2,13 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { sektorler } from "@/lib/sektor";
 import { yazilar } from "@/lib/blog";
+import { getAtolye } from "@/lib/atolye";
+import { atolyeDilleri } from "@/lib/atolye-dil";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const blog = yazilar();
+  const atolye = await getAtolye();
 
   return [
     {
@@ -35,6 +38,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     },
+    // Açık Atölye: liste ve proje sayfaları, üç dilde
+    ...["", ...atolye.map((p) => p.slug)].flatMap((slug) => {
+      const diller = atolyeDilleri(slug);
+      return Object.values(diller).map((yol) => ({
+        url: `${site.url}${yol}`,
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: slug ? 0.7 : 0.8,
+        alternates: {
+          languages: Object.fromEntries(
+            Object.entries(diller).map(([k, y]) => [k, `${site.url}${y}`])
+          ),
+        },
+      }));
+    }),
     // Sektöre özel landing sayfaları — outreach bu adreslere gider.
     ...sektorler.map((s) => ({
       url: `${site.url}/${s.slug}`,

@@ -1,0 +1,157 @@
+import { sql } from "@/lib/db";
+import type { DilKodu } from "@/lib/diller";
+import { atolyeProjeleri } from "@/lib/atolye-veri";
+
+/**
+ * AÇIK ATÖLYE — VERİ KATMANI
+ *
+ * Projelerin asıl metni `atolye-veri.ts` içinde durur. Panelden
+ * (/panel/atolye) yapılan her değişiklik veritabanındaki `atolye` tablosuna
+ * yazılır ve koddaki kaydın ÜSTÜNE geçer; eşleştirme `slug` ile yapılır.
+ *
+ * Veritabanı yoksa ya da cevap vermezse sayfalar koddaki haliyle çalışır.
+ */
+
+export type Metin = Record<DilKodu, string>;
+
+export type ProjeTuru = "web" | "yazilim" | "mobil" | "oyun" | "film";
+
+/** Kartın kapladığı alan. `film` yan yana üç perde gösterir. */
+export type KartBoyu = "tam" | "yatay" | "dikey" | "film";
+
+export type Medya = {
+  /**
+   * ekran   → tarayıcı penceresi içinde site görüntüsü
+   * genis   → ekranı boydan boya kaplayan kare
+   * telefon → uygulama ekranı (yan yana gelenler aynı sıraya dizilir)
+   * dongu   → sessiz, kendiliğinden dönen kısa video
+   * film    → sesli tanıtım filmi, tıklanınca açılır
+   */
+  tur: "ekran" | "genis" | "telefon" | "dongu" | "film";
+  src: string;
+  /** Videolarda ilk yüklenmeden önce görünen kare. */
+  poster?: string;
+  aciklama: Metin;
+};
+
+export type AtolyeProje = {
+  slug: string;
+  ad: string;
+  tur: ProjeTuru;
+  durum: "devam" | "tamam";
+  /** 0–100. Tamamlanan işlerde gösterilmez. */
+  ilerleme: number;
+  hizmet: Metin;
+  /** Tek cümle: kartta, detay başında ve arama sonucunda görünür. */
+  ozet: Metin;
+  /** Detay sayfası metni. Paragraflar boş satırla ayrılır. */
+  metin: Metin;
+  /** Kartta görünen kapak. */
+  kapak: string;
+  /** Kapağın henüz bitmemiş hali. Boşsa kapak karartılarak gösterilir. */
+  taslak: string;
+  /** Detay sayfasının geniş açılış karesi. Boşsa kapak kullanılır. */
+  sahne: string;
+  sahneTaslak: string;
+  /** Kartta sessiz dönen önizleme (isteğe bağlı). */
+  onizleme: string;
+  /** Kapak ürün ekranı değil, proje için hazırlanan bir sahneyse true. */
+  kapakSahne: boolean;
+  /** Açılış karesinin altındaki özel not (kaynak, lisans). İsteğe bağlı. */
+  gorselNotu?: Metin;
+  /** Kırpılınca görselin neresi kalsın, örn. "70% 50%". */
+  odak: string;
+  renk: string;
+  boy: KartBoyu;
+  medya: Medya[];
+  baglantilar: { ad: string; url: string }[];
+  sira: number;
+  /** Ana sayfada görselli olarak dursun mu? */
+  vitrin: boolean;
+  yayinda: boolean;
+};
+
+let hazir: Promise<unknown> | null = null;
+
+/** Tabloyu ilk kullanımda oluşturur; elle kurulum gerekmez. */
+export function atolyeTablosu() {
+  if (!sql) return Promise.resolve();
+  hazir ??= sql`
+    CREATE TABLE IF NOT EXISTS atolye (
+      slug        TEXT PRIMARY KEY,
+      veri        JSONB NOT NULL,
+      guncellendi TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `.catch((e: unknown) => {
+    hazir = null;
+    throw e;
+  });
+  return hazir;
+}
+
+/** Sıra: devam edenler önce, sonra `sira` alanı. */
+function sirala(a: AtolyeProje, b: AtolyeProje) {
+  if (a.durum !== b.durum) return a.durum === "devam" ? -1 : 1;
+  return a.sira - b.sira || a.ad.localeCompare(b.ad, "tr");
+}
+
+/** Panel için: gizliler dahil hepsi, kaydın nereden geldiği bilgisiyle. */
+export async function tumAtolye(): Promise<
+  (AtolyeProje & { kaynak: "kod" | "panel" | "degismis" })[]
+> {
+  const kod = new Map(atolyeProjeleri.map((p) => [p.slug, p]));
+  let satirlar: { slug: string; veri: Partial<AtolyeProje> }[] = [];
+  if (sql) {
+    try {
+      await atolyeTablosu();
+      satirlar = (await sql`SELECT slug, veri FROM atolye`) as typeof satirlar;
+    } catch (e) {
+      console.error("atolye okunamadı, koddaki veriye düşüldü:", e);
+    }
+  }
+  const panel = new Map(satirlar.map((s) => [s.slug, s.veri]));
+
+  const liste = atolyeProjeleri.map((p) => {
+    const v = panel.get(p.slug);
+    return v
+      ? { ...p, ...v, slug: p.slug, kaynak: "degismis" as const }
+      : { ...p, kaynak: "kod" as const };
+  });
+  const eklenen = satirlar
+    .filter((s) => !kod.has(s.slug))
+    .map((s) => ({ ...BOS_PROJE, ...s.veri, slug: s.slug, kaynak: "panel" as const }));
+
+  return [...liste, ...eklenen].sort(sirala);
+}
+
+/** Sitede görünen projeler. */
+export async function getAtolye(): Promise<AtolyeProje[]> {
+  return (await tumAtolye()).filter((p) => p.yayinda);
+}
+
+export const BOS_METIN: Metin = { tr: "", en: "", bs: "" };
+
+export const BOS_PROJE: AtolyeProje = {
+  slug: "",
+  ad: "",
+  tur: "web",
+  durum: "devam",
+  ilerleme: 0,
+  hizmet: BOS_METIN,
+  ozet: BOS_METIN,
+  metin: BOS_METIN,
+  kapak: "",
+  taslak: "",
+  sahne: "",
+  sahneTaslak: "",
+  onizleme: "",
+  kapakSahne: false,
+  odak: "50% 50%",
+  renk: "#6B5CF0",
+  boy: "yatay",
+  medya: [],
+  baglantilar: [],
+  sira: 99,
+  vitrin: false,
+  yayinda: false,
+};

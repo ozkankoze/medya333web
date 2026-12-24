@@ -7,6 +7,7 @@ import Showcase from "./Showcase";
 import Form3D from "./Form3D";
 import Footer from "./Footer";
 import DilSecici from "./DilSecici";
+import AcikAtolye from "./atolye/AcikAtolye";
 import { METRIK, WA_MESAJ, type DilKodu, type Sozluk } from "@/lib/diller";
 
 /**
@@ -74,6 +75,9 @@ export default async function YabanciSayfa({
             />
           </div>
         </section>
+
+        {/* ---------- açık atölye ---------- */}
+        <AcikAtolye dil={kod} secili />
 
         {/* ---------- başlık + çağrı ---------- */}
         <section className="relative z-[2] bg-void">
