@@ -36,6 +36,8 @@ const ORAN: Record<string, Oran> = {
   maisonazelia: { d: 5.07, m: 20.38 },
   sunpide: { d: 5.666, m: 13.333 },
   ismailin: { d: 0.632, m: 4.123 },
+  // Telefonda sitenin mobil hali değil, uygulamanın kendi ekranları dönüyor.
+  stoicum: { d: 7.5, m: 9.817 },
 };
 
 const VARSAYILAN: Oran = { d: 2.6, m: 6.0 };
