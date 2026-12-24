@@ -37,5 +37,15 @@ export const monoYazi = JetBrains_Mono({
   variable: "--yt-mono",
 });
 
+/** Yalnızca Medya333 Originals yazısında: önden yüklenmez, gerekince iner. */
+export const italikYazi = Instrument_Serif({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  preload: false,
+  variable: "--yt-italik",
+});
+
 /** <html> etiketine verilecek sınıf listesi. */
-export const yaziSiniflari = `${serifYazi.variable} ${sansYazi.variable} ${monoYazi.variable}`;
+export const yaziSiniflari = `${serifYazi.variable} ${sansYazi.variable} ${monoYazi.variable} ${italikYazi.variable}`;

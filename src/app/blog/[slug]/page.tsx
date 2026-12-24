@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Cursor from "@/components/Cursor";
 import Chat from "@/components/Chat";
 import Footer from "@/components/Footer";
+import Menu from "@/components/studyo/Menu";
 import ProjeKarti from "@/components/ProjeKarti";
 import { getProjects } from "@/lib/projects";
 import { site, waLink } from "@/lib/site";
@@ -139,21 +140,7 @@ export default async function YaziPage({
           />
 
           <div className="gutter">
-            <header className="flex items-center justify-between gap-4 py-[15px]">
-              <Link href="/" className="block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/mockup/logo-beyaz.webp"
-                  alt={site.name}
-                  width={300}
-                  height={133}
-                  className="block h-[26px] w-auto"
-                />
-              </Link>
-              <Link href="/blog" className="pill">
-                Tüm yazılar
-              </Link>
-            </header>
+            <Menu dil="tr" waHref={waLink} />
 
             <div className="gir mx-auto max-w-[68ch] py-12 lg:py-16">
               <div className="mono flex flex-wrap items-center gap-x-4 gap-y-1.5 text-faint">

@@ -34,10 +34,32 @@ export type Medya = {
   aciklama: Metin;
 };
 
+/** Gelişim günlüğündeki tek kayıt. Tarih YYYY-AA-GG biçimindedir. */
+export type GunlukNotu = {
+  tarih: string;
+  metin: Metin;
+  /** Paylaşılmasına izin verilen ekran görüntüsü (isteğe bağlı). */
+  gorsel?: string;
+  gorselAciklama?: Metin;
+};
+
+/**
+ * Gelişim günlüğü. Boş bırakılan alan sayfada hiç görünmez; bilinmeyen
+ * bir şeyi doldurmak yerine boş bırakın.
+ */
+export type Gunluk = {
+  son: Metin;
+  asama: Metin;
+  hedef: Metin;
+  notlar: GunlukNotu[];
+};
+
 export type AtolyeProje = {
   slug: string;
   ad: string;
   tur: ProjeTuru;
+  /** original → Medya333'ün kendi ürünü, musteri → müşteri işi. */
+  kategori: "original" | "musteri";
   durum: "devam" | "tamam";
   /** 0–100. Tamamlanan işlerde gösterilmez. */
   ilerleme: number;
@@ -59,6 +81,9 @@ export type AtolyeProje = {
   kapakSahne: boolean;
   /** Açılış karesinin altındaki özel not (kaynak, lisans). İsteğe bağlı. */
   gorselNotu?: Metin;
+  /** Kartın altında duran kısa kaynak etiketi: örnek veri, lisanslı görsel gibi. */
+  kapakEtiketi?: Metin;
+  gunluk?: Gunluk;
   /** Kırpılınca görselin neresi kalsın, örn. "70% 50%". */
   odak: string;
   renk: string;
@@ -131,10 +156,18 @@ export async function getAtolye(): Promise<AtolyeProje[]> {
 
 export const BOS_METIN: Metin = { tr: "", en: "", bs: "" };
 
+export const BOS_GUNLUK: Gunluk = {
+  son: BOS_METIN,
+  asama: BOS_METIN,
+  hedef: BOS_METIN,
+  notlar: [],
+};
+
 export const BOS_PROJE: AtolyeProje = {
   slug: "",
   ad: "",
   tur: "web",
+  kategori: "musteri",
   durum: "devam",
   ilerleme: 0,
   hizmet: BOS_METIN,

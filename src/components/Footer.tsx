@@ -1,23 +1,38 @@
 import { site } from "@/lib/site";
+import type { DilKodu } from "@/lib/diller";
+import { STUDYO, yol } from "@/lib/studyo-dil";
 
-export default function Footer() {
+export default function Footer({ dil = "tr" }: { dil?: DilKodu }) {
   const yil = new Date().getFullYear();
+  const t = STUDYO[dil];
 
   return (
-    <footer className="relative z-[2] bg-void">
+    <footer className="relative z-[2] bg-void" lang={dil}>
       <div className="gutter">
         <div className="mono flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 border-t border-[var(--line)] pb-8 pt-[18px] text-faint">
           <span>
-            © {yil} {site.name} — Tüm hakları saklıdır
+            © {yil} {site.name} — {t.footer.hak}
           </span>
+          <a href={yol(dil, "/hizmetler")} className="hover:text-chalk">
+            {t.menu.hizmetler}
+          </a>
+          <a href={yol(dil, "/atolye")} className="hover:text-chalk">
+            {t.menu.atolye}
+          </a>
+          <a href={yol(dil, "/originals")} lang="en" className="hover:text-chalk">
+            Originals
+          </a>
+          <a href={yol(dil, "/projeler")} className="hover:text-chalk">
+            {t.menu.projeler}
+          </a>
           {/* ⚠️ HAKKIMIZDA BAĞLANTISI ŞART: sayfaya hiçbir yerden link
               verilmezse hem ziyaretçi bulamaz hem de arama motorları onu
               "yetim sayfa" sayıp daha az güvenir. */}
-          <a href="/hakkimizda" className="hover:text-chalk">
-            Hakkımızda
+          <a href="/hakkimizda" hrefLang="tr" className="hover:text-chalk">
+            {t.footer.hakkimizda}
           </a>
-          <a href="/blog" className="hover:text-chalk">
-            Blog
+          <a href="/blog" hrefLang="tr" className="hover:text-chalk">
+            {t.footer.blog}
           </a>
           {site.parentBrand.url ? (
             <a
@@ -26,10 +41,10 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="hover:text-chalk"
             >
-              Bir {site.parentBrand.name} markasıdır ↗
+              {t.footer.marka} ↗
             </a>
           ) : (
-            <span>Bir {site.parentBrand.name} markasıdır</span>
+            <span>{t.footer.marka}</span>
           )}
         </div>
       </div>

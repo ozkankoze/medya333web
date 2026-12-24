@@ -5,7 +5,7 @@ import { hasDb } from "@/lib/db";
 import { tumAtolye } from "@/lib/atolye";
 import LoginForm from "../LoginForm";
 import AtolyeForm from "./AtolyeForm";
-import { durumAction, ilerlemeAction, silAction, siraAction, yayinAction } from "./actions";
+import { durumAction, ilerlemeAction, notEkleAction, silAction, siraAction, yayinAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -24,6 +24,7 @@ export default async function AtolyePanel({
   if (!(await isLoggedIn())) return <LoginForm />;
   const { eklendi } = await searchParams;
   const hepsi = await tumAtolye();
+  const bugun = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Istanbul" }).format(new Date());
 
   return (
     <div className="min-h-dvh pb-24">
@@ -123,6 +124,35 @@ export default async function AtolyePanel({
                         </form>
                       </span>
                     </div>
+                    <details className="border-t border-line">
+                      <summary className="cursor-pointer px-5 py-3 text-[13.5px] text-muted hover:text-ink">
+                        Günlüğe not ekle ({p.gunluk?.notlar.length ?? 0})
+                      </summary>
+                      <form action={notEkleAction} className="flex flex-wrap items-center gap-2.5 px-5 pb-5">
+                        <input type="hidden" name="slug" value={p.slug} />
+                        <input
+                          name="tarih"
+                          type="date"
+                          required
+                          defaultValue={bugun}
+                          aria-label="Tarih"
+                          className="rounded-lg border border-line bg-paper-2/60 px-3 py-2 text-[13.5px] outline-none focus:border-ink"
+                        />
+                        <input
+                          name="not"
+                          required
+                          maxLength={300}
+                          placeholder="Ne tamamlandı?"
+                          aria-label="Not"
+                          className="min-w-[220px] flex-1 rounded-lg border border-line bg-paper-2/60 px-3 py-2 text-[13.5px] outline-none focus:border-ink"
+                        />
+                        <label className="flex items-center gap-2 text-[13px] text-muted">
+                          <input name="son" type="checkbox" className="h-4 w-4 accent-[#6b5cf0]" />
+                          Son tamamlanan olarak göster
+                        </label>
+                        <button className={dugme}>Ekle</button>
+                      </form>
+                    </details>
                     <details className="border-t border-line">
                       <summary className="cursor-pointer px-5 py-3 text-[13.5px] text-muted hover:text-ink">
                         Metin, görsel ve video düzenle

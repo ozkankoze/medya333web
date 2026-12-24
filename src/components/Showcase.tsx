@@ -21,6 +21,7 @@ export default function Showcase({
   ilkMetin,
   metrikSozluk,
   ziyaretMetni = "Siteye gitmek için tıkla",
+  ipucu = "Bir markanın üstüne gelin",
 }: {
   projects: Project[];
   ilkBaslik: string[];
@@ -29,6 +30,8 @@ export default function Showcase({
   metrikSozluk?: Record<string, string>;
   /** Dizüstünün altındaki bağlantının yazısı. */
   ziyaretMetni?: string;
+  /** Hiçbir marka seçili değilken görünen kısa not. */
+  ipucu?: string;
 }) {
   const [aktif, setAktif] = useState<number | null>(null);
   const [mobil, setMobil] = useState(false);
@@ -160,10 +163,13 @@ export default function Showcase({
       {/* dev iddia */}
       <h1
         ref={baslikRef}
-        className={`display m-0 lg:col-start-2 lg:row-start-2 lg:max-w-[12ch] lg:self-end ${
+        className={`display m-0 lg:col-start-2 lg:row-start-2 lg:self-end ${
           secili && !mobil
-            ? "text-[clamp(2.3rem,6.4vw,5rem)]"
-            : "text-[clamp(2.9rem,12vw,9rem)]"
+            ? "text-[clamp(2.3rem,6.4vw,5rem)] lg:max-w-[12ch]"
+            : ilkBaslik.length > 2
+              ? // üç satırlı iddia: satırlar bölünmez, yükseklik ilk ekranı aşmaz
+                "whitespace-nowrap text-[clamp(2.8rem,12.4vw,6rem)] lg:text-[clamp(3.4rem,min(8.4vw,15svh),8.4rem)]"
+              : "text-[clamp(2.9rem,12vw,9rem)] lg:max-w-[12ch]"
         }`}
       >
         {satirlar.map((s, i) => (
@@ -247,7 +253,7 @@ export default function Showcase({
           <span key={e}>{e}</span>
         ))}
         {!secili && !mobil && (
-          <span className="text-faint">Bir markanın üstüne gelin</span>
+          <span className="text-faint">{ipucu}</span>
         )}
       </div>
 

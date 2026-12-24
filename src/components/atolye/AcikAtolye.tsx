@@ -33,9 +33,12 @@ function DevBaslik({
 export default async function AcikAtolye({
   dil,
   secili = false,
+  bolum,
 }: {
   dil: DilKodu;
   secili?: boolean;
+  /** Verilirse yalnızca o yarısı çizilir (ana sayfada araya hizmetler girer). */
+  bolum?: "devam" | "tamam";
 }) {
   const t = ATOLYE_SOZLUK[dil];
   const hepsi = await getAtolye();
@@ -43,16 +46,16 @@ export default async function AcikAtolye({
   const ayir = (durum: AtolyeProje["durum"]) => {
     const l = hepsi.filter((p) => p.durum === durum);
     return secili
-      ? { gorselli: l.filter((p) => p.vitrin), satir: l.filter((p) => !p.vitrin) }
+      ? { gorselli: l.filter((p) => p.vitrin), satir: l.filter((p) => !p.vitrin && !(durum === "tamam" && p.kategori === "original")) }
       : { gorselli: l, satir: [] };
   };
   const devam = ayir("devam");
   const tamam = ayir("tamam");
 
   return (
-    <div className="at" id="atolye" lang={dil}>
-      <Goz />
-      {(devam.gorselli.length > 0 || devam.satir.length > 0) && (
+    <div className="at" id={bolum === "tamam" ? undefined : "atolye"} lang={dil}>
+      {bolum !== "tamam" && <Goz />}
+      {bolum !== "tamam" && (devam.gorselli.length > 0 || devam.satir.length > 0) && (
         <section className="at-bolum at-devam">
           <div className="gutter at-bas">
             <div data-goz="">
@@ -79,7 +82,7 @@ export default async function AcikAtolye({
         </section>
       )}
 
-      {(tamam.gorselli.length > 0 || tamam.satir.length > 0) && (
+      {bolum !== "devam" && (tamam.gorselli.length > 0 || tamam.satir.length > 0) && (
         <section className="at-bolum at-tamam">
           <div className="gutter at-bas">
             <div data-goz="">
@@ -106,7 +109,7 @@ export default async function AcikAtolye({
         </section>
       )}
 
-      {secili && (
+      {secili && bolum !== "devam" && (
         <div className="gutter at-tumu">
           <a href={atolyeYolu(dil)} className="display">
             {t.tumu}

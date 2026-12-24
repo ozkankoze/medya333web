@@ -100,6 +100,10 @@ export const process = [
 
 export const faqs = [
   {
+    q: "Web sitesi dışında ne yapıyorsunuz?",
+    a: "Beş alanda üretiyoruz: web tasarım ve e-ticaret, özel yazılım ve ERP, mobil uygulama, oyun ve yapay zekâ ile reklam filmi. STOICUM, SalonKolay, Istanbul Life ve Altı Üstü Futbol kendi ürünlerimiz.",
+  },
+  {
     q: "Bir web sitesi ne kadar sürede teslim edilir?",
     a: "İçerikler (yazı, görsel, logo) hazır olduğunda kurumsal bir site 2–7 günde yayına alınıyor. Ürün kataloğu olan e-ticaret projelerinde süre, ürün verisinin ne kadar düzenli olduğuna göre değişir. Süreyi en çok etkileyen şey içerik hazırlığıdır.",
   },

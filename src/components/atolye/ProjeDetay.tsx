@@ -7,8 +7,10 @@ import type { DilKodu } from "@/lib/diller";
 import { ATOLYE_SOZLUK, atolyeYolu, cevir, yuzde } from "@/lib/atolye-dil";
 import { kirintiSemasi } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { STUDYO, yol } from "@/lib/studyo-dil";
 import Goz from "./Goz";
 import Gorsel from "./Gorsel";
+import Gunluk from "./Gunluk";
 import { cizgiStili, Kadraj } from "./Tezgah";
 import UstCubuk, { Konusalim } from "./UstCubuk";
 import { Dongu, Film } from "./Video";
@@ -170,13 +172,17 @@ export default async function ProjeDetay({
       <Cursor />
       <div className="at pd" lang={dil} style={{ "--renk": p.renk } as CSSProperties}>
         <Goz />
-        <UstCubuk dil={dil} slug={p.slug} />
+        <UstCubuk dil={dil} slug={p.slug} tur={p.tur} />
         <main>
           <div className="gutter pd-ust">
             <nav className="mono pd-yol" aria-label={t.atolye}>
               <a href={atolyeYolu(dil)}>{t.atolye}</a>
               <span aria-hidden>/</span>
-              <span>{p.durum === "devam" ? t.uretiliyor : t.tamamlandi}</span>
+              {p.kategori === "original" ? (
+                <a href={yol(dil, "/originals")} lang="en">{STUDYO[dil].originals.kategori}</a>
+              ) : (
+                <span>{STUDYO[dil].originals.musteri}</span>
+              )}
             </nav>
             <h1
               className="display pd-ad"
@@ -264,6 +270,8 @@ export default async function ProjeDetay({
             </div>
           </div>
 
+          <Gunluk p={p} dil={dil} />
+
           {p.medya.length > 0 ? (
             <Malzemeler p={p} dil={dil} />
           ) : (
@@ -281,10 +289,10 @@ export default async function ProjeDetay({
               </a>
             </nav>
           )}
-          <Konusalim dil={dil} />
+          <Konusalim dil={dil} tur={p.tur} />
         </main>
       </div>
-      <Footer />
+      <Footer dil={dil} />
     </>
   );
 }

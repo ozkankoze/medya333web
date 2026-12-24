@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
+import { hizmetler, type HizmetKodu } from "@/lib/hizmetler";
+import "./studyo/studyo.css";
 
 /**
  * WhatsApp sohbet kutusu.
@@ -15,6 +17,7 @@ import { site } from "@/lib/site";
 export default function Chat() {
   const [mesaj, setMesaj] = useState("");
   const [saat, setSaat] = useState("");
+  const [secili, setSecili] = useState<HizmetKodu | null>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const gonderRef = useRef<HTMLAnchorElement>(null);
 
@@ -34,6 +37,19 @@ export default function Chat() {
     ta.style.height = `${Math.min(110, ta.scrollHeight)}px`;
   }, [mesaj]);
 
+  /** Hizmet seçilince mesaj kutusuna o hizmetin hazır cümlesi gelir. */
+  const sec = (kod: HizmetKodu) => {
+    const yeni = hizmetler.find((h) => h.kod === kod)!.mesaj.tr;
+    const eski = secili && hizmetler.find((h) => h.kod === secili)!.mesaj.tr;
+    setMesaj((m) => {
+      // Ziyaretçinin kendi yazdığını silme, yalnızca hazır cümleyi değiştir.
+      const kalan = eski && m.startsWith(eski) ? m.slice(eski.length).trimStart() : m.trim();
+      return `${yeni} ${kalan}`.slice(0, 600);
+    });
+    setSecili(kod);
+    taRef.current?.focus({ preventScroll: true });
+  };
+
   const temiz = mesaj.trim();
   const href = temiz
     ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(temiz)}`
@@ -51,11 +67,23 @@ export default function Chat() {
               Ne yapmak istediğinizi birkaç cümleyle yazın. Gönder&apos;e basınca
               WhatsApp açılır, mesajınız hazır gelir — tekrar yazmanıza gerek yok.
             </p>
+            <div className="sc" role="group" aria-label="Hangi konuda yazıyorsunuz?">
+              {hizmetler.map((h) => (
+                <button
+                  key={h.kod}
+                  type="button"
+                  aria-pressed={secili === h.kod}
+                  onClick={() => sec(h.kod)}
+                >
+                  {h.kisa.tr}
+                </button>
+              ))}
+            </div>
             <div className="mono mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-mute">
               <a href={`tel:${site.phoneRaw}`} className="hover:text-chalk">
                 {site.phoneDisplay}
               </a>
-              <a href={`mailto:${site.email}`} className="hover:text-chalk">
+              <a href={`mailto:${site.email}`} lang="en" className="hover:text-chalk">
                 {site.email}
               </a>
               <a
@@ -124,16 +152,16 @@ export default function Chat() {
                   Merhaba 👋 Medya 333&apos;ten yazıyoruz.
                 </p>
                 <p className="max-w-[84%] self-start whitespace-pre-wrap break-words rounded-[9px] rounded-tl-[2px] bg-[#202c33] px-[11px] pb-1.5 pt-[7px] text-[14px] leading-[1.45] text-[#e9edef]">
-                  Ne yaptırmak istiyorsunuz? Mevcut siteniz varsa adresini de
-                  yazın.
+                  Web sitesi, yazılım, uygulama, oyun ya da film: aklınızdaki
+                  işi birkaç cümleyle yazın.
                 </p>
                 <p
                   className={`mt-1.5 max-w-[84%] self-end whitespace-pre-wrap break-words rounded-[9px] rounded-tr-[2px] bg-[#005c4b] px-[11px] pb-1.5 pt-[7px] text-[14px] leading-[1.45] ${
-                    temiz ? "text-[#e9edef]" : "text-[#e9edef]/40"
+                    temiz ? "text-[#e9edef]" : "text-[#e9edef]/75"
                   }`}
                 >
                   {temiz || "Mesajınız burada görünecek…"}
-                  <span className="mt-0.5 block text-right text-[10.5px] tabular-nums text-[#e9edef]/55">
+                  <span className="mt-0.5 block text-right text-[10.5px] tabular-nums text-[#e9edef]/75">
                     {saat}
                   </span>
                 </p>

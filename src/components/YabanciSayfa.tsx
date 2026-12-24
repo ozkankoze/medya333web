@@ -6,9 +6,16 @@ import Cursor from "./Cursor";
 import Showcase from "./Showcase";
 import Form3D from "./Form3D";
 import Footer from "./Footer";
-import DilSecici from "./DilSecici";
+import Menu from "./studyo/Menu";
+import Disiplinler from "./studyo/Disiplinler";
+import Hizmetler from "./studyo/Hizmetler";
+import Originals from "./studyo/Originals";
+import { getAtolye } from "@/lib/atolye";
+import { projeleriCevir } from "@/lib/proje-ceviri";
+import { hizmetler, wa } from "@/lib/hizmetler";
+import { STUDYO } from "@/lib/studyo-dil";
 import AcikAtolye from "./atolye/AcikAtolye";
-import { METRIK, WA_MESAJ, type DilKodu, type Sozluk } from "@/lib/diller";
+import { METRIK, type DilKodu, type Sozluk } from "@/lib/diller";
 
 /**
  * /en ve /bs sayfalarının gövdesi.
@@ -22,16 +29,14 @@ export default async function YabanciSayfa({
   kod: Exclude<DilKodu, "tr">;
   s: Sozluk;
 }) {
-  const projects = await getProjects();
+  const projects = projeleriCevir(await getProjects(), kod);
   const ilk = projects[0] ? mockupSrc(projects[0].image_url) : null;
-  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    WA_MESAJ[kod]
-  )}`;
+  const isler = await getAtolye();
 
   return (
     <>
       <Cursor />
-      <main>
+      <main lang={kod}>
         {/* ---------- üst bölüm ---------- */}
         <section className="relative isolate flex min-h-[620px] flex-col overflow-hidden lg:min-h-[min(840px,94svh)]">
           {ilk && (
@@ -47,49 +52,41 @@ export default async function YabanciSayfa({
           />
 
           <div className="gutter relative z-[4]">
-            <header className="gir grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 py-[15px]">
-              <span className="pill justify-self-start">{s.sehir}</span>
-              <span className="justify-self-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/mockup/logo-beyaz.webp"
-                  alt={site.name}
-                  width={300}
-                  height={133}
-                  className="block h-[26px] w-auto lg:h-[30px]"
-                />
-              </span>
-              <span className="justify-self-end">
-                <DilSecici aktif={kod} />
-              </span>
-            </header>
+            <div className="gir">
+              <Menu dil={kod} waHref={wa(kod)} />
+            </div>
           </div>
 
           <div className="gutter relative z-[2] flex flex-1">
             <Showcase
               projects={projects}
-              ilkBaslik={s.vitrinBaslik}
-              ilkMetin={s.vitrinMetin}
+              ilkBaslik={STUDYO[kod].slogan}
+              ilkMetin={STUDYO[kod].heroMetin}
               metrikSozluk={METRIK[kod]}
               ziyaretMetni={kod === "bs" ? "Posjetite stranicu" : "Visit the site"}
+              ipucu={kod === "bs" ? "Pređite mišem preko brenda" : "Hover over a brand"}
             />
           </div>
+          <Disiplinler dil={kod} />
         </section>
 
-        {/* ---------- açık atölye ---------- */}
-        <AcikAtolye dil={kod} secili />
+        {/* ---------- stüdyo: üretilenler, disiplinler, bitenler, kendi ürünlerimiz ---------- */}
+        <AcikAtolye dil={kod} secili bolum="devam" />
+        <Hizmetler dil={kod} />
+        <AcikAtolye dil={kod} secili bolum="tamam" />
+        <Originals dil={kod} isler={isler} />
 
         {/* ---------- başlık + çağrı ---------- */}
         <section className="relative z-[2] bg-void">
           <div className="gutter py-16 md:py-24">
-            <h1 className="display max-w-[16ch] text-[40px] leading-[1.05] md:text-[64px]">
+            <h2 className="display max-w-[16ch] text-[40px] leading-[1.05] md:text-[64px]">
               {s.baslik}
-            </h1>
+            </h2>
             <p className="mt-7 max-w-[62ch] text-[17px] leading-relaxed text-mute md:text-[19px]">
               {s.altBaslik}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="btn">
+              <a href={wa(kod, "web")} target="_blank" rel="noopener noreferrer" className="btn">
                 {s.cta}
               </a>
               <span className="text-[14px] text-faint">{s.ctaAlt}</span>
@@ -212,7 +209,7 @@ export default async function YabanciSayfa({
         </section>
 
         {/* ---------- iletişim ---------- */}
-        <section className="relative z-[2] bg-void">
+        <section id="iletisim" className="relative z-[2] bg-void">
           <div className="gutter pb-20 md:pb-28">
             <div className="card p-8 md:p-12">
               <h2 className="display text-[30px] leading-tight md:text-[40px]">
@@ -221,8 +218,23 @@ export default async function YabanciSayfa({
               <p className="mt-5 max-w-[54ch] text-[16.5px] leading-relaxed text-mute">
                 {s.iletisim.metin}
               </p>
+              {/* Her disiplin kendi hazır mesajıyla açılır */}
+              <ul className="mt-8 flex flex-wrap gap-2.5">
+                {hizmetler.map((h) => (
+                  <li key={h.kod}>
+                    <a
+                      href={wa(kod, h.kod)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-full border border-[var(--line)] px-4 py-2 text-[14.5px] text-chalk transition-colors hover:border-chalk"
+                    >
+                      {h.kisa[kod]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn">
+                <a href={wa(kod)} target="_blank" rel="noopener noreferrer" className="btn">
                   {s.iletisim.wa} · {site.phoneDisplay}
                 </a>
                 <a href={`mailto:${site.email}`} className="btn btn-ghost">
@@ -242,7 +254,7 @@ export default async function YabanciSayfa({
         </section>
       </main>
 
-      <Footer />
+      <Footer dil={kod} />
     </>
   );
 }

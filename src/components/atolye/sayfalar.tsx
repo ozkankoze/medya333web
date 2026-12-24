@@ -83,7 +83,7 @@ export function ListeSayfasi({ dil }: { dil: DilKodu }) {
         <AcikAtolye dil={dil} />
         <Konusalim dil={dil} />
       </main>
-      <Footer />
+      <Footer dil={dil} />
     </>
   );
 }

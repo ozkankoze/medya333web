@@ -3,6 +3,7 @@ import Link from "next/link";
 import Cursor from "@/components/Cursor";
 import Chat from "@/components/Chat";
 import Footer from "@/components/Footer";
+import Menu from "@/components/studyo/Menu";
 import { site, waLink } from "@/lib/site";
 import { tarihYaz, yazilar } from "@/lib/blog";
 
@@ -33,26 +34,7 @@ export default function BlogPage() {
       <main>
         <section className="border-b border-[var(--line)]">
           <div className="gutter">
-            <header className="flex items-center justify-between gap-4 py-[15px]">
-              <Link href="/" className="block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/mockup/logo-beyaz.webp"
-                  alt={site.name}
-                  width={300}
-                  height={133}
-                  className="block h-[26px] w-auto"
-                />
-              </Link>
-              <a
-                href={waLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pill"
-              >
-                WhatsApp
-              </a>
-            </header>
+            <Menu dil="tr" waHref={waLink} />
 
             <div className="py-14 lg:py-20">
               <span className="mono text-faint">Blog</span>

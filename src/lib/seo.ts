@@ -54,6 +54,10 @@ export function kurumSemasi(): Sema {
     //    modellerin "bu firma ne yapar" sorusunu yanıtlamasını kolaylaştırır.
     knowsAbout: [
       "Web sitesi tasarımı",
+      "Özel yazılım ve ERP",
+      "Mobil uygulama geliştirme",
+      "Oyun geliştirme",
+      "Yapay zekâ ile reklam filmi",
       "Kurumsal web sitesi",
       "E-ticaret sitesi kurulumu",
       "Ürün kataloğu ve teklif sistemi",
@@ -66,6 +70,10 @@ export function kurumSemasi(): Sema {
       "E-Ticaret Sitesi Kurulumu",
       "SEO",
       "Landing Page Tasarımı",
+      "Özel Yazılım ve ERP Geliştirme",
+      "Mobil Uygulama Geliştirme",
+      "Oyun Geliştirme",
+      "AI Reklam Filmi",
     ],
   };
 }

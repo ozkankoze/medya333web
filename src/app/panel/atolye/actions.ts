@@ -6,9 +6,11 @@ import { isLoggedIn } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import {
   atolyeTablosu,
+  BOS_GUNLUK,
   BOS_PROJE,
   tumAtolye,
   type AtolyeProje,
+  type GunlukNotu,
   type KartBoyu,
   type Medya,
   type Metin,
@@ -62,6 +64,8 @@ function tazele() {
   for (const d of ["", "/en", "/bs"]) {
     revalidatePath(d || "/");
     revalidatePath(`${d}/atolye`);
+    revalidatePath(`${d}/hizmetler`);
+    revalidatePath(`${d}/originals`);
     revalidatePath(`${d}/atolye/[slug]`, "page");
   }
   revalidatePath("/sitemap.xml");
@@ -91,6 +95,46 @@ function medyaOku(s: string): Medya[] {
     }));
 }
 
+const TARIH = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+
+/** Satır biçimi: tarih | TR | EN | BS | görsel | görsel yazısı TR | EN | BS */
+function notlariOku(s: string): GunlukNotu[] {
+  return s
+    .split("\n")
+    .map((l) => l.split("|").map((x) => x.trim()))
+    .filter((l) => TARIH.test(l[0]) && l[1])
+    .slice(0, 200)
+    .map(([tarih, tr, en = "", bs = "", gorsel = "", gtr = "", gen = "", gbs = ""]) => ({
+      tarih,
+      metin: { tr, en, bs },
+      ...(adres(gorsel)
+        ? { gorsel, gorselAciklama: { tr: gtr, en: gen, bs: gbs } }
+        : {}),
+    }));
+}
+
+/** Listeden hızlı not: en yeni not aynı zamanda "son tamamlanan" olabilir. */
+export async function notEkleAction(fd: FormData) {
+  await guard();
+  const p = await bul(fd);
+  const [yeni] = notlariOku(
+    [fd.get("tarih"), fd.get("not")]
+      .map((x) => String(x ?? "").replace(/[|\n\r]+/g, " ").trim())
+      .join(" | ")
+  );
+  if (!yeni) throw new Error("Tarih ve not zorunludur.");
+  const g = p.gunluk ?? BOS_GUNLUK;
+  await yaz({
+    ...p,
+    gunluk: {
+      ...g,
+      notlar: [yeni, ...g.notlar],
+      ...(fd.get("son") === "on" ? { son: yeni.metin } : {}),
+    },
+  });
+  tazele();
+}
+
 export async function kaydetAction(fd: FormData) {
   await guard();
   const ad = metin(fd, "ad", 80);
@@ -111,12 +155,20 @@ export async function kaydetAction(fd: FormData) {
     ad,
     tur: (metin(fd, "tur", 10) || "web") as ProjeTuru,
     boy: (metin(fd, "boy", 10) || "yatay") as KartBoyu,
+    kategori: fd.get("kategori") === "original" ? "original" : "musteri",
     durum: fd.get("durum") === "tamam" ? "tamam" : "devam",
     ilerleme: oran(fd.get("ilerleme")),
     hizmet: ucDil(fd, "hizmet", 80),
     ozet: ucDil(fd, "ozet", 220),
     metin: ucDil(fd, "metin", 4000),
     gorselNotu: ucDil(fd, "gorselNotu", 240),
+    kapakEtiketi: ucDil(fd, "kapakEtiketi", 80),
+    gunluk: {
+      son: ucDil(fd, "gunluk_son", 200),
+      asama: ucDil(fd, "gunluk_asama", 200),
+      hedef: ucDil(fd, "gunluk_hedef", 200),
+      notlar: notlariOku(metin(fd, "gunluk_notlar", 40000)),
+    },
     kapak: adres(metin(fd, "kapak")),
     taslak: adres(metin(fd, "taslak")),
     sahne: adres(metin(fd, "sahne")),

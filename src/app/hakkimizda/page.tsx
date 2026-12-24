@@ -3,6 +3,7 @@ import Link from "next/link";
 import Cursor from "@/components/Cursor";
 import Chat from "@/components/Chat";
 import Footer from "@/components/Footer";
+import Menu from "@/components/studyo/Menu";
 import { getProjects } from "@/lib/projects";
 import { sektorler } from "@/lib/sektor";
 import { site, waLink } from "@/lib/site";
@@ -27,7 +28,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Hakkımızda",
   description:
-    "Medya 333, İstanbul merkezli bir web tasarım ve geliştirme stüdyosudur. Kurumsal site, e-ticaret ve ürün kataloğu projeleri yapar. Kurucu: Özkan Köse.",
+    "Medya 333, İstanbul merkezli bir tasarım ve teknoloji stüdyosudur. Web tasarım, e-ticaret, özel yazılım, mobil uygulama, oyun ve AI reklam filmi üretir. Kurucu: Özkan Köse.",
   alternates: { canonical: "/hakkimizda" },
   openGraph: {
     type: "website",
@@ -36,18 +37,18 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `Hakkımızda | ${site.name}`,
     description:
-      "İstanbul merkezli web tasarım ve geliştirme stüdyosu. Kurumsal site, e-ticaret, ürün kataloğu ve teklif sistemleri.",
+      "İstanbul merkezli tasarım ve teknoloji stüdyosu. Web tasarım, e-ticaret, özel yazılım, mobil uygulama, oyun ve AI reklam filmi.",
   },
 };
 
 const SSS = [
   {
     q: "Medya 333 nedir?",
-    a: "Medya 333, İstanbul merkezli bir web tasarım ve geliştirme stüdyosudur. Kurumsal web siteleri, e-ticaret siteleri, ürün kataloğu ve teklif sistemleri ile landing page projeleri yapar.",
+    a: "Medya 333, İstanbul merkezli bir tasarım ve teknoloji stüdyosudur. Beş alanda üretim yapar: web tasarım ve e-ticaret, özel yazılım ve ERP, mobil uygulama geliştirme, oyun geliştirme ve yapay zekâ ile reklam filmi.",
   },
   {
     q: "Medya 333 hangi hizmetleri veriyor?",
-    a: "Kurumsal web sitesi tasarımı, e-ticaret sitesi kurulumu, ürün kataloğu ve teklif akışı, landing page tasarımı, SEO uyumlu yapı kurulumu ve çok dilli site yayını.",
+    a: "Kurumsal web sitesi tasarımı, e-ticaret sitesi kurulumu, ürün kataloğu ve teklif akışı, landing page, SEO ve çok dilli site yayını; özel yazılım ve ERP; iPhone ve Android uygulamaları; oyun geliştirme; yapay zekâ ile ürün ve marka reklam filmleri.",
   },
   {
     q: "Bir site kaç günde teslim ediliyor?",
@@ -97,21 +98,7 @@ export default async function HakkimizdaPage() {
       <main>
         <section className="border-b border-[var(--line)]">
           <div className="gutter">
-            <header className="flex items-center justify-between gap-4 py-[15px]">
-              <Link href="/" className="block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/mockup/logo-beyaz.webp"
-                  alt={site.name}
-                  width={300}
-                  height={133}
-                  className="block h-[26px] w-auto"
-                />
-              </Link>
-              <Link href="/blog" className="pill">
-                Blog
-              </Link>
-            </header>
+            <Menu dil="tr" waHref={waLink} />
 
             <div className="gir mx-auto max-w-[68ch] py-12 lg:py-16">
               <p className="mono text-faint">Hakkımızda</p>
@@ -124,9 +111,9 @@ export default async function HakkimizdaPage() {
                 Medya 333 nedir?
               </h1>
               <p className="mt-6 text-[17px] leading-[1.7] text-chalk">
-                <strong>Medya 333</strong>, İstanbul merkezli bir web tasarım ve geliştirme
-                stüdyosudur. Kurumsal web siteleri, e-ticaret siteleri, ürün kataloğu ve
-                teklif sistemleri ile landing page projeleri yapar. Kurucusu{" "}
+                <strong>Medya 333</strong>, İstanbul merkezli bir tasarım ve teknoloji
+                stüdyosudur. Web tasarım ve e-ticaret, özel yazılım ve ERP, mobil uygulama,
+                oyun ve yapay zekâ ile reklam filmi üretir. Kurucusu{" "}
                 <strong>Özkan Köse</strong>’dir. Siteler hazır tema üzerine kurulmaz, her proje
                 o firma için sıfırdan yazılır; içerikler hazır olduğunda kurumsal bir site{" "}
                 <strong>2–7 günde</strong> yayına alınır.
@@ -138,6 +125,10 @@ export default async function HakkimizdaPage() {
                 <li>E-ticaret sitesi kurulumu, ürün kataloğu, filtreleme ve teklif sepeti</li>
                 <li>Landing page ve kampanya sayfaları</li>
                 <li>SEO uyumlu yapı, hız ve mobil uyum</li>
+                <li>Özel yazılım, ERP, randevu ve yönetim panelleri</li>
+                <li>iPhone ve Android uygulamaları</li>
+                <li>PC, Steam ve mobil oyun geliştirme</li>
+                <li>Yapay zekâ ile ürün ve marka reklam filmleri</li>
                 <li>Çok dilli yayın (Türkçe, İngilizce, Boşnakça)</li>
                 <li>Teslimden sonra içerik yönetimi ve bakım</li>
               </ul>

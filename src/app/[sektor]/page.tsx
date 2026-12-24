@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import Cursor from "@/components/Cursor";
 import Chat from "@/components/Chat";
 import Footer from "@/components/Footer";
+import Menu from "@/components/studyo/Menu";
 import { getProjects, metricList, prettyHost } from "@/lib/projects";
 import { sektorBul, sektorler } from "@/lib/sektor";
 import { hizmetSemasi, kirintiSemasi, sssSemasi } from "@/lib/seo";
-import { site, waLink } from "@/lib/site";
+import { site } from "@/lib/site";
+import { wa } from "@/lib/hizmetler";
 
 export const revalidate = 60;
 export const dynamicParams = false;
@@ -90,26 +92,7 @@ export default async function SektorPage({
         {/* başlık */}
         <section className="border-b border-[var(--line)]">
           <div className="gutter">
-            <header className="flex items-center justify-between gap-4 py-[15px]">
-              <a href="/" className="block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/mockup/logo-beyaz.webp"
-                  alt={site.name}
-                  width={300}
-                  height={133}
-                  className="block h-[26px] w-auto"
-                />
-              </a>
-              <a
-                href={waLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pill"
-              >
-                WhatsApp
-              </a>
-            </header>
+            <Menu dil="tr" waHref={wa("tr", "web")} />
 
             <div className="grid gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
               <div className="min-w-0 lg:col-span-7">
@@ -131,7 +114,7 @@ export default async function SektorPage({
                 </p>
                 <div className="mt-8">
                   <a
-                    href={waLink}
+                    href={wa("tr", "web")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn"

@@ -2,7 +2,9 @@ import type { CSSProperties } from "react";
 import type { AtolyeProje } from "@/lib/atolye";
 import type { DilKodu } from "@/lib/diller";
 import { ATOLYE_SOZLUK, atolyeYolu, cevir } from "@/lib/atolye-dil";
+import { STUDYO } from "@/lib/studyo-dil";
 import Gorsel from "./Gorsel";
+import { Marka } from "./Tezgah";
 import { Dongu } from "./Video";
 
 /** Tamamlanan iş: kaydırdıkça perdeden açılan geniş kare. */
@@ -57,8 +59,16 @@ export default function Sahne({ p, dil }: { p: AtolyeProje; dil: DilKodu }) {
       )}
       <a href={atolyeYolu(dil, p.slug)} className="sh-kunye">
         <h3 className="display sh-ad">{p.ad}</h3>
-        <span className="sh-hizmet">{cevir(p.hizmet, dil)}</span>
+        <span className="sh-hizmet">
+          {cevir(p.hizmet, dil)}
+          {p.kategori === "original" && <Marka />}
+        </span>
         <span className="sh-ozet">{cevir(p.ozet, dil)}</span>
+        {(p.kapakEtiketi?.tr || p.kapakSahne) && (
+        <span className="tz-etiket">
+          {p.kapakEtiketi?.tr ? cevir(p.kapakEtiketi, dil) : STUDYO[dil].konsept}
+        </span>
+      )}
         <span className="at-incele">{t.incele}</span>
       </a>
     </li>

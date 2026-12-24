@@ -38,16 +38,6 @@ export type Sozluk = {
   meta: { baslik: string; aciklama: string };
 };
 
-const ORTAK_WA_EN =
-  "Hello, I saw your website. I would like to talk about a website for my business.";
-const ORTAK_WA_BS =
-  "Zdravo, vidio sam vašu stranicu. Želio bih razgovarati o izradi web stranice.";
-
-export const WA_MESAJ: Record<"en" | "bs", string> = {
-  en: ORTAK_WA_EN,
-  bs: ORTAK_WA_BS,
-};
-
 /** Vitrindeki rozetler veritabanında Türkçe duruyor; burada çevriliyor. */
 export const METRIK: Record<"en" | "bs", Record<string, string>> = {
   en: {
@@ -124,7 +114,7 @@ export const SOZLUK: Record<"en" | "bs", Sozluk> = {
     sehir: "Istanbul",
     baslik: "Your website, live in two days",
     altBaslik:
-      "Medya 333 is a web studio from Istanbul. We build every site from scratch for that one business — no ready-made templates. Hotels, hostels, cafés and small companies.",
+      "Medya 333 is a design and technology studio from Istanbul. Websites are where most clients start, and we build every site from scratch for that one business — no ready-made templates. Hotels, hostels, cafés and small companies.",
     vitrinBaslik: ["Your face", "on the internet"],
     vitrinMetin:
       "We work from Istanbul. From a simple presentation site to a catalogue with hundreds of products, we build how a brand looks online: design, code and launch, all from one hand.",
@@ -244,7 +234,7 @@ export const SOZLUK: Record<"en" | "bs", Sozluk> = {
     meta: {
       baslik: "Medya 333 — Websites for small businesses, live in two days",
       aciklama:
-        "Web studio from Istanbul. Custom-coded websites for hotels, hostels, cafés and small businesses. Domain and hosting included the first year, live in two days.",
+        "Design and technology studio in Istanbul: custom-coded websites live in two days, plus software, mobile apps, games and AI ad films.",
     },
   },
 
@@ -253,7 +243,7 @@ export const SOZLUK: Record<"en" | "bs", Sozluk> = {
     sehir: "Istanbul",
     baslik: "Vaša web stranica, online za dva dana",
     altBaslik:
-      "Medya 333 je web studio iz Istanbula. Svaku stranicu pišemo od nule za taj jedan biznis — bez gotovih šablona. Hoteli, hosteli, kafići i male firme.",
+      "Medya 333 je dizajnerski i tehnološki studio iz Istanbula. Većina klijenata počinje s web stranicom, a svaku pišemo od nule za taj jedan biznis — bez gotovih šablona. Hoteli, hosteli, kafići i male firme.",
     vitrinBaslik: ["Vaše lice", "na internetu"],
     vitrinMetin:
       "Radimo iz Istanbula. Od jednostavne prezentacione stranice do kataloga sa stotinama proizvoda, gradimo kako vaš brend izgleda na internetu: dizajn, kod i objava, sve na jednom mjestu.",
@@ -373,7 +363,7 @@ export const SOZLUK: Record<"en" | "bs", Sozluk> = {
     meta: {
       baslik: "Medya 333 — Web stranice za male biznise, online za dva dana",
       aciklama:
-        "Web studio iz Istanbula. Stranice pisane od nule za hotele, hostele, kafiće i male firme. Domena i hosting uključeni prve godine, online za dva dana.",
+        "Dizajnerski i tehnološki studio iz Istanbula: web stranice pisane od nule, online za dva dana, te softver, mobilne aplikacije, igre i AI reklamni filmovi.",
     },
   },
 };

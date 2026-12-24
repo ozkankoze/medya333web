@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { AtolyeProje } from "@/lib/atolye";
 import type { DilKodu } from "@/lib/diller";
 import { ATOLYE_SOZLUK, atolyeYolu, cevir, yuzde } from "@/lib/atolye-dil";
+import { STUDYO } from "@/lib/studyo-dil";
 import Gorsel from "./Gorsel";
 
 /**
@@ -62,6 +63,15 @@ export const cizgiStili = (p: AtolyeProje) =>
     "--renk": p.renk,
   }) as CSSProperties;
 
+/** Medya333 Originals işareti. */
+export function Marka() {
+  return (
+    <span className="or-marka">
+      Medya333 <i>Originals</i>
+    </span>
+  );
+}
+
 const ALAN: Record<string, string> = {
   tam: "100vw",
   yatay: "(min-width: 900px) 64vw, 100vw",
@@ -78,7 +88,15 @@ export default function Tezgah({ p, dil }: { p: AtolyeProje; dil: DilKodu }) {
         <Kadraj p={p} dil={dil} sizes={ALAN[p.boy]} />
         <div className="tz-kunye">
           <h3 className="display tz-ad">{p.ad}</h3>
-          <span className="tz-hizmet">{cevir(p.hizmet, dil)}</span>
+          <span className="tz-hizmet">
+            {cevir(p.hizmet, dil)}
+            {p.kategori === "original" && <Marka />}
+          </span>
+          {(p.kapakEtiketi?.tr || p.kapakSahne) && (
+            <span className="tz-etiket">
+              {p.kapakEtiketi?.tr ? cevir(p.kapakEtiketi, dil) : STUDYO[dil].konsept}
+            </span>
+          )}
           <span className="at-incele">{t.incele}</span>
         </div>
       </a>

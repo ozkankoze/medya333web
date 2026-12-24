@@ -1,5 +1,5 @@
 import type { AtolyeProje, Medya, Metin } from "@/lib/atolye";
-import { BOS_METIN, BOS_PROJE } from "@/lib/atolye";
+import { BOS_GUNLUK, BOS_METIN, BOS_PROJE } from "@/lib/atolye";
 import { kaydetAction } from "./actions";
 
 const alan =
@@ -75,6 +75,7 @@ const medyaYaz = (l: Medya[]) =>
 
 export default function AtolyeForm({ p = BOS_PROJE }: { p?: AtolyeProje }) {
   const yeni = !p.slug;
+  const g = p.gunluk ?? BOS_GUNLUK;
   return (
     <form action={kaydetAction} className="grid gap-4 sm:grid-cols-2">
       <input type="hidden" name="slug" value={p.slug} />
@@ -117,6 +118,45 @@ export default function AtolyeForm({ p = BOS_PROJE }: { p?: AtolyeProje }) {
       </p>
 
       <Diller ad="gorselNotu" baslik="Görsel kaynağı notu" m={p.gorselNotu ?? BOS_METIN} />
+
+      <Diller ad="kapakEtiketi" baslik="Kapak etiketi (örnek veri, lisanslı görsel…)" m={p.kapakEtiketi ?? BOS_METIN} />
+
+      <fieldset className="grid gap-4 border-y border-line py-5 sm:col-span-2 sm:grid-cols-2">
+        <legend className="pr-3 text-[14px] font-semibold">Gelişim günlüğü</legend>
+        <Diller ad="gunluk_son" baslik="Son tamamlanan" m={g.son} />
+        <Diller ad="gunluk_asama" baslik="Güncel aşama" m={g.asama} />
+        <Diller ad="gunluk_hedef" baslik="Sıradaki hedef" m={g.hedef} />
+        <label className="sm:col-span-2">
+          <span className={etiket}>
+            Tarihli notlar (satır satır: YYYY-AA-GG | TR | EN | BS | görsel | görsel yazısı TR |
+            EN | BS)
+          </span>
+          <textarea
+            name="gunluk_notlar"
+            rows={5}
+            wrap="off"
+            defaultValue={g.notlar
+              .map((n) =>
+                [
+                  n.tarih,
+                  n.metin.tr,
+                  n.metin.en,
+                  n.metin.bs,
+                  n.gorsel ?? "",
+                  n.gorselAciklama?.tr ?? "",
+                  n.gorselAciklama?.en ?? "",
+                  n.gorselAciklama?.bs ?? "",
+                ].join(" | ")
+              )
+              .join("\n")}
+            className={`${alan} resize-y font-mono text-[12.5px]`}
+          />
+          <span className={`${not} block`}>
+            Boş bırakılan alan sitede görünmez. Yalnızca gerçekten yapılmış işi ve müşterinin
+            paylaşılmasına izin verdiği ekranı yazın.
+          </span>
+        </label>
+      </fieldset>
 
       <Yol ad="kapak" baslik="Kapak görseli" d={p.kapak} ornek="/atolye/proje.webp" />
       <Yol
@@ -168,6 +208,13 @@ export default function AtolyeForm({ p = BOS_PROJE }: { p?: AtolyeProje }) {
           />
         </label>
       </div>
+      <label>
+        <span className={etiket}>Kategori</span>
+        <select name="kategori" defaultValue={p.kategori} className={alan}>
+          <option value="musteri">Müşteri projesi</option>
+          <option value="original">Medya333 Originals (kendi ürünümüz)</option>
+        </select>
+      </label>
       <label>
         <span className={etiket}>Görselin odağı (soldan% üstten%)</span>
         <input name="odak" defaultValue={p.odak} className={alan} placeholder="50% 50%" />

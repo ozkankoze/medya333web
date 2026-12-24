@@ -15,11 +15,11 @@ import { services } from "@/lib/content";
 export default function Hizmetler() {
   return (
     <section
-      id="hizmetler"
+      id="web-hizmetleri"
       className="relative z-[2] border-t border-[var(--line)] bg-void"
     >
       <div className="gutter py-14 lg:py-20">
-        <p className="mono text-faint">Hizmetler</p>
+        <p className="mono text-faint">Web tasarım & e-ticaret</p>
 
         <h2 className="duz mt-3 max-w-[22ch] text-[clamp(1.8rem,4.4vw,2.9rem)]">
           Web tasarım ve yazılım hizmetlerimiz
@@ -31,18 +31,20 @@ export default function Hizmetler() {
           kullanmıyoruz; her site o firma için sıfırdan yazılıyor.
         </p>
 
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-10 grid gap-x-12 sm:grid-cols-2">
           {services.map((h) => (
-            <li key={h.title} className="bg-void p-7">
-              <h3 className="text-[19px] font-medium leading-tight text-chalk">
-                {h.title}
-              </h3>
-              <p className="mt-3 text-[15.5px] leading-[1.65] text-mute">
+            <div key={h.title} className="border-t border-[var(--line)] py-6">
+              <dt>
+                <h3 className="text-[19px] font-medium leading-tight text-chalk">
+                  {h.title}
+                </h3>
+              </dt>
+              <dd className="mt-2.5 max-w-[52ch] text-[15.5px] leading-[1.65] text-mute">
                 {h.text}
-              </p>
-            </li>
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
 
         <p className="mt-8 text-[16px] leading-[1.7] text-mute">
           Belirli bir sektörde çalışıyorsanız:{" "}

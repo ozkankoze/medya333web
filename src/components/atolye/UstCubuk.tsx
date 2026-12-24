@@ -1,51 +1,34 @@
-import DilSecici from "@/components/DilSecici";
-import { WA_MESAJ, type DilKodu } from "@/lib/diller";
+import Menu from "@/components/studyo/Menu";
+import type { DilKodu } from "@/lib/diller";
+import type { ProjeTuru } from "@/lib/atolye";
 import { ATOLYE_SOZLUK, atolyeDilleri } from "@/lib/atolye-dil";
-import { site, waLink } from "@/lib/site";
+import { wa } from "@/lib/hizmetler";
 
-export const atolyeWa = (dil: DilKodu) =>
-  dil === "tr"
-    ? waLink
-    : `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(WA_MESAJ[dil])}`;
-
-/** Atölye sayfalarının üst çubuğu: ana sayfadakiyle aynı düzen. */
-export default function UstCubuk({ dil, slug }: { dil: DilKodu; slug?: string }) {
-  const t = ATOLYE_SOZLUK[dil];
+/** Atölye sayfalarının üst çubuğu. Detayda WhatsApp o işin türüyle açılır. */
+export default function UstCubuk({
+  dil,
+  slug,
+  tur,
+}: {
+  dil: DilKodu;
+  slug?: string;
+  tur?: ProjeTuru;
+}) {
   return (
     <div className="gutter relative z-[4]">
-      <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 py-[15px]">
-        <a
-          href={dil === "tr" ? "/" : `/${dil}`}
-          className="pill justify-self-start transition-colors hover:bg-white/20"
-        >
-          {t.anaSayfa}
-        </a>
-        <a href={dil === "tr" ? "/" : `/${dil}`} className="justify-self-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/mockup/logo-beyaz.webp"
-            alt={site.name}
-            width={300}
-            height={133}
-            className="block h-[26px] w-auto lg:h-[30px]"
-          />
-        </a>
-        <span className="justify-self-end">
-          <DilSecici aktif={dil} yollar={atolyeDilleri(slug)} />
-        </span>
-      </header>
+      <Menu dil={dil} waHref={wa(dil, tur)} yollar={atolyeDilleri(slug)} />
     </div>
   );
 }
 
-export function Konusalim({ dil }: { dil: DilKodu }) {
+export function Konusalim({ dil, tur }: { dil: DilKodu; tur?: ProjeTuru }) {
   const t = ATOLYE_SOZLUK[dil];
   return (
-    <section className="gutter">
+    <section className="gutter" id="iletisim">
       <div className="at-konus">
         <h2 className="display">{t.konusBaslik}</h2>
         <p>{t.konusMetin}</p>
-        <a href={atolyeWa(dil)} target="_blank" rel="noopener noreferrer" className="btn">
+        <a href={wa(dil, tur)} target="_blank" rel="noopener noreferrer" className="btn">
           {t.konus}
         </a>
       </div>

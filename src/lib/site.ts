@@ -11,16 +11,16 @@ export const site = {
   // medya333.com ve medya333web.com buraya yönlenir.
   // Sitemap, canonical ve JSON-LD hep bunu kullanır — sonundaki / olmayacak.
   url: "https://www.medya333.com",
-  tagline: "Web Tasarım & Geliştirme",
+  tagline: "Hayal ederiz. Tasarlarız. Hayata geçiririz.",
   description:
-    "İstanbul'da kurumsal web sitesi, e-ticaret ve landing page tasarlıyoruz. Hazır tema değil, firmanıza özel kod. 10 firma yayında — projeleri inceleyin.",
+    "İstanbul'da web tasarım ve e-ticaret, özel yazılım ve ERP, mobil uygulama, oyun ve AI reklam filmi üreten stüdyo. Hazır tema yok, her iş size özel.",
 
   // ---- İLETİŞİM ----
   phoneDisplay: "0537 010 86 11",
   phoneRaw: "+905370108611", // tel: linki için, boşluksuz
   whatsapp: "905370108611", // wa.me linki için, + ve boşluk olmadan
   whatsappMessage:
-    "Merhaba, web sitesi yaptırmak istiyorum. Bilgi alabilir miyim?",
+    "Merhaba Medya 333, aklımda bir proje var (web sitesi, yazılım, mobil uygulama, oyun ya da reklam filmi). Konuşabilir miyiz?",
   email: "info@medya333.com",
   address: "", // ofis adresi eklemek istersen buraya yaz, otomatik görünür
 

@@ -1,4 +1,6 @@
-import type { AtolyeProje } from "@/lib/atolye";
+import type { AtolyeProje, Metin } from "@/lib/atolye";
+
+const BOS_METIN: Metin = { tr: "", en: "", bs: "" };
 
 /**
  * AÇIK ATÖLYE — PROJELER
@@ -10,6 +12,8 @@ import type { AtolyeProje } from "@/lib/atolye";
  *  · Yayından kaldır    → `yayinda: false`
  *  · Sırayı değiştir    → `sira` (küçük olan önce)
  *  · Ana sayfaya koy    → `vitrin: true`
+ *  · Günlüğe not ekle → `gunluk.notlar` (en yeni en üstte olmak zorunda değil)
+ *  · Originals'a al     → `kategori: "original"`
  *  · Görsel değiştir    → dosyayı public/atolye/ içine koy, yolunu yaz
  *
  * ⚠️ DOĞRULANMAMIŞ BİLGİ YAZMA: teslim tarihi, indirme sayısı, satış sonucu
@@ -22,6 +26,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
     slug: "inc-loto",
     ad: "INC Loto",
     tur: "web",
+    kategori: "musteri",
     durum: "devam",
     ilerleme: 80,
     hizmet: {
@@ -45,6 +50,49 @@ export const atolyeProjeleri: AtolyeProje[] = [
     sahneTaslak: "",
     onizleme: "",
     kapakSahne: false,
+    gunluk: {
+      son: {
+        tr: "Lockout istasyonu ve şalter canlandırması",
+        en: "The lockout station and the switch-off animation",
+        bs: "Lockout stanica i animacija isključivanja",
+      },
+      asama: {
+        tr: "Site geliştirme sürümünde. Ürün grupları, eğitim sayfası ve etkileşimli kilitleme anlatımı hazır.",
+        en: "The site is in its development build. Product groups, the training page and the interactive lockout demo are ready.",
+        bs: "Stranica je u razvojnoj verziji. Grupe proizvoda, stranica za obuku i interaktivni prikaz zaključavanja su spremni.",
+      },
+      hedef: BOS_METIN,
+      notlar: [
+        {
+          tarih: "2026-12-24",
+          metin: {
+            tr: "Lockout istasyonu ve ziyaretçinin deneyebildiği şalter canlandırması yeni sitede çalışıyor.",
+            en: "The lockout station and the switch-off animation visitors can try are working on the new site.",
+            bs: "Lockout stanica i animacija isključivanja koju posjetioci mogu isprobati rade na novoj stranici.",
+          },
+          gorsel: "/atolye/inc-loto-salter.webp",
+          gorselAciklama: {
+            tr: "Geliştirme sürümü",
+            en: "Development build",
+            bs: "Razvojna verzija",
+          },
+        },
+        {
+          tarih: "2026-12-16",
+          metin: {
+            tr: "Ürün grupları sayfası ve grup sayfaları tamamlandı.",
+            en: "The product groups page and the individual group pages were completed.",
+            bs: "Završene su stranica s grupama proizvoda i pojedinačne stranice grupa.",
+          },
+          gorsel: "/atolye/inc-loto-gruplar.webp",
+          gorselAciklama: {
+            tr: "Geliştirme sürümü",
+            en: "Development build",
+            bs: "Razvojna verzija",
+          },
+        },
+      ],
+    },
     odak: "50% 50%",
     renk: "#D33A2F",
     boy: "yatay",
@@ -95,6 +143,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
     slug: "alti-ustu-futbol",
     ad: "Altı Üstü Futbol",
     tur: "oyun",
+    kategori: "original",
     durum: "devam",
     ilerleme: 65,
     hizmet: {
@@ -131,6 +180,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
     slug: "istanbul-life",
     ad: "Istanbul Life",
     tur: "oyun",
+    kategori: "original",
     durum: "devam",
     ilerleme: 15,
     hizmet: { tr: "Steam oyunu", en: "Steam game", bs: "Igra za Steam" },
@@ -154,6 +204,70 @@ export const atolyeProjeleri: AtolyeProje[] = [
       tr: "Görseller: oyun için lisansladığımız İstiklal Caddesi çevresi. Yapım: Leartes Studios. Oyun içi ekran değildir.",
       en: "Images: the İstiklal Street environment we licensed for the game, made by Leartes Studios. Not in-game screens.",
       bs: "Slike: okruženje ulice İstiklal koje smo licencirali za igru, autor Leartes Studios. Nisu ekrani iz igre.",
+    },
+    gunluk: {
+      son: {
+        tr: "İnsan karakterler: oyuncu karakteri ve 15 farklı mahalle sakini",
+        en: "Human characters: the player character and 15 different neighbours",
+        bs: "Ljudski likovi: lik igrača i 15 različitih komšija",
+      },
+      asama: {
+        tr: "Karakter hareketleri. Koşu ve merdiven animasyonları iyileştiriliyor.",
+        en: "Character movement. Running and stair animations are being improved.",
+        bs: "Kretanje likova. Poboljšavaju se animacije trčanja i stepenica.",
+      },
+      hedef: {
+        tr: "İstiklal Caddesi'ni haritaya eklemek, ardından araç ve trafik sistemi",
+        en: "Adding İstiklal Street to the map, then vehicles and traffic",
+        bs: "Dodavanje ulice İstiklal na mapu, zatim vozila i saobraćaj",
+      },
+      notlar: [
+        {
+          tarih: "2026-12-22",
+          metin: {
+            tr: "İstiklal Caddesi çevre paketi oyun için lisanslandı (Leartes Studios).",
+            en: "The İstiklal Street environment pack was licensed for the game (Leartes Studios).",
+            bs: "Paket okruženja ulice İstiklal licenciran je za igru (Leartes Studios).",
+          },
+        },
+        {
+          tarih: "2026-12-21",
+          metin: {
+            tr: "Oyuna insan karakterler girdi: oyuncu karakteri ve 15 farklı görünümde mahalle sakini.",
+            en: "Human characters entered the game: the player character and neighbours in 15 different looks.",
+            bs: "U igru su ušli ljudski likovi: lik igrača i komšije u 15 različitih izgleda.",
+          },
+        },
+        {
+          tarih: "2026-12-20",
+          metin: {
+            tr: "Market, kafe, ev ve Galata Kulesi'nin içine girilebiliyor. Gece gündüz döngüsü çalışıyor.",
+            en: "The market, café, home and Galata Tower can be entered. The day and night cycle works.",
+            bs: "Može se ući u prodavnicu, kafić, stan i Galata kulu. Radi izmjena dana i noći.",
+          },
+        },
+        {
+          tarih: "2026-12-19",
+          metin: {
+            tr: "İlk demo sahnesi kuruldu: 71 bina cephesi, Galata Kulesi ve 280 sokak eşyası.",
+            en: "The first demo scene was built: 71 building facades, Galata Tower and 280 street props.",
+            bs: "Izgrađena je prva demo scena: 71 fasada, Galata kula i 280 uličnih predmeta.",
+          },
+        },
+        {
+          tarih: "2026-12-18",
+          metin: {
+            tr: "Galata'nın arazisi ve sokakları üç boyutlu modellenmeye başlandı.",
+            en: "3D modelling of Galata's terrain and streets began.",
+            bs: "Počelo je 3D modeliranje terena i ulica Galate.",
+          },
+        },
+      ],
+    },
+    kapakEtiketi: {
+      tr: "Lisanslı çevre görseli, Leartes Studios",
+      en: "Licensed environment image, Leartes Studios",
+      bs: "Licencirana slika okruženja, Leartes Studios",
     },
     odak: "58% 50%",
     renk: "#E0A25C",
@@ -196,6 +310,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
     slug: "for5x",
     ad: "For5x",
     tur: "web",
+    kategori: "musteri",
     durum: "devam",
     ilerleme: 25,
     hizmet: {
@@ -232,6 +347,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
     slug: "alina-otomotiv",
     ad: "Alina Otomotiv",
     tur: "yazilim",
+    kategori: "musteri",
     durum: "devam",
     ilerleme: 10,
     hizmet: {
@@ -255,6 +371,16 @@ export const atolyeProjeleri: AtolyeProje[] = [
     sahneTaslak: "",
     onizleme: "",
     kapakSahne: true,
+    gunluk: {
+      son: BOS_METIN,
+      asama: {
+        tr: "Başlangıç aşaması",
+        en: "Early stage",
+        bs: "Početna faza",
+      },
+      hedef: BOS_METIN,
+      notlar: [],
+    },
     odak: "58% 50%",
     renk: "#6F7BFF",
     boy: "yatay",
@@ -270,6 +396,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
     slug: "sunpide",
     ad: "Sunpide",
     tur: "web",
+    kategori: "musteri",
     durum: "tamam",
     ilerleme: 100,
     hizmet: {
@@ -293,6 +420,43 @@ export const atolyeProjeleri: AtolyeProje[] = [
     sahneTaslak: "",
     onizleme: "/atolye/sunpide-acilis.mp4",
     kapakSahne: false,
+    gunluk: {
+      son: {
+        tr: "Medya 333 tanıtım filmi",
+        en: "The Medya 333 promo film",
+        bs: "Promotivni film Medya 333",
+      },
+      asama: {
+        tr: "Site yayında",
+        en: "The site is live",
+        bs: "Stranica je objavljena",
+      },
+      hedef: BOS_METIN,
+      notlar: [
+        {
+          tarih: "2026-12-23",
+          metin: {
+            tr: "Sitenin kendi animasyonlarından 30 saniyelik tanıtım filmi hazırlandı.",
+            en: "A 30-second promo film was made from the site's own animations.",
+            bs: "Od animacija same stranice napravljen je promotivni film od 30 sekundi.",
+          },
+          gorsel: "/atolye/sunpide-film.webp",
+          gorselAciklama: {
+            tr: "Tanıtım filminden",
+            en: "From the promo film",
+            bs: "Iz promotivnog filma",
+          },
+        },
+        {
+          tarih: "2026-12-22",
+          metin: {
+            tr: "Dijital menüdeki fiyatlar güncellendi.",
+            en: "Prices in the digital menu were updated.",
+            bs: "Ažurirane su cijene u digitalnom meniju.",
+          },
+        },
+      ],
+    },
     odak: "50% 50%",
     renk: "#D79A3C",
     boy: "tam",
@@ -340,8 +504,9 @@ export const atolyeProjeleri: AtolyeProje[] = [
   },
   {
     slug: "stoicum",
-    ad: "Stoicum",
+    ad: "STOICUM",
     tur: "mobil",
+    kategori: "original",
     durum: "tamam",
     ilerleme: 100,
     hizmet: { tr: "Mobil uygulama", en: "Mobile app", bs: "Mobilna aplikacija" },
@@ -361,6 +526,37 @@ export const atolyeProjeleri: AtolyeProje[] = [
     sahneTaslak: "",
     onizleme: "",
     kapakSahne: false,
+    gunluk: {
+      son: {
+        tr: "App Store yayını",
+        en: "App Store release",
+        bs: "Objava na App Storeu",
+      },
+      asama: {
+        tr: "App Store'da yayında, iPhone için",
+        en: "Live on the App Store for iPhone",
+        bs: "Dostupno na App Storeu za iPhone",
+      },
+      hedef: BOS_METIN,
+      notlar: [
+        {
+          tarih: "2026-12-11",
+          metin: {
+            tr: "1.0.0 sürümü App Store incelemesinden geçti.",
+            en: "Version 1.0.0 passed App Store review.",
+            bs: "Verzija 1.0.0 prošla je pregled App Storea.",
+          },
+        },
+        {
+          tarih: "2026-12-10",
+          metin: {
+            tr: "1.0.0 sürümü App Store incelemesine gönderildi.",
+            en: "Version 1.0.0 was submitted for App Store review.",
+            bs: "Verzija 1.0.0 poslana je na pregled App Storeu.",
+          },
+        },
+      ],
+    },
     odak: "80% 40%",
     renk: "#C9A25A",
     boy: "dikey",
@@ -417,6 +613,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
     slug: "maison-azelia",
     ad: "Maison Azelia",
     tur: "web",
+    kategori: "musteri",
     durum: "tamam",
     ilerleme: 100,
     hizmet: {
@@ -478,6 +675,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
     slug: "rg-reklam-filmleri",
     ad: "R&G",
     tur: "film",
+    kategori: "musteri",
     durum: "tamam",
     ilerleme: 100,
     hizmet: {
@@ -501,6 +699,49 @@ export const atolyeProjeleri: AtolyeProje[] = [
     sahneTaslak: "",
     onizleme: "",
     kapakSahne: false,
+    gunluk: {
+      son: {
+        tr: "Kürklü bot filmi",
+        en: "The fur-lined boots film",
+        bs: "Film o čizmama s krznom",
+      },
+      asama: {
+        tr: "İki film tamamlandı",
+        en: "Two films completed",
+        bs: "Završena dva filma",
+      },
+      hedef: BOS_METIN,
+      notlar: [
+        {
+          tarih: "2026-12-23",
+          metin: {
+            tr: "Kürklü bot filmi tamamlandı.",
+            en: "The fur-lined boots film was completed.",
+            bs: "Završen je film o čizmama s krznom.",
+          },
+          gorsel: "/atolye/rg-film-2.webp",
+          gorselAciklama: {
+            tr: "Filmden bir kare",
+            en: "A frame from the film",
+            bs: "Kadar iz filma",
+          },
+        },
+        {
+          tarih: "2026-12-22",
+          metin: {
+            tr: "Erkek kışlık bot filmi tamamlandı.",
+            en: "The men's winter boots film was completed.",
+            bs: "Završen je film o muškim zimskim čizmama.",
+          },
+          gorsel: "/atolye/rg-film-1.webp",
+          gorselAciklama: {
+            tr: "Filmden bir kare",
+            en: "A frame from the film",
+            bs: "Kadar iz filma",
+          },
+        },
+      ],
+    },
     odak: "50% 60%",
     renk: "#E8B45A",
     boy: "film",
@@ -547,6 +788,159 @@ export const atolyeProjeleri: AtolyeProje[] = [
     baglantilar: [],
     sira: 4,
     vitrin: true,
+    yayinda: true,
+  },
+  {
+    slug: "salonkolay",
+    ad: "SalonKolay",
+    tur: "yazilim",
+    kategori: "original",
+    durum: "tamam",
+    ilerleme: 100,
+    hizmet: {
+      tr: "Randevu platformu ve mobil uygulama",
+      en: "Booking platform and mobile app",
+      bs: "Platforma za termine i mobilna aplikacija",
+    },
+    ozet: {
+      tr: "Kuaför ve güzellik salonları için randevu sitesi, yönetim paneli ve mobil uygulama.",
+      en: "A booking site, management panel and mobile app for hair and beauty salons.",
+      bs: "Stranica za termine, upravljački panel i mobilna aplikacija za frizerske i kozmetičke salone.",
+    },
+    metin: {
+      tr: "SalonKolay'da her salonun kendi sayfası var. Müşteri hizmeti, kişiyi ve saati seçip randevusunu alıyor; salon da günü, takvimi ve kasayı tek panelden yönetiyor.\n\nMobil uygulamada randevu konuşarak eklenebiliyor: \"Yarın ikide Ayşe hanıma saç kesimi\" deyince form kendiliğinden doluyor. Hatırlatma mesajı WhatsApp'ta hazır açılıyor.",
+      en: "In SalonKolay every salon has its own page. Customers choose a service, a person and a time to book, while the salon manages its day, calendar and cash from one panel.\n\nIn the mobile app an appointment can be added by voice: say \"a haircut for Ayşe tomorrow at two\" in Turkish and the form fills itself in. Reminder messages open ready to send in WhatsApp.",
+      bs: "U platformi SalonKolay svaki salon ima svoju stranicu. Klijent bira uslugu, osobu i vrijeme, a salon dan, kalendar i blagajnu vodi iz jednog panela.\n\nU mobilnoj aplikaciji termin se može dodati govorom: kažete na turskom \"sutra u dva šišanje za Ayşe\" i obrazac se sam popuni. Poruka s podsjetnikom otvara se spremna u WhatsAppu.",
+    },
+    kapak: "/atolye/salonkolay.webp",
+    taslak: "",
+    sahne: "/atolye/salonkolay-panel-hafta.webp",
+    sahneTaslak: "",
+    onizleme: "",
+    kapakSahne: false,
+    kapakEtiketi: {
+      tr: "Ekranlarda örnek veri var",
+      en: "Screens show sample data",
+      bs: "Ekrani prikazuju probne podatke",
+    },
+    gorselNotu: {
+      tr: "Ekranlardaki randevular, kişiler ve telefonlar örnek veridir.",
+      en: "Appointments, people and phone numbers on the screens are sample data.",
+      bs: "Termini, osobe i telefoni na ekranima su probni podaci.",
+    },
+    gunluk: {
+      son: {
+        tr: "1.0.1 sürümü: WhatsApp ile hatırlatma",
+        en: "Version 1.0.1: reminders through WhatsApp",
+        bs: "Verzija 1.0.1: podsjetnici putem WhatsAppa",
+      },
+      asama: {
+        tr: "Site ve panel yayında",
+        en: "The site and the panel are live",
+        bs: "Stranica i panel su objavljeni",
+      },
+      hedef: BOS_METIN,
+      notlar: [
+        {
+          tarih: "2026-11-25",
+          metin: {
+            tr: "Mobil uygulama 1.0.1: WhatsApp ile hatırlatma eklendi.",
+            en: "Mobile app 1.0.1: reminders through WhatsApp were added.",
+            bs: "Mobilna aplikacija 1.0.1: dodani su podsjetnici putem WhatsAppa.",
+          },
+        },
+        {
+          tarih: "2026-11-10",
+          metin: {
+            tr: "Uygulamaya konuşarak ve elle randevu ekleme geldi.",
+            en: "Adding appointments by voice and by hand came to the app.",
+            bs: "U aplikaciju je došlo dodavanje termina govorom i ručno.",
+          },
+          gorsel: "/atolye/salonkolay-ses.webp",
+          gorselAciklama: {
+            tr: "Konuşarak randevu ekleme ekranı, örnek veri",
+            en: "Voice appointment screen, sample data",
+            bs: "Ekran za dodavanje termina govorom, probni podaci",
+          },
+        },
+        {
+          tarih: "2026-11-03",
+          metin: {
+            tr: "Salon paneli uygulamasının ilk sürümü: bugün, takvim, kasa ve ayarlar.",
+            en: "First version of the salon panel app: today, calendar, cash and settings.",
+            bs: "Prva verzija aplikacije: danas, kalendar, blagajna i postavke.",
+          },
+        },
+        {
+          tarih: "2026-10-30",
+          metin: {
+            tr: "İngilizce dil, e-posta bildirimi, haftalık ve aylık takvim eklendi.",
+            en: "English, email notifications and weekly and monthly calendars were added.",
+            bs: "Dodani su engleski jezik, obavještenja e-mailom te sedmični i mjesečni kalendar.",
+          },
+        },
+        {
+          tarih: "2026-10-29",
+          metin: {
+            tr: "İlk sürüm: salon sayfası, randevu akışı ve salon paneli.",
+            en: "First version: salon page, booking flow and salon panel.",
+            bs: "Prva verzija: stranica salona, tok rezervacije i panel.",
+          },
+        },
+      ],
+    },
+    odak: "50% 30%",
+    renk: "#B5566E",
+    boy: "dikey",
+    medya: [
+      {
+        tur: "dongu",
+        src: "/atolye/salonkolay-panel-gun.mp4",
+        poster: "/atolye/salonkolay-panel-gun.webp",
+        aciklama: {
+          tr: "Salon panelinde bir gün, örnek veri",
+          en: "A day in the salon panel, sample data",
+          bs: "Jedan dan u panelu salona, probni podaci",
+        },
+      },
+      {
+        tur: "telefon",
+        src: "/atolye/salonkolay-uyg.webp",
+        aciklama: { tr: "Bugün ekranı", en: "Today screen", bs: "Ekran Danas" },
+      },
+      {
+        tur: "telefon",
+        src: "/atolye/salonkolay-ses.webp",
+        aciklama: { tr: "Konuşarak randevu", en: "Booking by voice", bs: "Termin govorom" },
+      },
+      {
+        tur: "telefon",
+        src: "/atolye/salonkolay-takvim.webp",
+        aciklama: { tr: "Takvim", en: "Calendar", bs: "Kalendar" },
+      },
+      {
+        tur: "telefon",
+        src: "/atolye/salonkolay-randevu.webp",
+        aciklama: {
+          tr: "Müşterinin gördüğü randevu sayfası",
+          en: "The booking page customers see",
+          bs: "Stranica za rezervaciju koju vidi klijent",
+        },
+      },
+      {
+        tur: "film",
+        src: "/atolye/film-salonkolay.mp4",
+        poster: "/atolye/film-salonkolay.webp",
+        aciklama: {
+          tr: "SalonKolay tanıtım filmi, 30 saniye",
+          en: "SalonKolay promo film, 30 seconds, in Turkish",
+          bs: "Promotivni film SalonKolay, 30 sekundi, na turskom",
+        },
+      },
+    ],
+    baglantilar: [{ ad: "salonkolay.com", url: "https://www.salonkolay.com" }],
+    sira: 5,
+    vitrin: false,
     yayinda: true,
   },
 ];
