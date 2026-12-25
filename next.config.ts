@@ -10,6 +10,13 @@ const eskiPanel = process.env.ESKI_PANEL_URL?.trim();
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // medya333web.com aynı siteyi ikinci kez gösteriyordu; tek adres kalsın.
+      {
+        source: "/:yol((?!api/).*)",
+        has: [{ type: "host", value: "(?:www\\.)?medya333web\\.com" }],
+        destination: "https://www.medya333.com/:yol",
+        permanent: true,
+      },
       {
         source: "/admin",
         destination: eskiPanel || "/panel",

@@ -33,7 +33,8 @@ export function kurumSemasi(): Sema {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": `${site.url}/#kurum`,
-    name: site.name,
+    // Google İşletme Profili'ndeki adla aynı: "Medya 333".
+    name: site.parentBrand.name,
     url: site.url,
     description: site.description,
     slogan: site.tagline,
@@ -41,9 +42,14 @@ export function kurumSemasi(): Sema {
     email: site.email,
     image: `${site.url}/mockup/logo-beyaz.webp`,
     logo: `${site.url}/mockup/logo-beyaz.webp`,
-    ...(site.address
-      ? { address: { "@type": "PostalAddress", addressLocality: site.address } }
-      : {}),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.adres.sokak,
+      addressLocality: site.adres.ilce,
+      addressRegion: site.adres.il,
+      postalCode: site.adres.postaKodu,
+      addressCountry: site.adres.ulke,
+    },
     areaServed: [
       { "@type": "Country", name: "Türkiye" },
       { "@type": "City", name: "İstanbul" },

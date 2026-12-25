@@ -206,6 +206,16 @@ export default async function HakkimizdaPage() {
                   @{site.instagramKullanici}
                 </a>
                 <br />
+                LinkedIn:{" "}
+                <a
+                  href={site.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-chalk underline-offset-4 hover:underline"
+                >
+                  Medya 333
+                </a>
+                <br />
                 Konum: İstanbul, Türkiye
               </p>
 

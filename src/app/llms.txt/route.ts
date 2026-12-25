@@ -40,6 +40,7 @@ export async function GET() {
     `- İletişim: ${site.phoneDisplay} · ${site.email}`,
     `- Site: ${site.url}`,
     `- Instagram: ${site.social.instagram}`,
+    `- LinkedIn: ${site.social.linkedin}`,
     "",
     "## Diller",
     "",

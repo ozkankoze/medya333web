@@ -22,16 +22,23 @@ export const site = {
   whatsappMessage:
     "Merhaba Medya 333, aklımda bir proje var (web sitesi, yazılım, mobil uygulama, oyun ya da reklam filmi). Konuşabilir miyiz?",
   email: "info@medya333.com",
-  address: "", // ofis adresi eklemek istersen buraya yaz, otomatik görünür
+  // Google İşletme Profili'ndekiyle birebir aynı olmalı; biri değişince diğeri de.
+  adres: {
+    sokak: "Altınşehir Mahallesi, Ermiş Sokak No:12",
+    ilce: "Ümraniye",
+    il: "İstanbul",
+    postaKodu: "34775",
+    ulke: "TR",
+  },
 
   // Instagram kullanıcı adı tek yerde: metinlerde @ ile yazdığımız her
   // yer buradan okuyor, hesap değişince tek satır yetiyor.
-  instagramKullanici: "medya333web",
+  instagramKullanici: "medya333_studio",
 
   social: {
-    instagram: "https://instagram.com/medya333web",
+    instagram: "https://www.instagram.com/medya333_studio/",
     facebook: "",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/company/medya333/",
     youtube: "",
   },
 
