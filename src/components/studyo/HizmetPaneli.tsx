@@ -71,7 +71,7 @@ export default function HizmetPaneli({
     <div className="at hz hz-uzun" lang={dil}>
       <Goz />
       <section className={`hz-kare hz-${h.kod}`}>
-        <HizmetSahnesi h={h} dil={dil} sesli duzey={duzey} />
+        <HizmetSahnesi h={h} dil={dil} sesli hemen={duzey === "h1"} duzey={duzey} />
       </section>
 
       <section className="gutter hz-ek">

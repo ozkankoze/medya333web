@@ -10,6 +10,7 @@ import { kirintiSemasi } from "@/lib/seo";
 import { ANA_BASLIK, site } from "@/lib/site";
 import { STUDYO, ucYol, yol } from "@/lib/studyo-dil";
 import { kaynak } from "@/components/atolye/Gorsel";
+import { duvarGorseli } from "@/lib/mockup";
 import { ILK_KARELER } from "./Hizmetler";
 import HizmetPaneli from "./HizmetPaneli";
 import HizmetYuvasi from "./HizmetYuvasi";
@@ -43,7 +44,13 @@ export default async function HizmetAlani({
         ad: h.kisa[dil],
         yol: hizmetYolu(dil, h.kod),
         baslik: tam(h.meta.baslik[dil]),
-        onden: ILK_KARELER[h.kod].map(([src, sizes]) => ({ ...kaynak(src), sizes })),
+        onden: ILK_KARELER[h.kod].map(([src, sizes]) => {
+          const duvar = /^\/mockup\/(.+)-d\.webp$/.exec(src)?.[1];
+          return {
+            ...(duvar ? { src, srcSet: duvarGorseli(duvar).srcSet } : kaynak(src)),
+            sizes,
+          };
+        }),
       }))}
       paneller={
         Object.fromEntries(

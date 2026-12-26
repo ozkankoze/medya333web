@@ -50,6 +50,20 @@ export function mockupSrc(anahtar: string) {
   };
 }
 
+/**
+ * Hizmet duvarında akan küçük siteler. Orada görsel ~270 px geniş durduğu
+ * için 380 px'lik kopyası (<anahtar>-k.webp) da verilir.
+ */
+export const DUVAR_SIZES = "(min-width: 900px) 20vw, 36vw";
+export function duvarGorseli(anahtar: string) {
+  return {
+    src: `/mockup/${anahtar}-d.webp`,
+    srcSet: `/mockup/${anahtar}-k.webp 380w, /mockup/${anahtar}-d.webp 560w`,
+    width: 560,
+    height: Math.round(560 * mockupOran(anahtar).d),
+  };
+}
+
 export function mockupOran(anahtar: string): Oran {
   return ORAN[(anahtar || "").trim()] ?? VARSAYILAN;
 }

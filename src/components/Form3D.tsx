@@ -5,8 +5,17 @@ import { useEffect, useRef } from "react";
 /**
  * Arka plandaki parlak 3B form.
  *
- * Video dosyası yok — her kare tarayıcıda ışın yürütmeyle (raymarching)
- * hesaplanıyor. WebGL açılmazsa alttaki CSS ışığı görünür kalır.
+ * İki katman var:
+ *
+ *  1. Durağan hali (public/form/*.webp, toplam ~22 KB). Sayfa bununla açılır.
+ *     Shader'ın uT = ILK_AN anındaki karesi; renk ve beyaz parlama ayrı
+ *     dosyalarda, marka rengi CSS'te çarpılarak ekleniyor.
+ *  2. Canlı hali. Her kare tarayıcıda ışın yürütmeyle (raymarching)
+ *     hesaplanıyor. Sayfa yüklendikten sonra başlar ve aynı kareden devam eder.
+ *
+ * ⚠️ Shader pahalı: ekran kartı olmayan cihazda tek kare yarım saniye sürüyor
+ *    ve sayfayı kilitliyordu (PageSpeed masaüstü 61). Bu yüzden ekran kartı
+ *    yoksa ya da cihaz yetişemiyorsa durağan hali kalır.
  *
  * Renk, vitrinde seçilen markaya göre değişir: Showcase bileşeni
  * window.__formRengi("#RRGGBB") çağırır.
@@ -69,128 +78,228 @@ declare global {
   }
 }
 
-export default function Form3D() {
+/** Durağan görsellerin çizildiği an. Değişirse public/form yeniden üretilmeli. */
+const ILK_AN = 7;
+const VARSAYILAN_RENK = "#6B5CF0";
+
+const hexOran = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+};
+
+/** Sayfa yüklenip tarayıcı boşa çıkınca çalıştırır; iptal işlevi döner. */
+function bosta(is: () => void) {
+  let iptal = false;
+  const calis = () => {
+    if (!iptal) is();
+  };
+  const sirala = () => {
+    if (iptal) return;
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(calis, { timeout: 2500 });
+    } else {
+      setTimeout(calis, 400);
+    }
+  };
+  if (document.readyState === "complete") sirala();
+  else window.addEventListener("load", sirala, { once: true });
+  return () => {
+    iptal = true;
+    window.removeEventListener("load", sirala);
+  };
+}
+
+/** Ekran kartı yok, çizimi işlemci yapıyor mu? Bazı tarayıcılar bunu bağlam açarken söylemiyor. */
+function yazilimlaCiziyor(gl: WebGLRenderingContext) {
+  const ek = gl.getExtension("WEBGL_debug_renderer_info");
+  const ad = String(gl.getParameter(ek ? ek.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(ad);
+}
+
+/** Tuvalde canlı hali başlatır; durdurma işlevi döner. Ekran kartı yoksa hiçbir şey yapmaz. */
+function canlandir(
+  cv: HTMLCanvasElement,
+  hedef: { current: number[] }
+): (() => void) | undefined {
+  const gl = cv.getContext("webgl", {
+    antialias: false,
+    alpha: false,
+    depth: false,
+    powerPreference: "high-performance",
+    failIfMajorPerformanceCaveat: true,
+  }) as WebGLRenderingContext | null;
+  if (!gl || yazilimlaCiziyor(gl)) return;
+
+  const derle = (tip: number, src: string) => {
+    const sh = gl.createShader(tip);
+    if (!sh) return null;
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+  };
+
+  const vs = derle(gl.VERTEX_SHADER, VERT);
+  const fs = derle(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  if (!prog) return;
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(
+    gl.ARRAY_BUFFER,
+    new Float32Array([-1, -1, 3, -1, -1, 3]),
+    gl.STATIC_DRAW
+  );
+  const loc = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, "uRes");
+  const uT = gl.getUniformLocation(prog, "uT");
+  const uCol = gl.getUniformLocation(prog, "uCol");
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+
+  const boyutla = () => {
+    const w = Math.max(1, Math.round(cv.clientWidth * dpr));
+    const h = Math.max(1, Math.round(cv.clientHeight * dpr));
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = w;
+      cv.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+    gl.uniform2f(uRes, cv.width, cv.height);
+  };
+
+  const simdi = hedef.current.slice();
+  let bas = 0;
+  let son = 0;
+  let raf = 0;
+  let gorunur = true;
+  let bitti = false;
+  let araliklar: number[] = [];
+  let kisma = 0;
+  let agir = 0;
+
+  /** Cihaz yetişemiyorsa önce çözünürlüğü düşürür, olmazsa durağan hale döner. */
+  const yetisiyorMu = (aralik: number) => {
+    if (kisma > 2) return;
+    agir = aralik > 250 ? agir + 1 : 0;
+    if (agir > 2) {
+      bitti = true;
+      cv.style.opacity = "0";
+      return;
+    }
+    araliklar.push(aralik);
+    if (araliklar.length < 20) return;
+    const orta = araliklar.sort((x, y) => x - y)[10];
+    araliklar = [];
+    if (orta < 55) {
+      kisma = 3;
+      return;
+    }
+    kisma++;
+    if (kisma > 2) {
+      bitti = true;
+      cv.style.opacity = "0";
+      return;
+    }
+    dpr *= 0.65;
+  };
+
+  const kare = (ts: number) => {
+    raf = 0;
+    if (bitti || !gorunur) return;
+    raf = requestAnimationFrame(kare);
+    if (ts - son < 33) return;
+    if (!bas) bas = ts;
+    else if (son) yetisiyorMu(ts - son);
+    if (bitti) return;
+    const dt = Math.min(0.5, (ts - son) / 1000);
+    son = ts;
+    boyutla();
+    const k = 1 - Math.exp(-dt / 0.4);
+    for (let i = 0; i < 3; i++) simdi[i] += (hedef.current[i] - simdi[i]) * k;
+    gl.uniform3f(uCol, simdi[0], simdi[1], simdi[2]);
+    gl.uniform1f(uT, ILK_AN + (ts - bas) / 1000);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    cv.style.opacity = "1";
+  };
+
+  boyutla();
+  raf = requestAnimationFrame(kare);
+
+  // ekran dışındayken çizme — pil ve işlemci boşa gitmesin
+  const io = new IntersectionObserver(
+    (g) => {
+      gorunur = g[g.length - 1].isIntersecting;
+      if (gorunur && !raf && !bitti) {
+        son = 0;
+        raf = requestAnimationFrame(kare);
+      }
+    },
+    { threshold: 0 }
+  );
+  io.observe(cv);
+
+  window.addEventListener("resize", boyutla, { passive: true });
+  return () => {
+    cancelAnimationFrame(raf);
+    io.disconnect();
+    window.removeEventListener("resize", boyutla);
+  };
+}
+
+export default function Form3D({ renk = VARSAYILAN_RENK }: { renk?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const boyaRef = useRef<HTMLSpanElement>(null);
+  const hedefRef = useRef(hexOran(renk));
+
+  // Renk, canlı hal başlamasa da değişebilsin.
+  useEffect(() => {
+    window.__formRengi = (hex: string) => {
+      hedefRef.current = hexOran(hex);
+      if (boyaRef.current) boyaRef.current.style.backgroundColor = hex;
+    };
+    return () => {
+      delete window.__formRengi;
+    };
+  }, []);
 
   useEffect(() => {
-    const cv = ref.current;
-    if (!cv) return;
-
-    const gl =
-      (cv.getContext("webgl", {
-        antialias: false,
-        alpha: false,
-        depth: false,
-        powerPreference: "high-performance",
-      }) as WebGLRenderingContext | null) ??
-      (cv.getContext("experimental-webgl") as WebGLRenderingContext | null);
-    if (!gl) return;
-
-    const derle = (tip: number, src: string) => {
-      const sh = gl.createShader(tip);
-      if (!sh) return null;
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
-    };
-
-    const vs = derle(gl.VERTEX_SHADER, VERT);
-    const fs = derle(gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return;
-
-    const prog = gl.createProgram();
-    if (!prog) return;
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 3, -1, -1, 3]),
-      gl.STATIC_DRAW
-    );
-    const loc = gl.getAttribLocation(prog, "p");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-    const uRes = gl.getUniformLocation(prog, "uRes");
-    const uT = gl.getUniformLocation(prog, "uT");
-    const uCol = gl.getUniformLocation(prog, "uCol");
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-
-    const boyutla = () => {
-      const w = Math.max(1, Math.round(cv.clientWidth * dpr));
-      const h = Math.max(1, Math.round(cv.clientHeight * dpr));
-      if (cv.width !== w || cv.height !== h) {
-        cv.width = w;
-        cv.height = h;
-        gl.viewport(0, 0, w, h);
-      }
-      gl.uniform2f(uRes, cv.width, cv.height);
-    };
-
-    const simdi = [0.42, 0.36, 0.94];
-    let hedef = simdi.slice();
-    window.__formRengi = (hex: string) => {
-      const n = parseInt(hex.slice(1), 16);
-      hedef = [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-    };
-
-    const yavas = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const bas = performance.now();
-    let son = 0;
-    let acik = true;
-    let raf = 0;
-
-    boyutla();
-    cv.style.opacity = "1";
-
-    const kare = (ts: number) => {
-      raf = requestAnimationFrame(kare);
-      if (!acik) return;
-      if (ts - son < 33) return;
-      const dt = Math.min(0.5, (ts - son) / 1000);
-      son = ts;
-      boyutla();
-      const k = 1 - Math.exp(-dt / 0.4);
-      for (let i = 0; i < 3; i++) simdi[i] += (hedef[i] - simdi[i]) * k;
-      gl.uniform3f(uCol, simdi[0], simdi[1], simdi[2]);
-      gl.uniform1f(uT, yavas ? 7 : (ts - bas) / 1000);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-    raf = requestAnimationFrame(kare);
-
-    // ekran dışındayken çizme — pil ve işlemci boşa gitmesin
-    const io = new IntersectionObserver(
-      (g) => g.forEach((e) => (acik = e.isIntersecting)),
-      { threshold: 0 }
-    );
-    io.observe(cv);
-
-    window.addEventListener("resize", boyutla, { passive: true });
+    // hareket istemeyen ziyaretçide durağan hali yeter
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let kapat: (() => void) | undefined;
+    const vazgec = bosta(() => {
+      if (ref.current) kapat = canlandir(ref.current, hedefRef);
+    });
     return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      window.removeEventListener("resize", boyutla);
-      delete window.__formRengi;
+      vazgec();
+      kapat?.();
     };
   }, []);
 
   return (
     <>
-      {/* WebGL açılmazsa görünen yedek */}
+      {/* durağan hali */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-0 blur-[28px]"
-        style={{
-          background:
-            "radial-gradient(60% 55% at 30% 36%, rgba(107,92,240,.38), transparent 70%), radial-gradient(48% 46% at 72% 62%, rgba(107,92,240,.22), transparent 72%)",
-        }}
-      />
+        className="pointer-events-none absolute inset-0 isolate z-0 overflow-hidden bg-void"
+      >
+        <span className="form-kat form-renk" />
+        <span
+          ref={boyaRef}
+          className="absolute inset-0 mix-blend-multiply transition-[background-color] duration-700"
+          style={{ backgroundColor: renk }}
+        />
+        <span className="form-kat form-beyaz" />
+      </div>
       <canvas
         ref={ref}
         aria-hidden

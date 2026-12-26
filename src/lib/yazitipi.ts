@@ -30,10 +30,12 @@ export const sansYazi = Inter_Tight({
   variable: "--yt-sans",
 });
 
+/** Yalnızca küçük etiketlerde kullanılıyor; ilk açılışta öne geçmesin. */
 export const monoYazi = JetBrains_Mono({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500"],
   display: "swap",
+  preload: false,
   variable: "--yt-mono",
 });
 

@@ -6,6 +6,7 @@ import type { Project } from "@/lib/projects";
 import { projeleriCevir } from "@/lib/proje-ceviri";
 import { hizmetler, hizmetYolu, wa, type Hizmet, type HizmetKodu } from "@/lib/hizmetler";
 import { STUDYO, yol } from "@/lib/studyo-dil";
+import { DUVAR_SIZES, duvarGorseli } from "@/lib/mockup";
 import Gorsel from "@/components/atolye/Gorsel";
 import { Dongu, Film } from "@/components/atolye/Video";
 import "@/components/atolye/atolye.css";
@@ -25,7 +26,14 @@ function Web({ hemen }: { hemen: boolean }) {
         <div key={i} className="hz-sutun">
           {s.map((a, sira) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={a} src={`/mockup/${a}-d.webp`} alt="" loading={hemen && sira < 2 ? "eager" : "lazy"} decoding="async" />
+            <img
+              key={a}
+              {...duvarGorseli(a)}
+              sizes={DUVAR_SIZES}
+              alt=""
+              loading={hemen && sira < 2 ? "eager" : "lazy"}
+              decoding="async"
+            />
           ))}
         </div>
       ))}
@@ -145,10 +153,10 @@ function Filmler({ dil, sesli }: { dil: DilKodu; sesli: boolean }) {
   );
 }
 
-function gorsel(kod: HizmetKodu, dil: DilKodu, sesli: boolean): ReactNode {
+function gorsel(kod: HizmetKodu, dil: DilKodu, sesli: boolean, hemen: boolean): ReactNode {
   switch (kod) {
     case "web":
-      return <Web hemen={sesli} />;
+      return <Web hemen={hemen} />;
     case "yazilim":
       return <Yazilim dil={dil} />;
     case "mobil":
@@ -162,7 +170,7 @@ function gorsel(kod: HizmetKodu, dil: DilKodu, sesli: boolean): ReactNode {
 
 /** Sahnelerin ilk ekranda görünen kareleri: [adres, sizes]. Sekmenin üstüne gelince önden istenir. */
 export const ILK_KARELER: Record<HizmetKodu, [string, string?][]> = {
-  web: DUVAR.flatMap((s) => s.slice(0, 2)).map((a) => [`/mockup/${a}-d.webp`]),
+  web: DUVAR.flatMap((s) => s.slice(0, 2)).map((a) => [`/mockup/${a}-d.webp`, DUVAR_SIZES]),
   yazilim: [
     ["/atolye/salonkolay-panel-hafta.webp", "(min-width: 900px) 52vw, 90vw"],
     ["/atolye/salonkolay-panel-gun.webp", "(min-width: 900px) 52vw, 90vw"],
@@ -244,6 +252,7 @@ export function HizmetSahnesi({
   h,
   dil,
   sesli = false,
+  hemen = sesli,
   duzey: B = "h3",
   bagli = false,
 }: {
@@ -251,6 +260,11 @@ export function HizmetSahnesi({
   dil: DilKodu;
   /** Filmler sesli oynatıcıyla mı gelsin? */
   sesli?: boolean;
+  /**
+   * Görseller beklemeden mi istensin? Yalnızca sahne ilk ekrandaysa: React,
+   * "eager" görseli panel kapalıyken bile önden indirtiyor.
+   */
+  hemen?: boolean;
   duzey?: "h1" | "h2" | "h3";
   /** İddia, hizmetin kendi sayfasına bağlansın mı? */
   bagli?: boolean;
@@ -263,7 +277,7 @@ export function HizmetSahnesi({
   };
   return (
     <div className="hz-sahne">
-      {gorsel(h.kod, dil, sesli)}
+      {gorsel(h.kod, dil, sesli, hemen)}
       <div className="hz-yazi">
         <p className="hz-ad">{h.ad[dil]}</p>
         <B className="display">

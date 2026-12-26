@@ -5,6 +5,7 @@ import { prettyHost } from "@/lib/projects";
 import Cursor from "./Cursor";
 import Showcase from "./Showcase";
 import Form3D from "./Form3D";
+import UstGorseller from "./UstGorseller";
 import Footer from "./Footer";
 import Menu from "./studyo/Menu";
 import HizmetAlani from "./studyo/HizmetAlani";
@@ -42,13 +43,8 @@ export default async function YabanciSayfa({
       <main lang={kod}>
         {/* ---------- üst bölüm ---------- */}
         <section className="relative isolate flex min-h-[620px] flex-col overflow-hidden pb-[var(--serit)] lg:min-h-[min(840px,94svh)]">
-          {ilk && !hizmet && (
-            <>
-              <link rel="preload" as="image" href={ilk.masa} fetchPriority="high" />
-              <link rel="preload" as="image" href={ilk.mobil} fetchPriority="high" />
-            </>
-          )}
-          <Form3D />
+          <UstGorseller vitrin={ilk && !hizmet ? [ilk.masa, ilk.mobil] : []} />
+          <Form3D renk={projects[0]?.accent} />
           <span
             aria-hidden
             className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_bottom,rgba(5,5,8,.6)_0%,transparent_24%,transparent_50%,rgba(5,5,8,.74)_100%)]"

@@ -3,6 +3,7 @@ import { waLink } from "@/lib/site";
 import { STUDYO } from "@/lib/studyo-dil";
 import { mockupSrc } from "@/lib/mockup";
 import Form3D from "./Form3D";
+import UstGorseller from "./UstGorseller";
 import Showcase from "./Showcase";
 import Menu from "./studyo/Menu";
 
@@ -14,13 +15,8 @@ export default async function Hero({ hizmette = false }: { hizmette?: boolean })
 
   return (
     <section className="relative isolate flex min-h-[620px] flex-col overflow-hidden pb-[var(--serit)] lg:min-h-[min(840px,94svh)]">
-      {ilk && !hizmette && (
-        <>
-          <link rel="preload" as="image" href={ilk.masa} fetchPriority="high" />
-          <link rel="preload" as="image" href={ilk.mobil} fetchPriority="high" />
-        </>
-      )}
-      <Form3D />
+      <UstGorseller vitrin={ilk && !hizmette ? [ilk.masa, ilk.mobil] : []} />
+      <Form3D renk={projects[0]?.accent} />
 
       {/* üstten ve alttan hafif karartma — yazılar her zaman okunsun */}
       <span

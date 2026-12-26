@@ -262,14 +262,12 @@ export default function Showcase({
 
       {/* marka hapları — mobilde yatay şerit, masaüstünde sol sütun */}
       <div
-        role="list"
         className="gir -mx-[18px] flex snap-x snap-mandatory content-start gap-1.5 overflow-x-auto px-[18px] pb-1 [animation-delay:.58s] [mask-image:linear-gradient(to_right,#000_80%,transparent_99%)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:col-start-1 lg:[mask-image:none] lg:row-span-3 lg:row-start-1 lg:mx-0 lg:flex-col lg:flex-nowrap lg:items-start lg:gap-[5px] lg:overflow-visible lg:px-0 lg:pt-[38px] lg:[@media(max-height:920px)]:gap-[2px] lg:[@media(max-height:920px)]:pt-[14px]"
       >
         {projects.map((x, i) => (
           <button
             key={x.id ?? x.url}
             type="button"
-            role="listitem"
             aria-current={gosterilenIndeks === i}
             onMouseEnter={() => goster(i)}
             onFocus={() => goster(i)}

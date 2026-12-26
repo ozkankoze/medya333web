@@ -464,3 +464,29 @@ body {
   height: 1px;
   background: var(--line);
 }
+
+/* Arka plandaki 3B formun durağan hali (Form3D.tsx) */
+.form-kat {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+}
+.form-renk {
+  background-image: url("/form/form-renk.webp");
+}
+.form-beyaz {
+  background-color: #050508;
+  background-image: url("/form/form-beyaz.webp");
+  background-blend-mode: screen;
+  mix-blend-mode: screen;
+}
+@media (max-width: 640px) {
+  .form-renk {
+    background-image: url("/form/form-renk-s.webp");
+  }
+  .form-beyaz {
+    background-image: url("/form/form-beyaz-s.webp");
+  }
+}
