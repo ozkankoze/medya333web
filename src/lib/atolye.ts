@@ -14,10 +14,13 @@ import { atolyeProjeleri } from "@/lib/atolye-veri";
 
 export type Metin = Record<DilKodu, string>;
 
-export type ProjeTuru = "web" | "yazilim" | "mobil" | "oyun" | "film";
+export type ProjeTuru = "web" | "yazilim" | "mobil" | "oyun" | "film" | "grafik";
 
-/** Kartın kapladığı alan. `film` yan yana üç perde gösterir. */
-export type KartBoyu = "tam" | "yatay" | "dikey" | "film";
+/**
+ * Kartın kapladığı alan. `film` yan yana üç perde gösterir; `butun` 4:3
+ * kapağı hiç kırpmaz, künyeyi yanına alır (cephe ve baskı tasarımları).
+ */
+export type KartBoyu = "tam" | "yatay" | "dikey" | "film" | "butun";
 
 export type Medya = {
   /**
@@ -26,13 +29,19 @@ export type Medya = {
    * telefon → uygulama ekranı (yan yana gelenler aynı sıraya dizilir)
    * dongu   → sessiz, kendiliğinden dönen kısa video
    * film    → sesli tanıtım filmi, tıklanınca açılır
+   * galeri  → kırpılmadan dizilen, tıklanınca büyüyen görsel
    */
-  tur: "ekran" | "genis" | "telefon" | "dongu" | "film";
+  tur: "ekran" | "genis" | "telefon" | "dongu" | "film" | "galeri";
   src: string;
   /** Videolarda ilk yüklenmeden önce görünen kare. */
   poster?: string;
   aciklama: Metin;
+  /** Ekran okuyucu ve arama için ayrıntılı metin. Boşsa açıklama kullanılır. */
+  alt?: Metin;
 };
+
+/** Detay sayfasında "ad: değer" olarak duran bilgi. */
+export type Bilgi = { ad: Metin; deger: Metin };
 
 /** Gelişim günlüğündeki tek kayıt. Tarih YYYY-AA-GG biçimindedir. */
 export type GunlukNotu = {
@@ -83,6 +92,14 @@ export type AtolyeProje = {
   gorselNotu?: Metin;
   /** Kartın altında duran kısa kaynak etiketi: örnek veri, lisanslı görsel gibi. */
   kapakEtiketi?: Metin;
+  /** "Tamamlandı" yerine yazılacak durum, örn. "Tasarım teslim edildi". */
+  durumMetni?: Metin;
+  /** Hizmet ve durumun yanında duran ek bilgiler: sektör, yıl gibi. */
+  kunye?: Bilgi[];
+  /** Proje kapsamı: tasarlanan alanlar ve ölçüleri. */
+  kapsam?: Bilgi[];
+  /** Arama sonucu ve paylaşım için özel başlık, açıklama ve 1200×630 görsel. */
+  seo?: { baslik: Metin; aciklama: Metin; gorsel: string };
   gunluk?: Gunluk;
   /** Kırpılınca görselin neresi kalsın, örn. "70% 50%". */
   odak: string;

@@ -77,6 +77,7 @@ const ALAN: Record<string, string> = {
   yatay: "(min-width: 900px) 64vw, 100vw",
   dikey: "(min-width: 900px) 33vw, 100vw",
   film: "100vw",
+  butun: "100vw",
 };
 
 /** Devam eden iş kartı. */

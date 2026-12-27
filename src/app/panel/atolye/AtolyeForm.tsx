@@ -187,6 +187,7 @@ export default function AtolyeForm({ p = BOS_PROJE }: { p?: AtolyeProje }) {
             <option value="mobil">Mobil uygulama</option>
             <option value="oyun">Oyun</option>
             <option value="film">Reklam filmi</option>
+            <option value="grafik">Grafik tasarım</option>
           </select>
         </label>
         <label>
@@ -196,6 +197,7 @@ export default function AtolyeForm({ p = BOS_PROJE }: { p?: AtolyeProje }) {
             <option value="yatay">Yatay</option>
             <option value="dikey">Dikey</option>
             <option value="film">Üç perde (film)</option>
+            <option value="butun">Kırpılmayan 4:3 kapak</option>
           </select>
         </label>
         <label>
@@ -243,7 +245,8 @@ export default function AtolyeForm({ p = BOS_PROJE }: { p?: AtolyeProje }) {
         />
         <span className={`${not} block`}>
           Türler: <b>ekran</b> site görüntüsü, <b>genis</b> geniş kare, <b>telefon</b>{" "}
-          uygulama ekranı, <b>dongu</b> sessiz kısa video, <b>film</b> sesli film. Dosyayı
+          uygulama ekranı, <b>dongu</b> sessiz kısa video, <b>film</b> sesli film,{" "}
+          <b>galeri</b> tıklanınca büyüyen görsel. Dosyayı
           public/atolye klasörüne koyup yolunu yazın ya da https adresi verin. Müşteri
           bilgisi, fiyat ve yönetim ekranı içeren görüntü eklemeyin.
         </span>

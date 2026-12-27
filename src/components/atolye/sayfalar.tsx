@@ -36,9 +36,11 @@ export function listeMeta(dil: DilKodu): Metadata {
 export async function detayMeta(dil: DilKodu, slug: string): Promise<Metadata> {
   const p = (await getAtolye()).find((x) => x.slug === slug);
   if (!p) return {};
-  const baslik = `${p.ad}: ${cevir(p.hizmet, dil)}`;
-  const aciklama = cevir(p.ozet, dil);
-  const gorsel = p.sahne || p.kapak;
+  const baslik = p.seo ? cevir(p.seo.baslik, dil) : `${p.ad}: ${cevir(p.hizmet, dil)}`;
+  const aciklama = cevir(p.seo?.aciklama ?? p.ozet, dil);
+  const gorsel = p.seo?.gorsel || p.sahne || p.kapak;
+  // Özel paylaşım görseli her zaman 1200×630 hazırlanır.
+  const olcu = p.seo?.gorsel ? { width: 1200, height: 630 } : {};
   return {
     title: baslik,
     description: aciklama,
@@ -50,7 +52,7 @@ export async function detayMeta(dil: DilKodu, slug: string): Promise<Metadata> {
       siteName: site.name,
       title: baslik,
       description: aciklama,
-      images: gorsel ? [{ url: gorsel, alt: p.ad }] : undefined,
+      images: gorsel ? [{ url: gorsel, alt: p.ad, ...olcu }] : undefined,
     },
     twitter: {
       card: "summary_large_image",

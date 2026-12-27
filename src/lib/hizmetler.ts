@@ -335,9 +335,24 @@ export const GENEL_MESAJ: UcDil = {
   bs: "Zdravo Medya 333, imam ideju za projekat (web stranica, softver, mobilna aplikacija, igra ili reklamni film). Možemo li razgovarati?",
 };
 
+/**
+ * Grafik tasarım işlerinin mesajı. Ayrı bir hizmet sayfası olmadığı için
+ * `hizmetler` listesinde değil, burada durur.
+ */
+const GRAFIK_MESAJ: UcDil = {
+  tr: "Merhaba Medya 333, cam giydirme / cephe grafik tasarımı için teklif almak istiyorum.",
+  en: "Hello Medya 333, I would like a quote for window graphics / facade design.",
+  bs: "Zdravo Medya 333, želim ponudu za dizajn grafike za stakla / fasadu.",
+};
+
 /** WhatsApp bağlantısı. `kod` verilirse o hizmetin mesajıyla açılır. */
-export function wa(dil: DilKodu, kod?: HizmetKodu) {
-  const m = kod ? hizmetler.find((h) => h.kod === kod)!.mesaj[dil] : GENEL_MESAJ[dil];
+export function wa(dil: DilKodu, kod?: HizmetKodu | "grafik") {
+  const m =
+    kod === "grafik"
+      ? GRAFIK_MESAJ[dil]
+      : kod
+        ? hizmetler.find((h) => h.kod === kod)!.mesaj[dil]
+        : GENEL_MESAJ[dil];
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(m)}`;
 }
 

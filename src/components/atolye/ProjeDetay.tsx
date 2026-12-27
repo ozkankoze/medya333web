@@ -8,6 +8,7 @@ import { ATOLYE_SOZLUK, atolyeYolu, cevir, yuzde } from "@/lib/atolye-dil";
 import { kirintiSemasi } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { STUDYO, yol } from "@/lib/studyo-dil";
+import Galeri from "./Galeri";
 import Goz from "./Goz";
 import Gorsel from "./Gorsel";
 import Gunluk from "./Gunluk";
@@ -45,6 +46,18 @@ function Malzemeler({ p, dil }: { p: AtolyeProje; dil: DilKodu }) {
     <div className="gutter md">
       {grupla(liste).map((g, gi) => {
         switch (g[0].tur) {
+          case "galeri":
+            return (
+              <Galeri
+                key={gi}
+                t={t.galeri}
+                kareler={g.map((m) => ({
+                  src: m.src,
+                  alt: m.alt ? cevir(m.alt, dil) : alt(m),
+                  yazi: cevir(m.aciklama, dil),
+                }))}
+              />
+            );
           case "ekran":
           case "dongu":
             return g.map((m, i) =>
@@ -156,7 +169,8 @@ export default async function ProjeDetay({
     inLanguage: dil,
     image: p.kapak.startsWith("/") ? `${site.url}${p.kapak}` : p.kapak,
     creator: { "@id": `${site.url}/#kurum` },
-    creativeWorkStatus: p.durum === "devam" ? "In progress" : "Published",
+    creativeWorkStatus:
+      p.durum === "devam" ? "In progress" : p.tur === "grafik" ? "Completed" : "Published",
     ...(p.baglantilar.length ? { sameAs: p.baglantilar.map((b) => b.url) } : {}),
   };
 
@@ -241,9 +255,17 @@ export default async function ProjeDetay({
                 <dd>
                   {p.durum === "devam"
                     ? `${t.uretiliyor}, ${yuzde(p.ilerleme, dil)}`
-                    : t.tamamlandi}
+                    : p.durumMetni?.tr
+                      ? cevir(p.durumMetni, dil)
+                      : t.tamamlandi}
                 </dd>
               </div>
+              {p.kunye?.map((b) => (
+                <div key={b.ad.tr}>
+                  <dt>{cevir(b.ad, dil)}</dt>
+                  <dd>{cevir(b.deger, dil)}</dd>
+                </div>
+              ))}
               {p.baglantilar.length > 0 && (
                 <div>
                   <dt>{t.baglanti}</dt>
@@ -267,6 +289,19 @@ export default async function ProjeDetay({
                     <p key={x.slice(0, 40)}>{x}</p>
                   ))}
               </div>
+              {!!p.kapsam?.length && (
+                <section className="pd-kapsam">
+                  <h2 className="display">{t.kapsam}</h2>
+                  <dl>
+                    {p.kapsam.map((b) => (
+                      <div key={b.ad.tr}>
+                        <dt>{cevir(b.ad, dil)}</dt>
+                        <dd>{cevir(b.deger, dil)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )}
             </div>
           </div>
 

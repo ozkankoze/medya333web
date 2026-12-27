@@ -23,13 +23,17 @@ export default function UstCubuk({
 
 export function Konusalim({ dil, tur }: { dil: DilKodu; tur?: ProjeTuru }) {
   const t = ATOLYE_SOZLUK[dil];
+  const m =
+    tur === "grafik"
+      ? t.grafikKonus
+      : { baslik: t.konusBaslik, metin: t.konusMetin, dugme: t.konus };
   return (
     <section className="gutter" id="iletisim">
-      <div className="at-konus">
-        <h2 className="display">{t.konusBaslik}</h2>
-        <p>{t.konusMetin}</p>
+      <div className={`at-konus ${tur === "grafik" ? "at-konus-genis" : ""}`}>
+        <h2 className="display">{m.baslik}</h2>
+        <p>{m.metin}</p>
         <a href={wa(dil, tur)} target="_blank" rel="noopener noreferrer" className="btn">
-          {t.konus}
+          {m.dugme}
         </a>
       </div>
     </section>

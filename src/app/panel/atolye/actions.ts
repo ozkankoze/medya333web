@@ -81,7 +81,7 @@ async function bul(fd: FormData) {
 
 /** Satır biçimi: tür | dosya | kapak | TR | EN | BS */
 function medyaOku(s: string): Medya[] {
-  const turler = ["ekran", "genis", "telefon", "dongu", "film"];
+  const turler = ["ekran", "genis", "telefon", "dongu", "film", "galeri"];
   return s
     .split("\n")
     .map((l) => l.split("|").map((x) => x.trim()))
@@ -179,7 +179,11 @@ export async function kaydetAction(fd: FormData) {
       ? metin(fd, "odak", 12)
       : "50% 50%",
     renk: /^#[0-9a-f]{6}$/i.test(metin(fd, "renk", 7)) ? metin(fd, "renk", 7) : "#6B5CF0",
-    medya: medyaOku(metin(fd, "medya", 20000)),
+    // Formda alanı olmayan ayrıntılı alt metin, kayıtta kaybolmasın.
+    medya: medyaOku(metin(fd, "medya", 20000)).map((m) => {
+      const alt = eski?.medya.find((x) => x.src === m.src)?.alt;
+      return alt ? { ...m, alt } : m;
+    }),
     baglantilar: metin(fd, "baglantilar", 2000)
       .split("\n")
       .map((l) => l.split("|").map((x) => x.trim()))

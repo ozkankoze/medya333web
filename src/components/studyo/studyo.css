@@ -1266,6 +1266,25 @@ html[data-perde="kapa"]::view-transition-new(root) {
   }
 }
 
+/* Grafik tasarım: kapak 4:3, kırpılmadan ve kaymadan durur. */
+.pr-tur {
+  padding-top: clamp(80px, 10vw, 160px);
+}
+.pr-tur h2 {
+  font-size: clamp(2.7rem, 6.4vw, 6.4rem);
+  line-height: 0.94;
+}
+.pr-tur .at-giris {
+  justify-self: start;
+  margin: 20px 0 0;
+}
+.pr-grafik .pr-gorsel {
+  aspect-ratio: 4 / 3;
+}
+.pr-liste.pr-grafik a:hover .pr-gorsel img {
+  transform: none;
+}
+
 /* ------------------------------------------------------------------
    Gelişim günlüğü (proje detay sayfası)
 ------------------------------------------------------------------ */

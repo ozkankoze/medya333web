@@ -51,7 +51,13 @@ export default function Sahne({ p, dil }: { p: AtolyeProje; dil: DilKodu }) {
             <Gorsel
               src={p.kapak}
               alt={alt}
-              sizes={p.boy === "tam" ? "100vw" : "(min-width: 900px) 56vw, 100vw"}
+              sizes={
+                p.boy === "tam"
+                  ? "100vw"
+                  : p.boy === "butun"
+                    ? "(min-width: 900px) 66vw, 100vw"
+                    : "(min-width: 900px) 56vw, 100vw"
+              }
               odak={p.odak}
             />
           )}

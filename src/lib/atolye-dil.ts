@@ -24,6 +24,14 @@ export const LOCALE: Record<DilKodu, string> = {
   bs: "bs_BA",
 };
 
+export type GaleriMetni = {
+  ac: string;
+  kapat: string;
+  onceki: string;
+  sonraki: string;
+  yakinlas: string;
+};
+
 type AtolyeSozluk = {
   atolye: string;
   devamBaslik: [string, string];
@@ -51,6 +59,10 @@ type AtolyeSozluk = {
   oynat: string;
   durdur: string;
   filmiAc: string;
+  kapsam: string;
+  galeri: GaleriMetni;
+  /** Grafik tasarım işlerinin sonundaki teklif çağrısı. */
+  grafikKonus: { baslik: string; metin: string; dugme: string };
   meta: { baslik: string; aciklama: string };
 };
 
@@ -85,6 +97,13 @@ export const ATOLYE_SOZLUK: Record<DilKodu, AtolyeSozluk> = {
     oynat: "Videoyu oynat",
     durdur: "Videoyu durdur",
     filmiAc: "Filmi sesli izle",
+    kapsam: "Proje kapsamı",
+    galeri: { ac: "Büyüt", kapat: "Kapat", onceki: "Önceki görsel", sonraki: "Sonraki görsel", yakinlas: "Yakınlaştır ya da uzaklaştır" },
+    grafikKonus: {
+      baslik: "İşletmeniz için benzer bir tasarım mı düşünüyorsunuz?",
+      metin: "Cephenizin fotoğrafını ve yaklaşık ölçülerini yazın. Grafik tasarımı ve baskıya yönelik dijital dosyaları hazırlayalım.",
+      dugme: "Teklif Al",
+    },
     meta: {
       baslik: "Açık Atölye: Devam Eden ve Yeni Tamamlanan Projeler",
       aciklama:
@@ -120,6 +139,13 @@ export const ATOLYE_SOZLUK: Record<DilKodu, AtolyeSozluk> = {
     oynat: "Play video",
     durdur: "Pause video",
     filmiAc: "Watch the film with sound",
+    kapsam: "Project scope",
+    galeri: { ac: "Enlarge", kapat: "Close", onceki: "Previous image", sonraki: "Next image", yakinlas: "Zoom in or out" },
+    grafikKonus: {
+      baslik: "Need a similar design for your business?",
+      metin: "Send us a photo of your facade and its approximate dimensions. We will prepare the graphic design and the digital files for print production.",
+      dugme: "Request a Quote",
+    },
     meta: {
       baslik: "Open Studio: Projects in Progress and Recently Completed",
       aciklama:
@@ -156,6 +182,13 @@ export const ATOLYE_SOZLUK: Record<DilKodu, AtolyeSozluk> = {
     oynat: "Pokreni video",
     durdur: "Zaustavi video",
     filmiAc: "Pogledajte film sa zvukom",
+    kapsam: "Obim projekta",
+    galeri: { ac: "Uvećaj", kapat: "Zatvori", onceki: "Prethodna slika", sonraki: "Sljedeća slika", yakinlas: "Uvećaj ili umanji" },
+    grafikKonus: {
+      baslik: "Trebate sličan dizajn za svoj biznis?",
+      metin: "Pošaljite nam fotografiju fasade i približne dimenzije. Pripremit ćemo grafički dizajn i digitalne datoteke za štampu.",
+      dugme: "Zatražite ponudu",
+    },
     meta: {
       baslik: "Otvorena radionica: projekti u izradi i završeni radovi",
       aciklama:

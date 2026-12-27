@@ -3,6 +3,12 @@ import olculer from "@/lib/atolye-gorseller.json";
 /** [genişlik, yükseklik, küçük kopya]: 1 = 900 px, başka sayı = kopyanın kendi genişliği. */
 const OLCU = olculer as unknown as Record<string, [number, number, number?]>;
 
+/** Görselin en/boy oranı; ölçüsü bilinmeyen dosyada 16:10 sayılır. */
+export const gorselOrani = (src: string) => {
+  const o = OLCU[src];
+  return o ? o[0] / o[1] : 1.6;
+};
+
 /** Görselin adresi ve varsa telefona giden küçük kopyası. */
 export function kaynak(src: string): { src: string; srcSet?: string } {
   const o = OLCU[src];

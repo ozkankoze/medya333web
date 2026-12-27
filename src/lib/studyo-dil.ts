@@ -37,6 +37,8 @@ type Studyo = {
     baslik: [string, string];
     metin: string;
     ac: string;
+    /** Sitesi olmayan, tasarım olarak teslim edilen işler. */
+    grafik: { baslik: string; metin: string };
     meta: { baslik: string; aciklama: string };
   };
   originals: {
@@ -94,6 +96,10 @@ export const STUDYO: Record<DilKodu, Studyo> = {
       metin:
         "Hepsi bugün açık ve kullanılan siteler. Adına tıklayınca gerçek site açılır.",
       ac: "Siteyi aç",
+      grafik: {
+        baslik: "Grafik Tasarım",
+        metin: "Tasarımını ve dijital dosyalarını hazırlayıp teslim ettiğimiz işler.",
+      },
       meta: {
         baslik: "Projeler: Yayındaki Web Sitesi, E-Ticaret ve Platform İşlerimiz",
         aciklama:
@@ -161,6 +167,10 @@ export const STUDYO: Record<DilKodu, Studyo> = {
       baslik: ["Our work,", "live today."],
       metin: "All of these sites are open and in use. Click a name to visit the real site.",
       ac: "Open site",
+      grafik: {
+        baslik: "Graphic Design",
+        metin: "Projects we designed and delivered as digital files.",
+      },
       meta: {
         baslik: "Projects: Live Websites, Online Stores and Platforms",
         aciklama:
@@ -228,6 +238,10 @@ export const STUDYO: Record<DilKodu, Studyo> = {
       baslik: ["Naši radovi", "uživo."],
       metin: "Sve ove stranice su otvorene i u upotrebi. Klik na ime otvara pravu stranicu.",
       ac: "Otvori stranicu",
+      grafik: {
+        baslik: "Grafički dizajn",
+        metin: "Projekti koje smo dizajnirali i isporučili kao digitalne datoteke.",
+      },
       meta: {
         baslik: "Projekti: objavljene web stranice, trgovine i platforme",
         aciklama:

@@ -15,7 +15,7 @@ import { STUDYO, ucYol, yol } from "@/lib/studyo-dil";
 import Hizmetler from "./Hizmetler";
 import Menu from "./Menu";
 import Originals from "./Originals";
-import ProjeListesi from "./ProjeListesi";
+import ProjeListesi, { GrafikListesi } from "./ProjeListesi";
 import "@/components/atolye/atolye.css";
 import "./studyo.css";
 
@@ -125,7 +125,9 @@ export async function OriginalsSayfasi({ dil }: { dil: DilKodu }) {
 }
 
 export async function ProjelerSayfasi({ dil }: { dil: DilKodu }) {
-  const projeler = projeleriCevir(await getProjects(), dil);
+  const [siteler, isler] = await Promise.all([getProjects(), getAtolye()]);
+  const projeler = projeleriCevir(siteler, dil);
+  const grafik = isler.filter((p) => p.tur === "grafik" && p.durum === "tamam");
   const t = STUDYO[dil].projeler;
   return (
     <Kabuk
@@ -156,6 +158,15 @@ export async function ProjelerSayfasi({ dil }: { dil: DilKodu }) {
           <p className="at-giris">{t.metin}</p>
         </div>
         <ProjeListesi projeler={projeler} />
+        {grafik.length > 0 && (
+          <section id="grafik-tasarim" className="pr-tur">
+            <div className="gutter">
+              <h2 className="display">{t.grafik.baslik}</h2>
+              <p className="at-giris">{t.grafik.metin}</p>
+            </div>
+            <GrafikListesi isler={grafik} dil={dil} />
+          </section>
+        )}
       </section>
     </Kabuk>
   );
