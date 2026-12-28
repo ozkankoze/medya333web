@@ -5,6 +5,11 @@ kisaCevap: Sosyal medya tekliflerini karşılaştırırken paylaşım sayısına
 tarih: 2026-11-02
 etiket: Sosyal Medya
 renk: "#E8590C"
+seoBaslik: Sosyal Medya Ajansı Seçerken 8 Soru
+seoAciklama: Sosyal medya teklifini karşılaştırırken bakılacak sekiz madde: görseli kim üretiyor, reklam bütçesi dahil mi, hesap kimin üzerinde kalıyor?
+anahtar: sosyal medya ajansı seçmek
+hizmetler: sosyal-medya-tasarimi
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 Sosyal medya teklifleri birbirine çok benziyor: bir fiyat, bir paylaşım sayısı, birkaç madde. İki teklif yan yana geldiğinde ucuz olan ya da çok paylaşım vaat eden seçiliyor.

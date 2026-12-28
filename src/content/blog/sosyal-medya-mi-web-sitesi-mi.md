@@ -5,6 +5,11 @@ kisaCevap: Sosyal medya bir keşif kanalıdır: sizi aramayan birinin karşısı
 tarih: 2026-11-02
 etiket: Sosyal Medya
 renk: "#7048E8"
+seoBaslik: Sosyal Medya mı, Web Sitesi mi?
+seoAciklama: Tek bütçeniz varsa önce sosyal medyaya mı, web sitesine mi ayırmalısınız? Karar, müşterinizin sizi nasıl bulduğuna bağlı. Örneklerle anlattık.
+anahtar: sosyal medya mı web sitesi mi
+hizmetler: kurumsal-web-tasarim, sosyal-medya-tasarimi
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 "Instagram'ımız var, siteye gerek var mı?" ile "sitemiz var, sosyal medyaya gerek var mı?" aynı sorunun iki yüzü. İkisini de sık duyuyoruz ve ikisinin de tek bir doğru cevabı yok — çünkü bu iki kanal aynı işi yapmıyor.

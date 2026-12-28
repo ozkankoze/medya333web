@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/hakkimizda" },
   openGraph: {
     type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: site.name }],
     locale: "tr_TR",
     url: `${site.url}/hakkimizda`,
     siteName: site.name,

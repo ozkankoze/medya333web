@@ -8,7 +8,12 @@ export const dynamic = "force-dynamic";
 const s = (v: unknown, max = 500) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
 
-async function notifyByEmail(lead: Record<string, string>) {
+/** Formdan gelen metin e-postaya HTML olarak karışmasın. */
+const kacar = (v: string) =>
+  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+async function notifyByEmail(ham: Record<string, string>) {
+  const lead = Object.fromEntries(Object.entries(ham).map(([k, v]) => [k, kacar(v)]));
   const key = process.env.RESEND_API_KEY;
   const to = process.env.NOTIFY_EMAIL || site.email;
   const from = process.env.RESEND_FROM; // örn: "Site Formu <bildirim@alanadiniz.com>"
@@ -37,7 +42,7 @@ async function notifyByEmail(lead: Record<string, string>) {
       body: JSON.stringify({
         from,
         to: [to],
-        subject: `Yeni teklif talebi — ${lead.name}`,
+        subject: `Yeni teklif talebi: ${ham.name.replace(/[\r\n]+/g, " ")}`,
         html,
       }),
     });

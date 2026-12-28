@@ -5,6 +5,11 @@ kisaCevap: EKED / LOTO ekipmanı satan bir sitede müşteri ürünü menüden de
 tarih: 2026-11-30
 etiket: Vaka Çalışması
 renk: "#C8101C"
+seoBaslik: Köse İş Güvenliği: EKED ve LOTO Kataloğu
+seoAciklama: 185 ürünlük EKED ve LOTO kataloğunu nasıl kurduk? Ürün koduyla arama, enerji kaynağına göre kategori ve WhatsApp'a bağlı teklif sepeti.
+anahtar: eked loto ürün kataloğu
+hizmetler: e-ticaret-sitesi, katalog-brosur-tasarimi
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 İş güvenliği ekipmanı satan bir firmanın sitesi, kıyafet satan bir mağazanın sitesine benzemez. Bunu [Locksan Safety](https://www.locksansafety.com) ve [Lockout Türkiye](https://www.lockoutturkey.com) projelerinde öğrenmiştik; [Köse İş Güvenliği](https://www.koseisguvenligi.com/) ile bir kez daha doğruladık.

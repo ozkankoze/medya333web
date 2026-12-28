@@ -5,6 +5,11 @@ kisaCevap: Yapay zekâ asistanları cevaplarını canlı arama sonuçlarından d
 tarih: 2026-10-28
 etiket: Yapay Zeka
 renk: "#6b5cf0"
+seoBaslik: Yapay Zekâ Aramasında Görünmek
+seoAciklama: ChatGPT ve Gemini firmanızı nereden buluyor? Sitenizin yapay zekâ cevaplarında neden görünmeyebileceğini ve bugün yapabileceklerinizi anlattık.
+anahtar: yapay zekâ aramasında görünmek
+hizmetler: seo-hizmetleri
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 Birkaç yıl önce "İstanbul'da iş güvenliği ekipmanı üreticisi" diye arayan biri Google'a yazardı ve on mavi link görürdü. Bugün aynı kişi aynı soruyu ChatGPT'ye ya da Gemini'ye soruyor ve **tek bir cevap** alıyor. O cevabın içinde üç firma adı geçiyor. Sizinki geçiyor mu?

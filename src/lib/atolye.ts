@@ -98,6 +98,12 @@ export type AtolyeProje = {
   kunye?: Bilgi[];
   /** Proje kapsamı: tasarlanan alanlar ve ölçüleri. */
   kapsam?: Bilgi[];
+  /** Müşterinin ihtiyacı, uyguladığımız çözüm ve teslim edilenler (satır satır). */
+  ihtiyac?: Metin;
+  cozum?: Metin;
+  teslim?: Metin;
+  /** İlgili hizmet sayfalarının adresleri (/hizmetler/<slug>). Türkçe sayfada görünür. */
+  hizmetler?: string[];
   /** Arama sonucu ve paylaşım için özel başlık, açıklama ve 1200×630 görsel. */
   seo?: { baslik: Metin; aciklama: Metin; gorsel: string };
   gunluk?: Gunluk;

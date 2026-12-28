@@ -490,3 +490,29 @@ body {
     background-image: url("/form/form-beyaz-s.webp");
   }
 }
+
+/* Yazı içindeki tablo dar ekranda kendi içinde kayar, sayfayı genişletmez. */
+.yazi .tablo {
+  overflow-x: auto;
+}
+.yazi table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+}
+.yazi :is(th, td) {
+  padding: 11px 14px 11px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.yazi th {
+  color: var(--color-chalk);
+  font-weight: 500;
+}
+.yazi img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}

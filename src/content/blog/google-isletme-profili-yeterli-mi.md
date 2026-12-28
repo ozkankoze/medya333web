@@ -5,6 +5,11 @@ kisaCevap: Google İşletme Profili bir konum kaydıdır: firma adınız arandı
 tarih: 2026-10-19
 etiket: Google
 renk: "#3B6EF0"
+seoBaslik: Google İşletme Profili Yeterli mi?
+seoAciklama: Haritada çıkıyorsunuz ama ürün aramalarında yoksunuz. Google İşletme Profili ne işe yarar, nerede yetmez, web sitesi ne zaman gerekir?
+anahtar: google işletme profili yeterli mi
+hizmetler: seo-hizmetleri, kurumsal-web-tasarim
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 Türkiye'de pek çok firmanın dijitaldeki tek adresi Google İşletme Profili. Haritada görünüyor, telefon numarası yazıyor, birkaç yorum var, bu kadar. Sitesi yok. Çoğu zaman da şu düşünceyle: "Zaten Google'da çıkıyoruz, siteye ne gerek var?"

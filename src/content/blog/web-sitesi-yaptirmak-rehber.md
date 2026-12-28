@@ -5,6 +5,11 @@ kisaCevap: Web sitesi fiyatını dört şey belirler: sayfa ve içerik hacmi, ha
 tarih: 2026-10-17
 etiket: Rehber
 renk: "#D4AF37"
+seoBaslik: Web Sitesi Yaptırmak: Fiyat ve Süre
+seoAciklama: Web sitesi yaptırmak ne kadar tutar, kaç günde biter? Fiyatı belirleyen dört kalem, hazır tema farkı ve ajansa sorulacak yedi soru.
+anahtar: web sitesi yaptırmak
+hizmetler: kurumsal-web-tasarim, web-tasarim-e-ticaret
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 Web sitesi yaptırmak isteyen bir firma sahibinin ilk sorusu neredeyse hep aynı: "Ne kadar tutar?" Bu sorunun tek bir cevabı yok, çünkü web sitesi bir ürün değil, bir iş. Beş sayfalık tanıtım sitesiyle dört yüz ürünlük katalog sitesi arasında, bir dairenin boyanmasıyla sıfırdan yapılması kadar fark var.

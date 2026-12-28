@@ -6,7 +6,8 @@ import { getAtolye } from "@/lib/atolye";
 import { ATOLYE_SOZLUK, LOCALE } from "@/lib/atolye-dil";
 import { getProjects } from "@/lib/projects";
 import { hizmetler, hizmetYolu, type Hizmet, type HizmetKodu } from "@/lib/hizmetler";
-import { kirintiSemasi } from "@/lib/seo";
+import { kirintiSemasi, sssSemasi } from "@/lib/seo";
+import { EK_ICERIK } from "@/lib/hizmet-detay";
 import { ANA_BASLIK, site } from "@/lib/site";
 import { STUDYO, ucYol, yol } from "@/lib/studyo-dil";
 import { kaynak } from "@/components/atolye/Gorsel";
@@ -112,7 +113,9 @@ export function HizmetSemasi({ h, dil }: { h: Hizmet; dil: DilKodu }) {
       provider: { "@id": `${site.url}/#kurum` },
       serviceType: h.ad[dil],
     },
-  ];
+    // Sorular yalnızca Türkçe sayfada görünüyor, şema da yalnızca orada.
+    ...(dil === "tr" ? [sssSemasi(EK_ICERIK[h.kod].sss)] : []),
+  ].filter(Boolean);
   return (
     <script
       type="application/ld+json"

@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     url: "/bs",
     title: s.meta.baslik,
     description: s.meta.aciklama,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Medya 333" }],
   },
 };
 

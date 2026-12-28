@@ -5,7 +5,9 @@ import Footer from "@/components/Footer";
 import { getAtolye, type AtolyeProje, type Medya } from "@/lib/atolye";
 import type { DilKodu } from "@/lib/diller";
 import { ATOLYE_SOZLUK, atolyeYolu, cevir, yuzde } from "@/lib/atolye-dil";
-import { kirintiSemasi } from "@/lib/seo";
+import { gorselSemasi, kirintiSemasi } from "@/lib/seo";
+import { hizmetYoluSlug, tumHizmetler } from "@/lib/hizmet-rehberi";
+import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { STUDYO, yol } from "@/lib/studyo-dil";
 import Galeri from "./Galeri";
@@ -167,22 +169,30 @@ export default async function ProjeDetay({
     description: cevir(p.ozet, dil),
     url: `${site.url}${atolyeYolu(dil, p.slug)}`,
     inLanguage: dil,
-    image: p.kapak.startsWith("/") ? `${site.url}${p.kapak}` : p.kapak,
+    image: [
+      p.kapak && { src: p.kapak, aciklama: cevir(p.gorselNotu ?? p.ozet, dil) || p.ad },
+      ...p.medya
+        .filter((m) => m.tur === "galeri" || m.tur === "genis" || m.tur === "ekran")
+        .map((m) => ({ src: m.src, aciklama: cevir(m.alt ?? m.aciklama, dil) || p.ad })),
+    ]
+      .filter((g): g is { src: string; aciklama: string } => Boolean(g))
+      .filter((g, k, l) => l.findIndex((x) => x.src === g.src) === k)
+      .slice(0, 8)
+      .map(gorselSemasi),
     creator: { "@id": `${site.url}/#kurum` },
     creativeWorkStatus:
       p.durum === "devam" ? "In progress" : p.tur === "grafik" ? "Completed" : "Published",
     ...(p.baglantilar.length ? { sameAs: p.baglantilar.map((b) => b.url) } : {}),
   };
 
+  const ilgili = tumHizmetler.filter((h) => p.hizmetler?.includes(h.slug));
+
   // Uzun adlar tek satıra sığacak puntoya iner.
   const vw = Math.min(15.5, 200 / Math.max(p.ad.length, 1)).toFixed(1);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([kirinti, is]) }}
-      />
+      <JsonLd veri={[kirinti, is]} />
       <Cursor />
       <div className="at pd" lang={dil} style={{ "--renk": p.renk } as CSSProperties}>
         <Goz />
@@ -289,6 +299,17 @@ export default async function ProjeDetay({
                     <p key={x.slice(0, 40)}>{x}</p>
                   ))}
               </div>
+              {[
+                [t.ihtiyac, p.ihtiyac],
+                [t.cozum, p.cozum],
+              ].map(([ad, m]) =>
+                m && typeof m !== "string" && m.tr ? (
+                  <section key={String(ad)} className="pd-kapsam pd-anlatim">
+                    <h2 className="display">{String(ad)}</h2>
+                    <p>{cevir(m, dil)}</p>
+                  </section>
+                ) : null
+              )}
               {!!p.kapsam?.length && (
                 <section className="pd-kapsam">
                   <h2 className="display">{t.kapsam}</h2>
@@ -300,6 +321,19 @@ export default async function ProjeDetay({
                       </div>
                     ))}
                   </dl>
+                </section>
+              )}
+              {p.teslim?.tr && (
+                <section className="pd-kapsam pd-anlatim">
+                  <h2 className="display">{t.teslim}</h2>
+                  <ul>
+                    {cevir(p.teslim, dil)
+                      .split("\n")
+                      .filter(Boolean)
+                      .map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                  </ul>
                 </section>
               )}
             </div>
@@ -314,6 +348,19 @@ export default async function ProjeDetay({
               <p className="display">{t.bosBaslik}</p>
               <p>{t.bosMetin}</p>
             </div>
+          )}
+
+          {dil === "tr" && ilgili.length > 0 && (
+            <nav className="gutter pd-hizmetler" aria-label="İlgili hizmetler">
+              <h2 className="display">İlgili hizmetler</h2>
+              <ul>
+                {ilgili.map((h) => (
+                  <li key={h.slug}>
+                    <a href={hizmetYoluSlug(h.slug)}>{h.ad}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           )}
 
           {sonraki.slug !== p.slug && (

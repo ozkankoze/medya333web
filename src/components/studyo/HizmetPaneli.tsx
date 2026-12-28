@@ -3,7 +3,10 @@ import type { AtolyeProje } from "@/lib/atolye";
 import type { Project } from "@/lib/projects";
 import { ATOLYE_SOZLUK, cevir } from "@/lib/atolye-dil";
 import { projeleriCevir } from "@/lib/proje-ceviri";
-import type { Hizmet } from "@/lib/hizmetler";
+import { wa, type Hizmet } from "@/lib/hizmetler";
+import { EK_ICERIK } from "@/lib/hizmet-detay";
+import { ilgiliYazilar } from "@/lib/blog";
+import { Anlatim, Baglantilar, Sorular, Surec, Teklif, Teslim } from "@/components/hizmet/Bolumler";
 import { STUDYO } from "@/lib/studyo-dil";
 import Goz from "@/components/atolye/Goz";
 import Sahne from "@/components/atolye/Sahne";
@@ -25,7 +28,7 @@ const sirasi = (ad: string) => {
  * tanıtım filmleri, yayındaki siteler ve o hizmetin iletişim düğmesi.
  * Hepsi sitede zaten bulunan verilerden kurulur; içeriği olmayan bölüm çıkmaz.
  */
-export default function HizmetPaneli({
+export default async function HizmetPaneli({
   h,
   dil,
   isler,
@@ -67,6 +70,12 @@ export default function HizmetPaneli({
       )
     : [];
 
+  // Kendi adresinde bölüm başlıkları h1'in altında h2 olur.
+  const Baslik = duzey === "h1" ? "h2" : "h3";
+  // Ayrıntılı bölümler yalnızca Türkçe hizmet sayfasında; sekmede açılınca çizilmez.
+  const ek = duzey === "h1" && dil === "tr" ? EK_ICERIK[h.kod] : null;
+  const yazilar = ek ? await ilgiliYazilar(h.slug, ek.yazilar) : [];
+
   return (
     <div className="at hz hz-uzun" lang={dil}>
       <Goz />
@@ -75,7 +84,7 @@ export default function HizmetPaneli({
       </section>
 
       <section className="gutter hz-ek">
-        <h3>{t.kapsam}</h3>
+        <Baslik>{t.kapsam}</Baslik>
         <ul>
           {h.kapsam[dil].map((k) => (
             <li key={k}>{k}</li>
@@ -85,7 +94,7 @@ export default function HizmetPaneli({
 
       {ilgili.length > 0 && (
         <section className="hs-isler">
-          <h3 className="gutter display hs-baslik">{t.ornekler}</h3>
+          <Baslik className="gutter display hs-baslik">{t.ornekler}</Baslik>
           {devam.length > 0 && (
             <ul className={`gutter tz-izgara ${yalniz ? "tz-yalniz" : ""}`}>
               {devam.map((p) => (
@@ -125,9 +134,22 @@ export default function HizmetPaneli({
 
       {liste.length > 0 && (
         <section className="hs-siteler">
-          <h3 className="gutter display hs-baslik">{STUDYO[dil].projeler.baslik.join(" ")}</h3>
+          <Baslik className="gutter display hs-baslik">
+            {STUDYO[dil].projeler.baslik.join(" ")}
+          </Baslik>
           <ProjeListesi projeler={liste} duzey="h3" />
         </section>
+      )}
+
+      {ek && (
+        <>
+          <Anlatim bolumler={ek.bolumler} />
+          <Surec adimlar={ek.surec} />
+          <Teslim maddeler={ek.teslim} />
+          <Sorular sss={ek.sss} />
+          <Baglantilar ilgili={ek.ilgili} yazilar={yazilar} />
+          <Teklif hizmet={h.ad.tr} waHref={wa("tr", h.kod)} />
+        </>
       )}
 
       <Konusalim dil={dil} tur={h.kod} />

@@ -985,7 +985,7 @@ html[data-perde="kapa"]::view-transition-new(root) {
   gap: 44px 26px;
   padding-block: clamp(48px, 6vw, 96px) clamp(80px, 10vw, 160px);
 }
-.hz-ek :is(h3, h4) {
+.hz-ek :is(h2, h3, h4) {
   font-size: 15px;
   color: var(--color-mute);
 }

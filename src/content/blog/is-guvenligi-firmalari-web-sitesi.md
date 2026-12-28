@@ -5,6 +5,11 @@ kisaCevap: İş güvenliği firmalarının sitesi bir tanıtım sitesi değil, t
 tarih: 2026-10-12
 etiket: Sektör
 renk: "#E03131"
+seoBaslik: İş Güvenliği Firması Web Sitesi: 5 Ders
+seoAciklama: LOTO, EKED ve KKD satan beş firmanın sitesinden çıkardığımız dersler: ürün buldurma, teknik föy ve teklif talebi nasıl kurulmalı?
+anahtar: iş güvenliği firması web sitesi
+hizmetler: e-ticaret-sitesi, katalog-brosur-tasarimi
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 İş güvenliği ekipmanı satan bir firmanın web sitesi, tişört satan bir mağazanın sitesine benzemez. Bunu beş ayrı projede öğrendik: Locksan Safety, Lockout Turkey, Sofilx LOTO, KKD Markt ve Köse İş Güvenliği. Hepsi yayında, hepsi farklı bir problemi çözüyor.

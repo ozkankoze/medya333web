@@ -5,6 +5,11 @@ kisaCevap: Yedek parça satan bir sitede müşteri ürünü kategoriden değil k
 tarih: 2026-10-28
 etiket: Sektör
 renk: "#3B6EF0"
+seoBaslik: Yedek Parça E-Ticaret Sitesi Kurulumu
+seoAciklama: Yedek parça ve filtre satan sitede müşteri ürünü koddan bulur. OEM ve muadil kod araması, araç uyumluluğu ve teklif akışını anlattık.
+anahtar: yedek parça e-ticaret sitesi
+hizmetler: e-ticaret-sitesi
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 Yedek parça satan bir firmanın sitesi, kıyafet satan bir mağazanın sitesine benzemez. Bunu üç ayrı projede öğrendik: [Oto Center Market](https://www.otocentermarket.com) (2.600 ürün, 54 araç markası), [Sofilx](https://www.sofilx.com) (kompresör ve vakum pompası filtreleri) ve [Sofilx LOTO](https://www.sofilxloto.com).

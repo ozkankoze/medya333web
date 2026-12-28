@@ -78,7 +78,7 @@ export default async function AdminPage() {
   return (
     <div className="min-h-dvh pb-24">
       <header className="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur-xl">
-        <div className="container-x flex h-[68px] items-center justify-between">
+        <div className="container-x flex min-h-[68px] flex-wrap items-center justify-between gap-y-2 py-3">
           <div className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-mark.png" alt="" width={68} height={30} className="h-[30px] w-auto" />
@@ -86,7 +86,10 @@ export default async function AdminPage() {
               Yönetim Paneli
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="/panel/blog" className="rounded-lg border border-line px-3.5 py-2 text-[13.5px] text-muted hover:text-ink">
+              Blog
+            </a>
             <a href="/panel/atolye" className="rounded-lg border border-line px-3.5 py-2 text-[13.5px] text-muted hover:text-ink">
               Açık Atölye
             </a>

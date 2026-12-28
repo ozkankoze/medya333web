@@ -5,11 +5,9 @@ const COOKIE = "m333_admin";
 const MAX_AGE = 60 * 60 * 12; // 12 saat
 
 function secret() {
-  return (
-    process.env.ADMIN_SECRET ||
-    process.env.ADMIN_PASSWORD ||
-    "degistirilmemis-gizli-anahtar"
-  );
+  // ⚠️ YEDEK ANAHTAR YOK: depo herkese açık olduğu için koda yazılan bir
+  //    varsayılan, panele giriş çerezini herkesin üretebilmesi demekti.
+  return process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD || "";
 }
 
 function sign(exp: number) {
@@ -22,7 +20,7 @@ export function makeToken() {
 }
 
 export function verifyToken(token?: string) {
-  if (!token) return false;
+  if (!token || !secret()) return false;
   const [expStr, mac] = token.split(".");
   const exp = Number(expStr);
   if (!exp || !mac || exp < Math.floor(Date.now() / 1000)) return false;

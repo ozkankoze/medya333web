@@ -1,6 +1,7 @@
 import type { AtolyeProje, Medya, Metin } from "@/lib/atolye";
 import { BOS_GUNLUK, BOS_METIN, BOS_PROJE } from "@/lib/atolye";
 import { kaydetAction } from "./actions";
+import { tumHizmetler } from "@/lib/hizmet-rehberi";
 
 const alan =
   "w-full rounded-lg border border-line bg-paper-2/60 px-3 py-2.5 text-[14px] outline-none focus:border-ink";
@@ -116,6 +117,27 @@ export default function AtolyeForm({ p = BOS_PROJE }: { p?: AtolyeProje }) {
         Boş bırakılan dilde Türkçesi görünür. Detay metninde paragrafları boş satırla
         ayırın. Doğrulanmamış tarih, sonuç ve rakam yazmayın.
       </p>
+
+      <Diller ad="ihtiyac" baslik="Müşterinin ihtiyacı" m={p.ihtiyac ?? BOS_METIN} satir={3} />
+      <Diller ad="cozum" baslik="Uyguladığımız çözüm" m={p.cozum ?? BOS_METIN} satir={3} />
+      <Diller ad="teslim" baslik="Teslim edilenler (satır satır)" m={p.teslim ?? BOS_METIN} satir={4} />
+      <fieldset className="sm:col-span-2">
+        <legend className={etiket}>İlgili hizmet sayfaları</legend>
+        <div className="grid gap-x-5 gap-y-2 text-[13.5px] text-muted sm:grid-cols-3">
+          {tumHizmetler.map((h) => (
+            <label key={h.slug} className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                name="hizmetler"
+                value={h.slug}
+                defaultChecked={p.hizmetler?.includes(h.slug)}
+                className="h-4 w-4 accent-[#6b5cf0]"
+              />
+              {h.ad}
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <Diller ad="gorselNotu" baslik="Görsel kaynağı notu" m={p.gorselNotu ?? BOS_METIN} />
 

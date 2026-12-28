@@ -5,6 +5,11 @@ kisaCevap: Kuaför ve güzellik salonları için web sitesinin asıl işi tanıt
 tarih: 2026-10-30
 etiket: Sektör
 renk: "#1098AD"
+seoBaslik: Kuaför ve Güzellik Salonu Web Sitesi
+seoAciklama: Salon sitesinde randevu neden en önemli bölüm? Müşterinin salonu nasıl aradığını ve sitede gerçekten işe yarayan altı bölümü anlattık.
+anahtar: güzellik salonu web sitesi
+hizmetler: kurumsal-web-tasarim, ozel-yazilim-erp
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 Kuaför ve güzellik salonlarının sitelerine baktığınızda tuhaf bir tablo görüyorsunuz: tasarımlar fena değil, fotoğraflar güzel, ama **hiçbirinden randevu alamıyorsunuz.** En iyi ihtimalle bir telefon numarası var.

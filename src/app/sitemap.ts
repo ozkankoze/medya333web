@@ -1,15 +1,28 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { sektorler } from "@/lib/sektor";
-import { yazilar } from "@/lib/blog";
+import { yazilar, yaziYolu } from "@/lib/blog";
+import { hizmetSayfalari } from "@/lib/hizmet-detay";
 import { getAtolye } from "@/lib/atolye";
 import { atolyeDilleri } from "@/lib/atolye-dil";
 import { hizmetler } from "@/lib/hizmetler";
 import { ucYol } from "@/lib/studyo-dil";
 
+export const revalidate = 300;
+
+/**
+ * Sabit sayfaların içeriğinin en son değiştiği gün. Bir sayfanın metni
+ * değişince buradaki tarih güncellenir.
+ *
+ * ⚠️ Eskiden her sayfaya "şimdi" yazılıyordu. Google, her okumada değişen bir
+ *    lastmod değerine güvenmeyi bırakır; doğru tarih ya da hiç tarih gerekir.
+ */
+const tarih = (g: string) => (/^\d{4}-\d{2}-\d{2}$/.test(g) ? new Date(g) : undefined);
+const STUDYO_TARIHI = new Date("2026-12-27");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-  const blog = yazilar();
+  const now = STUDYO_TARIHI;
+  const [blog, blogEn] = await Promise.all([yazilar("tr"), yazilar("en")]);
   const atolye = await getAtolye();
 
   return [
@@ -40,6 +53,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     },
+    // Tek ihtiyacı anlatan hizmet sayfaları (yalnızca Türkçe)
+    ...hizmetSayfalari.map((h) => ({
+      url: `${site.url}/hizmetler/${h.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     // Stüdyo sayfaları, üç dilde
     ...[
       "/hizmetler",
@@ -82,27 +102,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    ...(blog.length
-      ? [
-          {
-            url: `${site.url}/blog`,
-            lastModified: now,
-            changeFrequency: "weekly" as const,
-            priority: 0.8,
-          },
-        ]
-      : []),
-    ...blog.map((y) => ({
-      url: `${site.url}/blog/${y.slug}`,
-      lastModified: new Date(y.guncelleme || y.tarih || now),
-      changeFrequency: "yearly" as const,
-      priority: 0.7,
-    })),
+    ...[
+      { liste: blog, yol: "/blog" },
+      { liste: blogEn, yol: "/en/blog" },
+    ].flatMap(({ liste, yol }) =>
+      liste.length
+        ? [
+            {
+              url: `${site.url}${yol}`,
+              lastModified: tarih(liste[0].guncelleme || liste[0].tarih),
+              changeFrequency: "daily" as const,
+              priority: 0.8,
+            },
+            ...liste.map((y) => ({
+              url: `${site.url}${yaziYolu(y)}`,
+              lastModified: tarih(y.guncelleme || y.tarih),
+              changeFrequency: "yearly" as const,
+              priority: 0.7,
+              images: y.kapak ? [y.kapak.startsWith("/") ? `${site.url}${y.kapak}` : y.kapak] : undefined,
+            })),
+          ]
+        : []
+    ),
     {
       // Uçan Lülülü oyununun gizlilik politikası. App Store bu adresi
       // istiyor; arama sonuçlarında öne çıkmasına gerek yok.
       url: `${site.url}/lululu`,
-      lastModified: now,
+      lastModified: new Date("2026-11-11"),
       changeFrequency: "yearly" as const,
       priority: 0.3,
     },

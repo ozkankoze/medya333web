@@ -5,6 +5,11 @@ kisaCevap: Mobilde bir sayfa 3 saniyede açılmazsa ziyaretçilerin yaklaşık y
 tarih: 2026-10-27
 etiket: Performans
 renk: "#C4A669"
+seoBaslik: Web Sitesi Hızı: Siteyi Yavaşlatan 5 Şey
+seoAciklama: Siteniz kaç saniyede açılıyor? Hızı düşüren beş şeyi, kendi sitenizi nasıl ölçeceğinizi ve yaptığımız sitelerin ölçüm sonuçlarını anlattık.
+anahtar: web sitesi hızı
+hizmetler: seo-hizmetleri, web-tasarim-e-ticaret
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 Web sitesi hızı, firma sahiplerinin en az ilgilendiği ama ziyaretçinin ilk karşılaştığı şey. Tasarım beğenilmeden, yazı okunmadan, ürün görülmeden önce yaşanan tek deneyim: **sayfanın açılmasını beklemek.**

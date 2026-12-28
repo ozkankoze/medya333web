@@ -5,6 +5,11 @@ kisaCevap: İhracat için web sitesi, Türkçe sitenin çevrilmiş hâli değild
 tarih: 2026-10-29
 etiket: İhracat
 renk: "#2AA7A0"
+seoBaslik: İhracat Firması Web Sitesi Nasıl Kurulur?
+seoAciklama: Yabancı alıcı sitenizi nasıl buluyor, neye bakıp teklif istiyor? Çok dilli kurulum, ürün adlarının karşılığı, belgeler ve teklif akışı.
+anahtar: ihracat firması web sitesi
+hizmetler: cok-dilli-ihracat-web-sitesi
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 İhracat yapan bir üreticinin sitesi, iç pazara satan bir firmanınkiyle aynı işi yapmaz. İç pazarda müşteri sizi tanıyarak gelir; ihracatta çoğu zaman **sizi hiç duymamış biri**, bir arama sonucundan gelir ve beş dakika içinde ciddi bir firma olup olmadığınıza karar verir.

@@ -337,11 +337,11 @@ export default function Hizmetler({
           const ilgili = ayrinti ? satirlar(h.kod, dil, isler, siteler) : [];
           return (
             <article key={h.kod} id={h.kod} className={`hz-kare hz-${h.kod}`}>
-              <HizmetSahnesi h={h} dil={dil} sesli={ayrinti} bagli />
+              <HizmetSahnesi h={h} dil={dil} sesli={ayrinti} bagli duzey={ayrinti ? "h2" : "h3"} />
               {ayrinti && (
                 <div className="gutter hz-ek">
                   <div>
-                    <h4>{t.kapsam}</h4>
+                    <h3>{t.kapsam}</h3>
                     <ul>
                       {h.kapsam[dil].map((k) => (
                         <li key={k}>{k}</li>
@@ -350,7 +350,7 @@ export default function Hizmetler({
                   </div>
                   {ilgili.length > 0 && (
                     <div>
-                      <h4>{t.ornekler}</h4>
+                      <h3>{t.ornekler}</h3>
                       <ul className="hz-isler">
                         {ilgili.map((p) => (
                           <li key={p.ad}>

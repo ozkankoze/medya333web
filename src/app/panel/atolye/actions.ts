@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { isLoggedIn } from "@/lib/auth";
 import { sql } from "@/lib/db";
+import { tumHizmetler } from "@/lib/hizmet-rehberi";
 import {
   atolyeTablosu,
   BOS_GUNLUK,
@@ -161,6 +162,10 @@ export async function kaydetAction(fd: FormData) {
     hizmet: ucDil(fd, "hizmet", 80),
     ozet: ucDil(fd, "ozet", 220),
     metin: ucDil(fd, "metin", 4000),
+    ihtiyac: ucDil(fd, "ihtiyac", 1200),
+    cozum: ucDil(fd, "cozum", 1200),
+    teslim: ucDil(fd, "teslim", 1200),
+    hizmetler: fd.getAll("hizmetler").map(String).filter((s) => tumHizmetler.some((h) => h.slug === s)),
     gorselNotu: ucDil(fd, "gorselNotu", 240),
     kapakEtiketi: ucDil(fd, "kapakEtiketi", 80),
     gunluk: {

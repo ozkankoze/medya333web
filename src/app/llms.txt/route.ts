@@ -2,6 +2,7 @@ import { getProjects } from "@/lib/projects";
 import { yazilar } from "@/lib/blog";
 import { sektorler } from "@/lib/sektor";
 import { hizmetler, hizmetYolu } from "@/lib/hizmetler";
+import { hizmetSayfalari } from "@/lib/hizmet-detay";
 import { site } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -21,7 +22,7 @@ export const revalidate = 3600;
  */
 export async function GET() {
   const projeler = await getProjects();
-  const blog = yazilar();
+  const blog = await yazilar();
 
   const satirlar = [
     `# ${site.name}`,
@@ -32,10 +33,11 @@ export async function GET() {
     "",
     `- Ad: ${site.name}`,
     `- Konum: İstanbul, Türkiye`,
-    `- Hizmetler: web tasarım ve e-ticaret (kurumsal site, mağaza, ürün kataloğu, landing page, SEO, çok dilli site), özel yazılım ve ERP, mobil uygulama geliştirme, oyun geliştirme, yapay zekâ ile reklam filmi`,
+    `- Hizmetler: web tasarım ve e-ticaret (kurumsal site, mağaza, ürün kataloğu, landing page, SEO, çok dilli site), özel yazılım ve ERP, mobil uygulama geliştirme, oyun geliştirme, yapay zekâ ile reklam filmi, grafik tasarım, video montaj`,
+    `- Baskı, tabela üretimi, montaj ve kamera çekimi yapılmaz; grafik ve video işleri dijital teslim edilir`,
     `- Teslim süresi: içerikler hazır olduğunda kurumsal sitelerde 2–7 gün`,
     `- Alan adı ve hosting: ilk yıl dahil, ikinci yıldan itibaren yılda 100 USD`,
-    `- Revizyon: sınırsız, müşteri onaylayana kadar`,
+    `- Web sitelerinde revizyon: sınırsız, müşteri onaylayana kadar`,
     `- Hazır tema kullanılmaz, her site o firma için sıfırdan yazılır`,
     `- İletişim: ${site.phoneDisplay} · ${site.email}`,
     `- Site: ${site.url}`,
@@ -52,6 +54,7 @@ export async function GET() {
     "",
     `- Hizmetler: ${site.url}/hizmetler`,
     ...hizmetler.map((h) => `- ${h.ad.tr}: ${site.url}${hizmetYolu("tr", h.kod)}`),
+    ...hizmetSayfalari.map((h) => `- ${h.ad}: ${site.url}/hizmetler/${h.slug}`),
     `- Açık Atölye (devam eden ve yeni tamamlanan projeler): ${site.url}/atolye`,
     `- Projeler: ${site.url}/projeler`,
     `- Medya333 Originals (kendi ürünlerimiz): ${site.url}/originals`,

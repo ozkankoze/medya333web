@@ -1,22 +1,33 @@
 import fs from "node:fs";
 import path from "node:path";
-import { marked } from "marked";
+import { cache } from "react";
+import { yayindakiKayitlar } from "@/lib/blog-db";
+import { kelimeSay, mdHtml } from "@/lib/blog-md";
+import { istanbulGunu, type BlogDil, type BlogKaydi } from "@/lib/blog-tur";
 
 /**
  * BLOG
  *
- * Yazılar src/content/blog/ içinde .md dosyası olarak durur.
- * Yeni yazı = yeni dosya. Veritabanı gerekmez, her şey git'te.
+ * Yazılar iki yerden gelir:
+ *  1. src/content/blog/ içindeki .md dosyaları (git'te durur, Türkçe)
+ *  2. Panelden yazılan ya da otomasyonun hazırladığı yazılar (veritabanı)
+ * Aynı adres ikisinde de varsa veritabanındaki geçerlidir.
  *
  * Dosya başı (frontmatter) şöyle:
  *
  *   ---
- *   baslik: Kurumsal web sitesi fiyatları 2026
- *   ozet: Tek cümlelik özet — arama sonucunda ve listede görünür.
+ *   baslik: Kurumsal web sitesi nasıl olmalı?
+ *   seoBaslik: Kurumsal web sitesi nasıl olmalı?   (arama başlığı, 25–60 karakter)
+ *   ozet: Tek cümlelik özet, listede görünür.
+ *   seoAciklama: Arama sonucundaki açıklama, 110–160 karakter
+ *   anahtar: kurumsal web sitesi nasıl olmalı
+ *   hizmetler: kurumsal-web-tasarim, seo-hizmetleri
  *   tarih: 2026-10-12
- *   etiket: Fiyatlar
- *   renk: "#1FB85C"              (isteğe bağlı — yazının vurgu rengi)
+ *   etiket: Rehber
+ *   renk: "#1FB85C"              (isteğe bağlı, yazının vurgu rengi)
  *   guncelleme: 2026-11-02       (isteğe bağlı)
+ *   kapak: /atolye/ornek.webp    (isteğe bağlı, yoksa başlıktan üretilir)
+ *   kapakAlt: Görselde ne var
  *   ---
  *
  * Yazının içine kendi projelerimizden canlı bir örnek koymak için,
@@ -26,15 +37,15 @@ import { marked } from "marked";
  *
  * Anahtar, src/lib/projects.ts içindeki image_url değeridir.
  */
-
 export type Yazi = {
   slug: string;
+  dil: BlogDil;
   baslik: string;
   ozet: string;
   tarih: string;
   etiket: string;
   guncelleme?: string;
-  /** Yazının vurgu rengi — liste ve başlık alanında kullanılır. */
+  /** Yazının vurgu rengi: liste ve başlık alanında kullanılır. */
   renk: string;
   /**
    * Yazının en başında duran, soruyu TEK BAŞINA yanıtlayan kısa paragraf.
@@ -45,16 +56,23 @@ export type Yazi = {
    * soruyu doğrudan yanıtlayan kısa paragrafı alıntılıyor.
    */
   kisaCevap?: string;
+  seoBaslik: string;
+  seoAciklama: string;
+  anahtar: string;
+  kapak: string;
+  kapakAlt: string;
+  hizmetler: string[];
+  kaynaklar: { ad: string; url: string }[];
+  karsilik: string;
   icerik: string;
   html: string;
   dakika: number;
 };
 
 const VARSAYILAN_RENK = "#6b5cf0";
-
 const KLASOR = path.join(process.cwd(), "src", "content", "blog");
 
-/** Basit frontmatter ayrıştırıcı — `anahtar: değer` satırları. */
+/** Basit frontmatter ayrıştırıcı: `anahtar: değer` satırları. */
 function ayristir(ham: string): { alanlar: Record<string, string>; govde: string } {
   const m = ham.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!m) return { alanlar: {}, govde: ham };
@@ -77,53 +95,124 @@ function ayristir(ham: string): { alanlar: Record<string, string>; govde: string
 }
 
 /** Ortalama 200 kelime/dakika, en az 1. */
-function okumaSuresi(metin: string): number {
-  const kelime = metin.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(kelime / 200));
-}
+const okumaSuresi = (metin: string) => Math.max(1, Math.round(kelimeSay(metin) / 200));
 
 function oku(dosya: string): Yazi | null {
-  const ham = fs.readFileSync(path.join(KLASOR, dosya), "utf8");
-  const { alanlar, govde } = ayristir(ham);
-  if (!alanlar.baslik) return null;
-
+  const { alanlar: a, govde } = ayristir(fs.readFileSync(path.join(KLASOR, dosya), "utf8"));
+  if (!a.baslik) return null;
   return {
     slug: dosya.replace(/\.md$/, ""),
-    baslik: alanlar.baslik,
-    ozet: alanlar.ozet ?? "",
-    tarih: alanlar.tarih ?? "",
-    etiket: alanlar.etiket ?? "Yazı",
-    renk: alanlar.renk || VARSAYILAN_RENK,
-    ...(alanlar.kisaCevap ? { kisaCevap: alanlar.kisaCevap } : {}),
-    ...(alanlar.guncelleme ? { guncelleme: alanlar.guncelleme } : {}),
+    dil: "tr",
+    baslik: a.baslik,
+    ozet: a.ozet ?? "",
+    tarih: a.tarih ?? "",
+    etiket: a.etiket ?? "Yazı",
+    renk: a.renk || VARSAYILAN_RENK,
+    ...(a.kisaCevap ? { kisaCevap: a.kisaCevap } : {}),
+    ...(a.guncelleme ? { guncelleme: a.guncelleme } : {}),
+    seoBaslik: a.seoBaslik || a.baslik,
+    seoAciklama: a.seoAciklama || a.ozet || "",
+    anahtar: a.anahtar ?? "",
+    kapak: a.kapak ?? "",
+    kapakAlt: a.kapakAlt ?? "",
+    hizmetler: (a.hizmetler ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+    kaynaklar: [],
+    karsilik: "",
     icerik: govde,
-    html: marked.parse(govde, { async: false }) as string,
+    html: mdHtml(govde),
     dakika: okumaSuresi(govde),
   };
 }
 
-/** Tüm yazılar, yeniden eskiye. */
-export function yazilar(): Yazi[] {
-  if (!fs.existsSync(KLASOR)) return [];
-  return fs
-    .readdirSync(KLASOR)
-    .filter((d) => d.endsWith(".md"))
-    .map(oku)
-    .filter((y): y is Yazi => Boolean(y))
-    .sort((a, b) => (a.tarih < b.tarih ? 1 : -1));
+/** Yalnızca git'teki yazılar; dosyalar dağıtım boyunca değişmez. */
+let dosyalar: Yazi[] | null = null;
+export function mdYazilar(): Yazi[] {
+  if (dosyalar && process.env.NODE_ENV === "production") return dosyalar;
+  dosyalar = fs.existsSync(KLASOR)
+    ? fs
+        .readdirSync(KLASOR)
+        .filter((d) => d.endsWith(".md"))
+        .map(oku)
+        .filter((y): y is Yazi => Boolean(y))
+    : [];
+  return dosyalar;
 }
 
-export function yaziBul(slug: string): Yazi | undefined {
-  return yazilar().find((y) => y.slug === slug);
+export function kayittanYazi(k: BlogKaydi): Yazi {
+  return {
+    slug: k.slug,
+    dil: k.dil,
+    baslik: k.baslik,
+    ozet: k.ozet,
+    tarih: istanbulGunu(k.yayin ? new Date(k.yayin) : new Date()),
+    etiket: k.etiket || "Yazı",
+    renk: k.renk || VARSAYILAN_RENK,
+    ...(k.kisaCevap ? { kisaCevap: k.kisaCevap } : {}),
+    ...(k.guncelleme ? { guncelleme: k.guncelleme } : {}),
+    seoBaslik: k.seoBaslik || k.baslik,
+    seoAciklama: k.seoAciklama || k.ozet,
+    anahtar: k.anahtar,
+    kapak: k.kapak,
+    kapakAlt: k.kapakAlt,
+    hizmetler: k.hizmetler,
+    kaynaklar: k.kaynaklar,
+    karsilik: k.karsilik,
+    icerik: k.icerik,
+    html: mdHtml(k.icerik),
+    dakika: okumaSuresi(k.icerik),
+  };
 }
+
+/** İstek başına bir kez okunur. */
+const hepsi = cache(async (): Promise<Yazi[]> => {
+  let db: Yazi[] = [];
+  try {
+    db = (await yayindakiKayitlar()).map(kayittanYazi);
+  } catch (e) {
+    // Derlemede git'teki yazılarla devam edilir. Yayındaki sitede ise hata
+    // yukarı verilir: sayfa yenilenmez, son sağlam sürüm görünmeye devam
+    // eder. Yutsaydık veritabanı kesintisinde yazılar 404 olurdu.
+    if (process.env.NEXT_PHASE !== "phase-production-build") throw e;
+    console.error("Blog veritabanı okunamadı, git'teki yazılarla derleniyor:", e);
+  }
+  const var_ = new Set(db.map((y) => `${y.dil}/${y.slug}`));
+  return [...db, ...mdYazilar().filter((y) => !var_.has(`${y.dil}/${y.slug}`))].sort((a, b) =>
+    a.tarih < b.tarih ? 1 : a.tarih > b.tarih ? -1 : a.slug.localeCompare(b.slug)
+  );
+});
+
+/** Yayındaki yazılar, yeniden eskiye. */
+export async function yazilar(dil: BlogDil = "tr"): Promise<Yazi[]> {
+  return (await hepsi()).filter((y) => y.dil === dil);
+}
+
+export async function yaziBul(slug: string, dil: BlogDil = "tr"): Promise<Yazi | undefined> {
+  return (await yazilar(dil)).find((y) => y.slug === slug);
+}
+
+/** Hizmet sayfası için: önce elle seçilenler, sonra o hizmete bağlanan yazılar. */
+export async function ilgiliYazilar(hizmet: string, tercih: string[] = [], adet = 4) {
+  const liste = await yazilar();
+  const secili = tercih.map((s) => liste.find((y) => y.slug === s)).filter((y): y is Yazi => Boolean(y));
+  const bagli = liste.filter((y) => y.hizmetler.includes(hizmet) && !secili.includes(y));
+  return [...secili, ...bagli].slice(0, adet);
+}
+
+export const yaziYolu = (y: { dil: BlogDil; slug: string }) =>
+  `${y.dil === "en" ? "/en" : ""}/blog/${y.slug}`;
+
+/** Paylaşım görseli: seçilmiş kapak ya da başlıktan üretilen kapak. */
+export const kapakYolu = (y: { dil: BlogDil; slug: string; kapak: string }) =>
+  y.kapak || `/blog-kapak/${y.dil}/${y.slug}`;
 
 /** "2026-10-12" -> "12 Ekim 2026" */
-export function tarihYaz(iso: string): string {
-  const aylar = [
-    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-    "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
-  ];
+export function tarihYaz(iso: string, dil: BlogDil = "tr"): string {
   const [y, a, g] = (iso || "").split("-").map(Number);
   if (!y || !a || !g) return iso;
-  return `${g} ${aylar[a - 1]} ${y}`;
+  return new Intl.DateTimeFormat(dil === "en" ? "en-GB" : "tr-TR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(y, a - 1, g)));
 }

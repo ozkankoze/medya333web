@@ -5,6 +5,11 @@ kisaCevap: E-ticaret sitesi kurmak dört adımdan oluşur: ürün verisinin düz
 tarih: 2026-10-27
 etiket: E-Ticaret
 renk: "#1FB85C"
+seoBaslik: E-Ticaret Sitesi Kurmak: Süreç ve Maliyet
+seoAciklama: E-ticaret sitesi kurarken hangi adımlar var, hangi kalemlere ödeme yapılır? Kendi siteniz ile pazaryeri arasındaki farkı ve sırayı anlattık.
+anahtar: e-ticaret sitesi kurmak
+hizmetler: e-ticaret-sitesi
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 E-ticaret sitesi kurmak isteyen firmaların çoğu işe yanlış soruyla başlıyor: "Hangi altyapıyı kullanalım?" Oysa altyapı kararı sürecin ortasında verilir. Baştaki soru şudur: **elinizdeki ürün verisi ne durumda?**

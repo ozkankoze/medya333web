@@ -5,6 +5,11 @@ kisaCevap: Sitenizin Google'da çıkmamasının en sık sebebi, sitenin aslında
 tarih: 2026-10-30
 etiket: SEO
 renk: "#C2255C"
+seoBaslik: Sitem Google'da Çıkmıyor: 7 Olası Sebep
+seoAciklama: Site yayında ama aramada yok mu? noindex etiketinden robots.txt engeline, on dakikada kontrol edebileceğiniz yedi sebep ve bakma sırası.
+anahtar: web sitesi neden google'da çıkmıyor
+hizmetler: seo-hizmetleri
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 "Sitemiz yayına gireli bir ay oldu, Google'da hiç çıkmıyoruz." Bize en sık gelen cümlelerden biri bu.

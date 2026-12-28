@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { ANA_BASLIK, site } from "@/lib/site";
 import { gtagId } from "@/lib/gtag";
 import { yaziSiniflari } from "@/lib/yazitipi";
-import { kurumSemasi } from "@/lib/seo";
+import { kurumSemasi, siteSemasi } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { ga4Id } from "@/lib/olcum";
 import Analytics from "@/components/Analytics";
 import { metaPixelId } from "@/lib/meta";
 import "./globals.css";
@@ -61,11 +63,18 @@ export default function RootLayout({
   // ⚠️ Kurum şeması TEK YERDE (src/lib/seo.ts). Telefon ve adres `site`
   //    nesnesinden gelir; iki yerde ayrı yazılsaydı biri değiştiğinde
   //    diğeri sessizce eski kalırdı.
-  const jsonLd = kurumSemasi();
+  const jsonLd = [kurumSemasi(), siteSemasi()];
 
   return (
-    <html lang="tr" className={yaziSiniflari}>
+    <html lang="tr" className={yaziSiniflari} suppressHydrationWarning>
       <head>
+        {/* Yabancı dil sayfalarında belge dili de doğru olsun. Kök düzen
+            statik üretildiği için adresi yalnızca tarayıcı biliyor. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(m){if(m)document.documentElement.lang=m[1]})(/^\\/(en|bs)(\\/|$)/.exec(location.pathname))`,
+          }}
+        />
         <meta name="theme-color" content="#050508" />
 
         {/* Google etiketi (gtag.js) — Medya 333 Google Ads */}
@@ -78,7 +87,7 @@ export default function RootLayout({
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${gtagId}');`,
+gtag('config', '${gtagId}');${ga4Id ? `\ngtag('config', '${ga4Id}');` : ""}`,
           }}
         />
         {/* Meta Pixel — Facebook / Instagram reklamları.
@@ -104,10 +113,7 @@ fbq('track', 'PageView');`,
             src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
           />
         </noscript>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd veri={jsonLd} />
       </head>
       <body>
         {children}

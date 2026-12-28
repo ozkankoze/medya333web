@@ -5,6 +5,11 @@ kisaCevap: Doğru yapılan bir yenilemede sıralama düşmez, genellikle artar �
 tarih: 2026-10-29
 etiket: SEO
 renk: "#E8863C"
+seoBaslik: Site Yenileme SEO'yu Etkiler mi?
+seoAciklama: Siteyi yenilerken Google sıralamasını kaybetmemek için ne yapmalı? 301 yönlendirme, adres listesi ve yenileme öncesi hazırlık adımları.
+anahtar: site yenilerken seo kaybı
+hizmetler: seo-hizmetleri, kurumsal-web-tasarim
+kapakAlt: Yazı başlığının yer aldığı kapak görseli
 ---
 
 Site yenilemeyi düşünen firmaların bize sorduğu ilk soru neredeyse hep aynı: **"Sıralamam düşer mi?"**

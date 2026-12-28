@@ -60,6 +60,9 @@ type AtolyeSozluk = {
   durdur: string;
   filmiAc: string;
   kapsam: string;
+  ihtiyac: string;
+  cozum: string;
+  teslim: string;
   galeri: GaleriMetni;
   /** Grafik tasarım işlerinin sonundaki teklif çağrısı. */
   grafikKonus: { baslik: string; metin: string; dugme: string };
@@ -98,6 +101,9 @@ export const ATOLYE_SOZLUK: Record<DilKodu, AtolyeSozluk> = {
     durdur: "Videoyu durdur",
     filmiAc: "Filmi sesli izle",
     kapsam: "Proje kapsamı",
+    ihtiyac: "Müşterinin ihtiyacı",
+    cozum: "Uyguladığımız çözüm",
+    teslim: "Teslim edilenler",
     galeri: { ac: "Büyüt", kapat: "Kapat", onceki: "Önceki görsel", sonraki: "Sonraki görsel", yakinlas: "Yakınlaştır ya da uzaklaştır" },
     grafikKonus: {
       baslik: "İşletmeniz için benzer bir tasarım mı düşünüyorsunuz?",
@@ -140,6 +146,9 @@ export const ATOLYE_SOZLUK: Record<DilKodu, AtolyeSozluk> = {
     durdur: "Pause video",
     filmiAc: "Watch the film with sound",
     kapsam: "Project scope",
+    ihtiyac: "What the client needed",
+    cozum: "What we did",
+    teslim: "What we delivered",
     galeri: { ac: "Enlarge", kapat: "Close", onceki: "Previous image", sonraki: "Next image", yakinlas: "Zoom in or out" },
     grafikKonus: {
       baslik: "Need a similar design for your business?",
@@ -183,6 +192,9 @@ export const ATOLYE_SOZLUK: Record<DilKodu, AtolyeSozluk> = {
     durdur: "Zaustavi video",
     filmiAc: "Pogledajte film sa zvukom",
     kapsam: "Obim projekta",
+    ihtiyac: "Šta je klijentu trebalo",
+    cozum: "Naše rješenje",
+    teslim: "Šta smo isporučili",
     galeri: { ac: "Uvećaj", kapat: "Zatvori", onceki: "Prethodna slika", sonraki: "Sljedeća slika", yakinlas: "Uvećaj ili umanji" },
     grafikKonus: {
       baslik: "Trebate sličan dizajn za svoj biznis?",

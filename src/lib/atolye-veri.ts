@@ -24,6 +24,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   /* ================= DEVAM EDENLER ================= */
   {
     slug: "inc-loto",
+    hizmetler: ["e-ticaret-sitesi"],
     ad: "INC Loto",
     tur: "web",
     kategori: "musteri",
@@ -141,6 +142,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   },
   {
     slug: "alti-ustu-futbol",
+    hizmetler: ["oyun-gelistirme"],
     ad: "Altı Üstü Futbol",
     tur: "oyun",
     kategori: "original",
@@ -178,6 +180,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   },
   {
     slug: "istanbul-life",
+    hizmetler: ["oyun-gelistirme"],
     ad: "Istanbul Life",
     tur: "oyun",
     kategori: "original",
@@ -308,6 +311,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   },
   {
     slug: "for5x",
+    hizmetler: ["web-tasarim-e-ticaret"],
     ad: "For5x",
     tur: "web",
     kategori: "musteri",
@@ -345,6 +349,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   },
   {
     slug: "alina-otomotiv",
+    hizmetler: ["ozel-yazilim-erp"],
     ad: "Alina Otomotiv",
     tur: "yazilim",
     kategori: "musteri",
@@ -394,6 +399,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   /* ================= YENİ TAMAMLANANLAR ================= */
   {
     slug: "sunpide",
+    hizmetler: ["kurumsal-web-tasarim", "video-montaj-kurgu"],
     ad: "Sunpide",
     tur: "web",
     kategori: "musteri",
@@ -504,6 +510,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   },
   {
     slug: "stoicum",
+    hizmetler: ["mobil-uygulama-gelistirme", "urun-tanitim-videosu"],
     ad: "STOICUM",
     tur: "mobil",
     kategori: "original",
@@ -611,6 +618,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   },
   {
     slug: "maison-azelia",
+    hizmetler: ["kurumsal-web-tasarim", "web-tasarim-e-ticaret"],
     ad: "Maison Azelia",
     tur: "web",
     kategori: "musteri",
@@ -694,8 +702,24 @@ export const atolyeProjeleri: AtolyeProje[] = [
       { ad: { tr: "Kategori", en: "Category", bs: "Kategorija" }, deger: { tr: "Grafik Tasarım", en: "Graphic Design", bs: "Grafički dizajn" } },
       { ad: { tr: "Sektör", en: "Sector", bs: "Sektor" }, deger: { tr: "Spor & Fitness", en: "Sports & Fitness", bs: "Sport i fitnes" } },
       { ad: { tr: "Yıl", en: "Year", bs: "Godina" }, deger: { tr: "2026", en: "2026", bs: "2026" } },
-      { ad: { tr: "Toplam tasarım alanı", en: "Total designed area", bs: "Ukupna površina dizajna" }, deger: { tr: "92,46 m²", en: "92.46 m²", bs: "92,46 m²" } },
+      { ad: { tr: "Toplam tasarım alanı", en: "Total designed area", bs: "Ukupna površina dizajna" }, deger: { tr: "92,455 m²", en: "92.455 m²", bs: "92,455 m²" } },
     ],
+    ihtiyac: {
+      tr: "Birbirinden farklı ölçülerdeki dört alanın aynı markaya ait görünmesi, pilates bölümünün ise salonun geri kalanından daha sakin durması.",
+      en: "Four areas of different sizes had to read as one brand, while the Pilates area needed a calmer mood than the rest of the gym.",
+      bs: "Četiri zone različitih dimenzija trebale su djelovati kao jedan brend, a zona za pilates smirenije od ostatka teretane.",
+    },
+    cozum: {
+      tr: "Cephede Poseidon, dalga ve halter görselleriyle güçlü bir anlatım kurduk; pilates bölümünde pastel tonlara ve sade figürlere geçtik. Her tasarımı kendi alanının ölçüsüne göre hazırladık.",
+      en: "We built a bold story on the facade with Poseidon, waves and barbells, then moved to pastel tones and simple figures for Pilates. Each design was prepared to the dimensions of its own area.",
+      bs: "Na fasadi smo koristili snažne motive Posejdona, valova i utega, a za pilates pastelne tonove i jednostavne figure. Svaki dizajn je pripremljen prema dimenzijama svoje zone.",
+    },
+    teslim: {
+      tr: "Ölçülere uygun grafik tasarımlar\nVektörel çizimler\nDijital uygulama önizlemeleri\nBaskıya yönelik dosyalar",
+      en: "Artwork prepared to size\nVector drawings\nDigital application previews\nFiles prepared for print",
+      bs: "Grafika prilagođena dimenzijama\nVektorski crteži\nDigitalni prikazi primjene\nDatoteke pripremljene za štampu",
+    },
+    hizmetler: ["cam-giydirme-cephe-grafik-tasarimi", "vektorel-cizim", "grafik-tasarim"],
     kapsam: [
       { ad: { tr: "Ön cephe üst kat", en: "Upper front facade", bs: "Prednja fasada, gornji sprat" }, deger: { tr: "1045 × 320 cm", en: "1045 × 320 cm", bs: "1045 × 320 cm" } },
       { ad: { tr: "Ön cephe alt kat", en: "Lower front facade", bs: "Prednja fasada, donji sprat" }, deger: { tr: "1020 × 235 cm", en: "1020 × 235 cm", bs: "1020 × 235 cm" } },
@@ -704,7 +728,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
     ],
     seo: {
       baslik: { tr: "Ocean Gym – Cam Giydirme ve Cephe Grafik Tasarımı", en: "Ocean Gym – Window Graphics & Facade Design", bs: "Ocean Gym – grafika za stakla i fasadu" },
-      aciklama: { tr: "Ocean Gym için dört alana özel, toplam 92,46 m² cam giydirme ve cephe grafik tasarımı: Poseidon illüstrasyonu, dalga ve halter görselleri, pilates konsepti.", en: "Window graphics and facade design for four areas of Ocean Gym, 92.46 m² in total: a Poseidon illustration, wave and barbell imagery and a Pilates concept.", bs: "Dizajn grafike za stakla i fasadu u četiri zone teretane Ocean Gym, ukupno 92,46 m²: ilustracija Posejdona, valovi, utezi i koncept za pilates." },
+      aciklama: { tr: "Ocean Gym için dört alana özel, toplam 92,455 m² cam giydirme ve cephe grafik tasarımı: Poseidon illüstrasyonu, dalga ve halter görselleri, pilates konsepti.", en: "Window graphics and facade design for four areas of Ocean Gym, 92.455 m² in total: a Poseidon illustration, wave and barbell imagery and a Pilates concept.", bs: "Dizajn grafike za stakla i fasadu u četiri zone teretane Ocean Gym, ukupno 92,455 m²: ilustracija Posejdona, valovi, utezi i koncept za pilates." },
       gorsel: "/atolye/ocean-gym-og.jpg",
     },
     odak: "25% 35%",
@@ -744,6 +768,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   },
   {
     slug: "rg-reklam-filmleri",
+    hizmetler: ["ai-reklam-filmleri", "reels-shorts-duzenleme"],
     ad: "R&G",
     tur: "film",
     kategori: "musteri",
@@ -863,6 +888,7 @@ export const atolyeProjeleri: AtolyeProje[] = [
   },
   {
     slug: "salonkolay",
+    hizmetler: ["ozel-yazilim-erp", "urun-tanitim-videosu"],
     ad: "SalonKolay",
     tur: "yazilim",
     kategori: "original",

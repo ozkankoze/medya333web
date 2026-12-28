@@ -70,6 +70,11 @@ export function kurumSemasi(): Sema {
       "Landing page tasarımı",
       "SEO",
       "Çok dilli web sitesi",
+      "Grafik tasarım",
+      "Logo ve kurumsal kimlik tasarımı",
+      "Cam giydirme ve cephe grafik tasarımı",
+      "Vektörel çizim",
+      "Video montaj ve kurgu",
     ],
     serviceType: [
       "Web Sitesi Tasarımı",
@@ -80,7 +85,36 @@ export function kurumSemasi(): Sema {
       "Mobil Uygulama Geliştirme",
       "Oyun Geliştirme",
       "AI Reklam Filmi",
+      "Grafik Tasarım",
+      "Video Montaj ve Kurgu",
     ],
+  };
+}
+
+/** Sitenin kendisi: arama sonucunda görünen site adı buradan okunur. */
+export function siteSemasi(): Sema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#site`,
+    url: site.url,
+    name: site.parentBrand.name,
+    alternateName: [site.name, "Medya333"],
+    inLanguage: ["tr", "en", "bs"],
+    publisher: { "@id": `${site.url}/#kurum` },
+  };
+}
+
+/** Sayfada görünen bir görselin kaydı. Yalnızca gerçekten gösterilen görsel için. */
+export function gorselSemasi(g: { src: string; aciklama: string }): Sema {
+  const url = g.src.startsWith("/") ? `${site.url}${g.src}` : g.src;
+  return {
+    "@type": "ImageObject",
+    contentUrl: url,
+    url,
+    caption: g.aciklama,
+    creator: { "@id": `${site.url}/#kurum` },
+    creditText: site.parentBrand.name,
   };
 }
 
@@ -158,7 +192,7 @@ export function hizmetSemasi(params: {
  * farkı yüzünden bütün blogun çökmesi, kazancından büyük bir risktir.
  */
 export function markdownSss(govde: string): Array<{ q: string; a: string }> {
-  const bolum = govde.split(/^##\s+Sık sorulan sorular\s*$/im)[1];
+  const bolum = govde.split(/^##\s+(?:Sık sorulan sorular|Frequently asked questions)\s*$/im)[1];
   if (!bolum) return [];
 
   // Bir sonraki ## başlığına kadar olan kısım

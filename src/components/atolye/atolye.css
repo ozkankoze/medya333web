@@ -765,6 +765,38 @@
 .pd-kapsam h2 {
   font-size: clamp(1.8rem, 2.8vw, 2.7rem);
 }
+.pd-anlatim p {
+  margin-top: 18px;
+  max-width: 62ch;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--color-mute);
+}
+.pd-anlatim ul {
+  margin-top: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.pd-anlatim li {
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--color-chalk);
+}
+.pd-hizmetler {
+  margin-block: clamp(48px, 6vw, 96px);
+}
+.pd-hizmetler h2 {
+  font-size: clamp(1.8rem, 2.8vw, 2.7rem);
+}
+.pd-hizmetler ul {
+  margin-top: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.pd-hizmetler a {
+  display: block;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--color-chalk);
+}
 .pd-bilgi .pd-kapsam dl {
   gap: 0;
   margin-top: 20px;

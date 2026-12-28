@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/lib/site";
 import type { DilKodu } from "@/lib/diller";
 import { STUDYO, yol } from "@/lib/studyo-dil";
@@ -25,6 +26,19 @@ export default function Footer({ dil = "tr" }: { dil?: DilKodu }) {
           <a href={yol(dil, "/projeler")} className="hover:text-chalk">
             {t.menu.projeler}
           </a>
+          {dil === "tr" && (
+            <>
+              <Link href="/hizmetler/grafik-tasarim" className="hover:text-chalk">
+                Grafik tasarım
+              </Link>
+              <Link href="/hizmetler/seo-hizmetleri" className="hover:text-chalk">
+                SEO
+              </Link>
+              <Link href="/fuar-cozumleri" className="hover:text-chalk">
+                Fuar çözümleri
+              </Link>
+            </>
+          )}
           {/* ⚠️ HAKKIMIZDA BAĞLANTISI ŞART: sayfaya hiçbir yerden link
               verilmezse hem ziyaretçi bulamaz hem de arama motorları onu
               "yetim sayfa" sayıp daha az güvenir. */}

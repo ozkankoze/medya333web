@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
@@ -9,6 +10,7 @@ import type { DilKodu } from "@/lib/diller";
 import { hizmetler, hizmetYolu, wa } from "@/lib/hizmetler";
 import { getProjects } from "@/lib/projects";
 import { projeleriCevir } from "@/lib/proje-ceviri";
+import { hizmetGruplari, hizmetYoluSlug } from "@/lib/hizmet-rehberi";
 import { kirintiSemasi } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { STUDYO, ucYol, yol } from "@/lib/studyo-dil";
@@ -111,7 +113,44 @@ export async function HizmetlerSayfasi({ dil }: { dil: DilKodu }) {
       }))}
     >
       <Hizmetler dil={dil} ayrinti isler={isler} siteler={siteler} />
+      {dil === "tr" && <HizmetDizini />}
     </Kabuk>
+  );
+}
+
+/** Türkçe hizmet sayfalarının tam listesi. */
+function HizmetDizini() {
+  return (
+    <section id="tum-hizmetler" className="gutter relative z-[2] border-t border-[var(--line)] py-14 lg:py-20">
+      <h2 className="display text-[clamp(2.2rem,6vw,4.4rem)]">Bütün hizmetler</h2>
+      <div className="mt-10 grid gap-x-14 gap-y-12 lg:grid-cols-2">
+        {hizmetGruplari.map((g) => (
+          <div key={g.ad}>
+            <h3 className="text-[17px] font-medium text-mute">{g.ad}</h3>
+            <ul className="mt-4 border-t border-[var(--line)]">
+              {g.hizmetler.map((h) => (
+                <li key={h.slug} className="border-b border-[var(--line)]">
+                  <a href={hizmetYoluSlug(h.slug)} className="block py-4 transition-[padding] duration-300 lg:hover:pl-2.5">
+                    <span className="block text-[18px] text-chalk">{h.ad}</span>
+                    <span className="mt-1 block max-w-[54ch] text-[15px] leading-[1.55] text-mute">{h.kisa}</span>
+                  </a>
+                </li>
+              ))}
+              {g.ad.startsWith("Web") && (
+                <li className="border-b border-[var(--line)]">
+                  <Link href="/fuar-cozumleri" className="block py-4 transition-[padding] duration-300 lg:hover:pl-2.5">
+                    <span className="block text-[18px] text-chalk">Fuar Çözümleri ve Dijital Katalog</span>
+                    <span className="mt-1 block max-w-[54ch] text-[15px] leading-[1.55] text-mute">
+                      Fuara katılan firmalar için site, katalog ve QR kodlu yönlendirme.
+                    </span>
+                  </Link>
+                </li>
+              )}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
