@@ -36,15 +36,13 @@ export default async function Cerceve({ params, ic }: { params: Promise<{ slug: 
   if (!(await oturumVar(p.id)))
     return (
       <main className="prt prt-giris" style={tema}>
-        <div className="sahne">
-          {p.kapakId && (
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/${p.slug}/kapak`} alt={`${p.ad} için hazırlanan konsept görsel`} fetchPriority="high" />
-              <span className="konsept">Konsept Görseli</span>
-            </>
-          )}
-        </div>
+        {p.kapakId && (
+          <div className="sahne">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/${p.slug}/kapak`} alt={`${p.ad} için hazırlanan konsept görsel`} fetchPriority="high" />
+            <span className="konsept">{p.konseptEtiketi}</span>
+          </div>
+        )}
         <div className="form">
           <div><Logo /></div>
           <h1 className="mt-9" style={{ fontSize: "clamp(2.5rem, 4.4vw, 3.7rem)" }}>{p.ad}</h1>

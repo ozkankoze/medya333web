@@ -14,7 +14,7 @@ Her müşteri projesi `medya333.com/<proje-adresi>` altında şifreyle açılan 
 | Dosyalar | Görsel, video, PDF, zip, apk ve glb yüklenir; test sürümü bağlantısı eklenir. “Müşteriye yayınla” işaretlenene kadar müşteri göremez. |
 | Onay ve revizeler | Dosya seçilip onaya sunulur. Revize gelirse “Yeni sürüm sun” kullanılır; eski sürümler ve kararlar silinmez. |
 | Güncellemeler | Kısa duyurular. Taslak tutulabilir. |
-| Proje ve erişim | Ad, adres, tarihler, renkler, şifre, erişim ve arşiv. |
+| Proje ve erişim | Ad, adres, tarihler, ekran yönü, kapsam açıklaması, konsept etiketi, renkler, şifre, erişim ve arşiv. |
 | İşlem kaydı | Kim, ne zaman, ne yaptı (son 200 kayıt). |
 
 İlerleme yüzdesi yalnızca “Tamamlandı” durumundaki görevlerden hesaplanır; elle yazılamaz, zamanla artmaz.

@@ -46,6 +46,7 @@ function projeOku(fd: FormData) {
   const d = {
     ad: al(fd, "ad", 80), slug: al(fd, "slug", 40).toLowerCase(), ajans: al(fd, "ajans", 60) || "Medya333", tur: al(fd, "tur", 80),
     asama: al(fd, "asama", 120), surum: al(fd, "surum", 40), platformlar: al(fd, "platformlar", 80),
+    ekranYonu: al(fd, "ekranYonu", 60), kapsam: al(fd, "kapsam", 1000), konseptEtiketi: al(fd, "konseptEtiketi", 120),
     baslangic: al(fd, "baslangic", 10), teslim: al(fd, "teslim", 10),
     durum: GOREV_DURUMLARI.find((x) => x === fd.get("durum")) ?? "planlandi",
     tema: temaTemizle(TEMALAR[al(fd, "hazirTema", 20)] ?? Object.fromEntries(["zemin", "yuzey", "murekkep", "vurgu", "ikincil"].map((k) => [k, al(fd, `t_${k}`, 7)]))),
@@ -67,8 +68,8 @@ export async function projeOlustur(_: string | null, fd: FormData): Promise<stri
   const id = crypto.randomUUID();
   const s = sql!;
   await s.transaction([
-    s`INSERT INTO portal_projeleri (id, slug, ad, ajans, tur, asama, surum, platformlar, baslangic, teslim, durum, tema)
-      VALUES (${id}, ${d.slug}, ${d.ad}, ${d.ajans}, ${d.tur}, ${d.asama}, ${d.surum}, ${d.platformlar}, ${d.baslangic}, ${d.teslim}, 'planlandi', ${JSON.stringify(d.tema)}::jsonb)`,
+    s`INSERT INTO portal_projeleri (id, slug, ad, ajans, tur, asama, surum, platformlar, ekran_yonu, kapsam, konsept_etiketi, baslangic, teslim, durum, tema)
+      VALUES (${id}, ${d.slug}, ${d.ad}, ${d.ajans}, ${d.tur}, ${d.asama}, ${d.surum}, ${d.platformlar}, ${d.ekranYonu}, ${d.kapsam}, ${d.konseptEtiketi}, ${d.baslangic}, ${d.teslim}, 'planlandi', ${JSON.stringify(d.tema)}::jsonb)`,
     ...plan.asamalar.flatMap((a, i) => {
       const aid = crypto.randomUUID();
       return [
@@ -90,7 +91,7 @@ export async function projeKaydet(fd: FormData) {
   const [v] = await sql!`SELECT 1 FROM portal_projeleri WHERE slug = ${d.slug} AND id <> ${id}`;
   if (v) don(id, "proje", "Bu adres başka bir projede kullanılıyor.", true);
   await sql!`UPDATE portal_projeleri SET slug = ${d.slug}, ad = ${d.ad}, ajans = ${d.ajans}, tur = ${d.tur}, asama = ${d.asama}, surum = ${d.surum},
-    platformlar = ${d.platformlar}, baslangic = ${d.baslangic}, teslim = ${d.teslim}, durum = ${d.durum}, tema = ${JSON.stringify(d.tema)}::jsonb, son_guncelleme = NOW() WHERE id = ${id}`;
+    platformlar = ${d.platformlar}, ekran_yonu = ${d.ekranYonu}, kapsam = ${d.kapsam}, konsept_etiketi = ${d.konseptEtiketi}, baslangic = ${d.baslangic}, teslim = ${d.teslim}, durum = ${d.durum}, tema = ${JSON.stringify(d.tema)}::jsonb, son_guncelleme = NOW() WHERE id = ${id}`;
   await denetle(id, "yonetici", "proje_duzenlendi", `${d.slug}, ${d.baslangic} / ${d.teslim}, ${d.durum}`);
   don(id, "proje", "Proje bilgileri kaydedildi.");
 }
@@ -322,6 +323,14 @@ export async function kapakSec(fd: FormData) {
   if (!k) don(p, "dosya", "Kapak için yüklenmiş bir görsel seçin.", true);
   await denetle(p, "yonetici", "kapak_secildi", k.ad);
   don(p, "dosya", "Kapak değişti. Kapak, şifre girilmeden önce giriş ekranında da görünür.");
+}
+
+/** Dosya silinmez, yalnızca kapak olmaktan çıkar. */
+export async function kapakKaldir(fd: FormData) {
+  const p = await projeKapisi(fd);
+  await sql!`UPDATE portal_projeleri SET kapak_id = NULL WHERE id = ${p}`;
+  await denetle(p, "yonetici", "kapak_kaldirildi");
+  don(p, "dosya", "Kapak kaldırıldı, dosya duruyor.");
 }
 
 /* ---------------------------------------------------------------- onay */

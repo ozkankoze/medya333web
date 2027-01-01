@@ -30,7 +30,7 @@ export const Ac = ({ et, children }: { et: string; children: ReactNode }) => (
   <details><summary className="w-fit py-1.5 text-[14px] text-muted underline underline-offset-4 hover:text-ink">{et}</summary><div className="pt-4">{children}</div></details>
 );
 
-type P = Partial<Record<"ad" | "slug" | "ajans" | "tur" | "asama" | "surum" | "platformlar" | "baslangic" | "teslim", string>>;
+type P = Partial<Record<"ad" | "slug" | "ajans" | "tur" | "asama" | "surum" | "platformlar" | "ekran_yonu" | "kapsam" | "konsept_etiketi" | "baslangic" | "teslim", string>>;
 export function ProjeAlanlari({ p = {}, tema }: { p?: P; tema?: Tema }) {
   const t = tema ?? TEMALAR.Pastel;
   return (
@@ -41,6 +41,9 @@ export function ProjeAlanlari({ p = {}, tema }: { p?: P; tema?: Tema }) {
       <Alan ad="asama" et="Aktif aşama" deger={p.asama} max={120} />
       <Alan ad="surum" et="Sürüm" deger={p.surum} max={40} />
       <Alan ad="platformlar" et="Platformlar" deger={p.platformlar} max={80} />
+      <Alan ad="ekranYonu" et="Ekran yönü" deger={p.ekran_yonu} max={60} ipucu="Boşsa portalda görünmez." />
+      <Alan ad="konseptEtiketi" et="Konsept görseli etiketi" deger={p.konsept_etiketi} max={120} ipucu="Boşsa “Konsept Görseli” yazar." />
+      <div className="sm:col-span-2"><Alan ad="kapsam" et="Kapsam açıklaması (müşteri görür)" deger={p.kapsam} satir={3} max={1000} ipucu="Genel bakışta proje adının altında görünür." /></div>
       <Alan ad="baslangic" et="Başlangıç" tip="date" deger={p.baslangic} zorunlu />
       <Alan ad="teslim" et="Hedef teslim" tip="date" deger={p.teslim} zorunlu />
       <Sec ad="hazirTema" et="Renk teması" deger={tema ? "ozel" : "Pastel"} secenekler={[["ozel", "Aşağıdaki renkler"], ...Object.keys(TEMALAR).map((k) => [k, k] as const)]} />

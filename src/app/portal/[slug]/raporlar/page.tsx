@@ -26,7 +26,7 @@ export default function Raporlar({ params }: { params: Promise<{ slug: string }>
                     ([b, m]) => m && <section key={b}><h3>{b}</h3><p className="metin mt-1">{m}</p></section>
                   )}
                   {r.dosyalar.length > 0 && (
-                    <section><h3 className="mb-3">Görseller ve videolar</h3><div className="prt-galeri">{r.dosyalar.map((d) => <DosyaKarti key={d.id} d={d} slug={p.slug} />)}</div></section>
+                    <section><h3 className="mb-3">Görseller ve videolar</h3><div className="prt-galeri">{r.dosyalar.map((d) => <DosyaKarti key={d.id} d={d} slug={p.slug} etiket={p.konseptEtiketi} />)}</div></section>
                   )}
                 </div>
               </details>

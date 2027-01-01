@@ -52,13 +52,13 @@ export function Hafta({ a, acik }: { a: Asama; acik: boolean }) {
 
 export const dosyaYolu = (slug: string, d: Dosya) => `/${slug}/dosya/${d.id}`;
 
-export function DosyaKarti({ d, slug }: { d: Dosya; slug: string }) {
+export function DosyaKarti({ d, slug, etiket }: { d: Dosya; slug: string; etiket: string }) {
   const yol = dosyaYolu(slug, d);
   const resim = d.mime.startsWith("image/"), video = d.mime.startsWith("video/");
   return (
     <figure>
       {resim ? (
-        <Gorsel src={yol} ad={d.ad} konsept={d.konsept} indir={d.indirilebilir ? `${yol}?indir=1` : undefined} />
+        <Gorsel src={yol} ad={d.ad} konsept={d.konsept ? etiket : undefined} indir={d.indirilebilir ? `${yol}?indir=1` : undefined} />
       ) : video ? (
         <span className="cer"><video src={yol} controls playsInline preload="metadata" aria-label={d.ad} /></span>
       ) : null}

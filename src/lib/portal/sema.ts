@@ -25,7 +25,7 @@ async function kur() {
   const s = sql!;
   await ensureSchema();
   const [v] = await s`SELECT to_regclass('portal_denetim') IS NOT NULL AS var`;
-  if (v.var) return;
+  if (v.var) return sutunlar();
   await s.transaction([
     s`CREATE TABLE IF NOT EXISTS portal_projeleri (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -193,5 +193,18 @@ async function kur() {
       ip_ozet TEXT NOT NULL DEFAULT '',
       zaman TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`,
+  ]);
+  await sutunlar();
+}
+
+/** Sonradan eklenen alanlar. Yalnızca sütun ekler; var olan kayıtları değiştirmez, silmez. */
+async function sutunlar() {
+  const s = sql!;
+  const [v] = await s`SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'portal_projeleri' AND column_name = 'konsept_etiketi'`;
+  if (v) return;
+  await s.transaction([
+    s`ALTER TABLE portal_projeleri ADD COLUMN IF NOT EXISTS ekran_yonu TEXT NOT NULL DEFAULT ''`,
+    s`ALTER TABLE portal_projeleri ADD COLUMN IF NOT EXISTS kapsam TEXT NOT NULL DEFAULT ''`,
+    s`ALTER TABLE portal_projeleri ADD COLUMN IF NOT EXISTS konsept_etiketi TEXT NOT NULL DEFAULT ''`,
   ]);
 }

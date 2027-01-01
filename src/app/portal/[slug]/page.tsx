@@ -25,6 +25,7 @@ export default function GenelBakis({ params }: { params: Promise<{ slug: string 
           ["Sürüm", p.surum || "Belirlenmedi"],
           ["Platform", p.platformlar || "Belirlenmedi"],
           ["Proje türü", p.tur || "Belirlenmedi"],
+          ...(p.ekranYonu ? [["Ekran yönü", p.ekranYonu] as [string, string]] : []),
           ["Son güncelleme", p.sonGuncelleme ? zamanYaz(p.sonGuncelleme) : "Henüz güncelleme yok"],
         ];
         let n = 0;
@@ -34,11 +35,15 @@ export default function GenelBakis({ params }: { params: Promise<{ slug: string 
               <div className="prt-kapak">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/${p.slug}/kapak`} alt={`${p.ad} konsept görseli`} />
-                <span className="konsept">Konsept Görseli</span>
+                <span className="konsept">{p.konseptEtiketi}</span>
               </div>
             )}
             <div className="prt-baslik">
-              <div><h1>{p.ad}</h1><p className="mt-3 text-[18px]">{p.asama}</p></div>
+              <div>
+                <h1>{p.ad}</h1>
+                <p className="mt-3 text-[18px]">{p.asama}</p>
+                {p.kapsam && <p className="mt-3 max-w-[68ch] whitespace-pre-line">{p.kapsam}</p>}
+              </div>
               <p><span className="soluk">Güncel durum: </span><strong className="font-medium">{DURUM_ADI[p.durum]}</strong></p>
             </div>
 

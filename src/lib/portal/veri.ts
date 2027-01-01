@@ -4,7 +4,7 @@ import { sql } from "@/lib/db";
 import { portalTablolari } from "./sema";
 import { ADRES_DESENI } from "./adres";
 import {
-  temaTemizle, type Asama, type Dosya, type Duyuru, type Gorev, type GorevDurumu, type Onay, type Rapor, type Surum, type Tema, type Yanit,
+  KONSEPT_ETIKETI, temaTemizle, type Asama, type Dosya, type Duyuru, type Gorev, type GorevDurumu, type Onay, type Rapor, type Surum, type Tema, type Yanit,
 } from "./tur";
 
 /**
@@ -18,6 +18,7 @@ const iso = (t: unknown) => (t ? new Date(t as string).toISOString() : null);
 
 export type PortalProje = {
   id: string; slug: string; ad: string; ajans: string; tur: string; asama: string; surum: string; platformlar: string;
+  ekranYonu: string; kapsam: string; konseptEtiketi: string;
   baslangic: string; teslim: string; durum: GorevDurumu; tema: Tema; kapakId: string | null; acik: boolean; sonGuncelleme: string | null;
 };
 
@@ -25,12 +26,13 @@ export type PortalProje = {
 export const projeBul = cache(async (slug: string): Promise<PortalProje | null> => {
   if (!sql || !ADRES_DESENI.test(slug)) return null;
   await portalTablolari();
-  const [p] = await sql`SELECT id, slug, ad, ajans, tur, asama, surum, platformlar, baslangic::text AS baslangic, teslim::text AS teslim,
+  const [p] = await sql`SELECT id, slug, ad, ajans, tur, asama, surum, platformlar, ekran_yonu, kapsam, konsept_etiketi, baslangic::text AS baslangic, teslim::text AS teslim,
       durum, tema, kapak_id, (erisim_acik AND arsiv IS NULL AND sifre_ozet IS NOT NULL) AS acik, son_guncelleme
     FROM portal_projeleri WHERE slug = ${slug}`;
   if (!p) return null;
   return {
     id: p.id, slug: p.slug, ad: p.ad, ajans: p.ajans, tur: p.tur, asama: p.asama, surum: p.surum, platformlar: p.platformlar,
+    ekranYonu: p.ekran_yonu, kapsam: p.kapsam, konseptEtiketi: p.konsept_etiketi || KONSEPT_ETIKETI,
     baslangic: p.baslangic, teslim: p.teslim, durum: p.durum, tema: temaTemizle(p.tema), kapakId: p.kapak_id, acik: p.acik,
     sonGuncelleme: iso(p.son_guncelleme),
   };

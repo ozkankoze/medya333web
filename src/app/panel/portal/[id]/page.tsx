@@ -13,7 +13,7 @@ export default async function ProjeYonetimi({ params, searchParams }: { params: 
   const { id } = await params;
   if (!sql || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) notFound();
   await portalTablolari();
-  const [p] = await sql`SELECT id, slug, ad, ajans, tur, asama, surum, platformlar, baslangic::text AS baslangic, teslim::text AS teslim, durum, tema, kapak_id, erisim_acik,
+  const [p] = await sql`SELECT id, slug, ad, ajans, tur, asama, surum, platformlar, ekran_yonu, kapsam, konsept_etiketi, baslangic::text AS baslangic, teslim::text AS teslim, durum, tema, kapak_id, erisim_acik,
     sifre_ozet IS NOT NULL AS sifreli, arsiv IS NOT NULL AS arsiv FROM portal_projeleri WHERE id = ${id}`;
   if (!p) notFound();
   const q = await searchParams;

@@ -105,6 +105,12 @@ try {
   dogrula("B projesinin şifresi A'yı açmaz", await m.locator("#sifre").isVisible());
   await gir(m, A, A.sifre); await m.locator(".prt-ilerleme").waitFor();
   dogrula("Doğru şifre genel bakışı açar", (await m.locator(".sayi").textContent()) === "%0");
+  // Projeye özel alanlar: boşken görünmez, doldurulunca müşteri ekranına çıkar.
+  dogrula("Boş ekran yönü satırı gösterilmez", !(await m.content()).includes("Ekran yönü"));
+  await git(A, "proje"); for (const [k, v] of [["ekranYonu", "Yatay deneme"], ["kapsam", "KAPSAM-METNI <b>x</b>"], ["konseptEtiketi", "ETIKET-METNI"]]) await y.locator(`[name=${k}]`).fill(v);
+  await y.click("button:has-text('Bilgileri kaydet')"); await basari(); await m.reload();
+  dogrula("Ekran yönü ve kapsam açıklaması genel bakışta, düz yazı olarak", await m.getByText("Yatay deneme").isVisible() && await m.getByText("KAPSAM-METNI <b>x</b>").isVisible());
+  dogrula("Yeni alanlar B projesine karışmaz", (await db("SELECT ekran_yonu || kapsam || konsept_etiketi AS n FROM portal_projeleri WHERE slug='deneme-b'"))[0].n === "");
   const [ck] = (await mc.cookies(`${KOK}/deneme-a`)).filter((c) => c.name.startsWith("m333_portal"));
   dogrula("Çerez HttpOnly, Secure, SameSite=Lax ve yalnızca kendi yolunda", ck.httpOnly && ck.secure && ck.sameSite === "Lax" && ck.path === "/deneme-a");
   dogrula("Oturum jetonu veritabanında yalnızca özet", !(await db("SELECT ozet FROM portal_oturumlari")).some((o) => o.ozet === ck.value));
@@ -169,8 +175,15 @@ try {
   dogrula("B'nin dosyası A üzerinden açılmaz", (await dosya("deneme-a", d["B görseli"], musteriCerez)).status === 404);
   dogrula("Yönetici dosya adresi müşteriye kapalı", (await fetch(`${KOK}/panel/portal/dosya/${d["A görseli"]}`, { headers: musteriCerez })).status === 404);
   dogrula("Yükleme adresi oturumsuz ve başka siteden reddedilir", (await fetch(`${KOK}/panel/portal/yukle?dosya=${d["A görseli"]}&sira=0`, { method: "POST", body: "x", headers: { origin: KOK } })).status === 401 && (await fetch(`${KOK}/panel/portal/yukle`, { method: "POST", body: "x", headers: { origin: "https://kotu.example" } })).status === 403);
-  await m.goto(`${KOK}/deneme-a/galeri`); await m.locator("button.cer").click();
+  await db("UPDATE portal_dosyalari SET konsept = TRUE WHERE ad = 'A görseli' RETURNING id");
+  const kapak = () => fetch(`${KOK}/deneme-a/kapak`).then((r) => r.status);
+  await git(A, "dosya"); const kg = y.locator("section").filter({ has: y.locator('h2:text-is("A görseli")') });
+  await kg.locator("summary").click(); await kg.locator("button:has-text('Proje kapağı yap')").click(); await basari(); const kapakVar = await kapak();
+  await git(A, "dosya"); await kg.locator("summary").click(); await kg.locator("button:has-text('Kapaktan kaldır')").click(); await basari();
+  dogrula("Kapak seçilir, kaldırılınca giriş ekranından düşer ve dosya silinmez", kapakVar === 200 && await kapak() === 404 && (await db("SELECT 1 FROM portal_dosyalari WHERE ad = 'A görseli'")).length === 1);
+  await m.goto(`${KOK}/deneme-a/galeri`); const etiketli = await m.locator("button.cer .konsept").textContent(); await m.locator("button.cer").click();
   dogrula("Galeride görsel büyür", await m.locator("dialog[open] img").isVisible());
+  dogrula("Projenin konsept etiketi küçük ve büyük görselde yazar", etiketli === "ETIKET-METNI" && await m.locator("dialog[open]").getByText("ETIKET-METNI").isVisible());
 
   await m.keyboard.press("Escape");
   const bos = await tarayici.newPage();

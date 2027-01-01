@@ -5,7 +5,7 @@ import { aralikYaz, boyutYaz, gunYaz, zamanYaz } from "@/lib/portal/tarih";
 import { DURUM_ADI, GOREV_DURUMLARI, ilerleme, KATEGORILER, ONAY_DURUMU, temaTemizle, type GorevDurumu, type Kategori, type OnayDurumu } from "@/lib/portal/tur";
 import {
   ajansYaniti, arsivle, asamaKaydet, asamaSil, baglantiEkle, dosyaKaydet, dosyaSil, duyuruKaydet, erisimDegistir, gorevKaydet, gorevSil, gorevTikle,
-  kapakSec, onayDurumu, onayIste, projeKaydet, raporKaydet, raporYayin, yeniSurum,
+  kapakKaldir, kapakSec, onayDurumu, onayIste, projeKaydet, raporKaydet, raporYayin, yeniSurum,
 } from "../actions";
 import { Ac, Alan, Gizli, Kart, Kutu, Not, ProjeAlanlari, Sec } from "../Parcalar";
 import Sifre from "../Sifre";
@@ -116,11 +116,12 @@ export async function Dosyalar({ p }: B) {
             <form action={dosyaKaydet} className="grid gap-4 sm:grid-cols-2"><Gizli proje={p.id} dosya={d.id} />
               <Alan ad="ad" et="Görünen ad" deger={d.ad} zorunlu max={120} /><Sec ad="kategori" et="Kategori" deger={d.kategori} secenekler={KATEGORI} />
               <Sec ad="rapor" et="Haftalık rapor" deger={d.rapor_id ?? ""} secenekler={[["", "Rapora bağlı değil"], ...raporlar]} /><Alan ad="aciklama" et="Açıklama (müşteri görür)" deger={d.aciklama} max={1000} />
-              <div><Kutu ad="yayinda" et="Müşteriye yayınla" secili={d.yayinda} /><Kutu ad="indirilebilir" et="İndirmeye izin ver" secili={d.indirilebilir} /><Kutu ad="konsept" et="“Konsept Görseli” etiketi" secili={d.konsept} /></div>
+              <div><Kutu ad="yayinda" et="Müşteriye yayınla" secili={d.yayinda} /><Kutu ad="indirilebilir" et="İndirmeye izin ver" secili={d.indirilebilir} /><Kutu ad="konsept" et="Konsept etiketi" secili={d.konsept} /></div>
               <button className="pn-tus ana w-fit self-end">Dosyayı kaydet</button>
             </form>
             <div className="mt-4 flex flex-wrap gap-3">
               {d.mime.startsWith("image/") && d.id !== p.kapak_id && <form action={kapakSec}><Gizli proje={p.id} dosya={d.id} /><button className="pn-tus">Proje kapağı yap</button></form>}
+              {d.id === p.kapak_id && <form action={kapakKaldir}><Gizli proje={p.id} /><button className="pn-tus">Kapaktan kaldır</button></form>}
               <form action={dosyaSil}><Gizli proje={p.id} dosya={d.id} /><button className="pn-tus sil">Dosyayı sil</button></form>
             </div>
           </Ac></div>

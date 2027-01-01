@@ -14,6 +14,7 @@ export const KATEGORILER = {
   logo: "Logo tasarımları",
   karakter: "Karakter konseptleri",
   sehir: "Şehir konseptleri",
+  oyun: "Oynanış konseptleri",
   ekran: "Oyun ekran görüntüleri",
   model: "3D model önizlemeleri",
   video: "Oynanış videoları",
@@ -22,8 +23,10 @@ export const KATEGORILER = {
   teslim: "Teslim edilen dosyalar",
 } as const;
 export type Kategori = keyof typeof KATEGORILER;
+/** Projede özel etiket yazılmadıysa konsept görsellerinde bu görünür. */
+export const KONSEPT_ETIKETI = "Konsept Görseli";
 /** Galeride görünenler; kalanlar Dosyalar bölümündedir. */
-export const GALERI: Kategori[] = ["logo", "karakter", "sehir", "ekran", "model", "video"];
+export const GALERI: Kategori[] = ["logo", "karakter", "sehir", "oyun", "ekran", "model", "video"];
 export const DOSYALAR: Kategori[] = ["sunum", "test", "teslim"];
 
 export const ONAY_DURUMU = {

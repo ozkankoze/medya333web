@@ -7,12 +7,12 @@ import YanitFormu from "./YanitFormu";
 
 const TUR = { onay: "Onay", revize: "Revize isteği", yorum: "Yorum" } as const;
 
-function SurumIci({ s, slug }: { s: Surum; slug: string }) {
+function SurumIci({ s, slug, etiket }: { s: Surum; slug: string; etiket: string }) {
   return (
     <div className="grid gap-6">
       <p className="soluk kucuk">{zamanYaz(s.zaman)} tarihinde sunuldu</p>
       {s.notu && <p className="metin">{s.notu}</p>}
-      {s.dosyalar.length > 0 && <div className="prt-galeri">{s.dosyalar.map((d) => <DosyaKarti key={d.id} d={d} slug={slug} />)}</div>}
+      {s.dosyalar.length > 0 && <div className="prt-galeri">{s.dosyalar.map((d) => <DosyaKarti key={d.id} d={d} slug={slug} etiket={etiket} />)}</div>}
       {s.yanitlar.length > 0 && (
         <div>{s.yanitlar.map((y) => (
           <div key={y.id} className="prt-yanit" data-k={y.kimden}>
@@ -43,13 +43,13 @@ export default function Onaylar({ params }: { params: Promise<{ slug: string }> 
                   <p className="durum" data-d={o.durum === "onaylandi" ? "tamamlandi" : o.durum === "bekliyor" ? "onay" : ""}>{ONAY_DURUMU[o.durum]}, sürüm {son.no}</p>
                 </div>
                 {o.aciklama && <p className="metin soluk mb-5">{o.aciklama}</p>}
-                <SurumIci s={son} slug={p.slug} />
+                <SurumIci s={son} slug={p.slug} etiket={p.konseptEtiketi} />
                 {o.durum !== "kapali" && <YanitFormu key={`${son.id}-${o.durum}`} slug={p.slug} surum={son.id} karar={o.durum === "bekliyor"} />}
                 {eski.length > 0 && (
                   <details className="mt-7 border-t border-[var(--cizgi)] pt-5">
                     <summary className="bag w-fit">Önceki sürümler ({eski.length})</summary>
                     <div className="mt-6 grid gap-10">{eski.map((s) => (
-                      <section key={s.id}><h3 className="mb-2">Sürüm {s.no}{s.karar && <span className="soluk"> ({s.karar === "onay" ? "onaylandı" : "revize istendi"}, {zamanYaz(s.kararZamani!)})</span>}</h3><SurumIci s={s} slug={p.slug} /></section>
+                      <section key={s.id}><h3 className="mb-2">Sürüm {s.no}{s.karar && <span className="soluk"> ({s.karar === "onay" ? "onaylandı" : "revize istendi"}, {zamanYaz(s.kararZamani!)})</span>}</h3><SurumIci s={s} slug={p.slug} etiket={p.konseptEtiketi} /></section>
                     ))}</div>
                   </details>
                 )}

@@ -48,7 +48,7 @@ export default function Yukleyici({ proje, kategoriler, raporlar }: { proje: str
       <label className="block"><span className="mb-1.5 block text-[13.5px] text-ink-2">Görünen ad</span><input name="ad" maxLength={120} className="pn-alan" /></label>
       <label className="block"><span className="mb-1.5 block text-[13.5px] text-ink-2">Kategori</span><select name="kategori" className="pn-alan">{kategoriler.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       <label className="block"><span className="mb-1.5 block text-[13.5px] text-ink-2">Haftalık rapora ekle (isteğe bağlı)</span><select name="rapor" className="pn-alan"><option value="">Rapora bağlı değil</option>{raporlar.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-      <label className="flex items-end gap-2.5 pb-2.5 text-[14.5px]"><input type="checkbox" name="konsept" className="h-5 w-5" />“Konsept Görseli” etiketi ekle</label>
+      <label className="flex items-end gap-2.5 pb-2.5 text-[14.5px]"><input type="checkbox" name="konsept" className="h-5 w-5" />Konsept etiketi ekle</label>
       <div className="sm:col-span-2"><button className="pn-tus ana" disabled={mesgul}>{mesgul ? "Yükleniyor…" : "Yükle"}</button>
         <p aria-live="polite" className={`mt-3 text-[14.5px] ${durum?.hata ? "text-red-300" : "text-emerald-300"}`}>{durum?.metin}</p></div>
     </form>
