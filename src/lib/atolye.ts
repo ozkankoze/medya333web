@@ -1,6 +1,7 @@
 import { sql } from "@/lib/db";
 import type { DilKodu } from "@/lib/diller";
 import { atolyeProjeleri } from "@/lib/atolye-veri";
+import { derlemedeYut, onbellekli } from "@/lib/onbellek";
 
 /**
  * AÇIK ATÖLYE — VERİ KATMANI
@@ -143,20 +144,26 @@ function sirala(a: AtolyeProje, b: AtolyeProje) {
   return a.sira - b.sira || a.ad.localeCompare(b.ad, "tr");
 }
 
+type Satir = { slug: string; veri: Partial<AtolyeProje> };
+
+async function satirlariOku(): Promise<Satir[]> {
+  if (!sql) return [];
+  await atolyeTablosu();
+  return (await sql`SELECT slug, veri FROM atolye`) as Satir[];
+}
+
 /** Panel için: gizliler dahil hepsi, kaydın nereden geldiği bilgisiyle. */
-export async function tumAtolye(): Promise<
-  (AtolyeProje & { kaynak: "kod" | "panel" | "degismis" })[]
-> {
-  const kod = new Map(atolyeProjeleri.map((p) => [p.slug, p]));
-  let satirlar: { slug: string; veri: Partial<AtolyeProje> }[] = [];
-  if (sql) {
-    try {
-      await atolyeTablosu();
-      satirlar = (await sql`SELECT slug, veri FROM atolye`) as typeof satirlar;
-    } catch (e) {
-      console.error("atolye okunamadı, koddaki veriye düşüldü:", e);
-    }
+export async function tumAtolye() {
+  try {
+    return birlestir(await satirlariOku());
+  } catch (e) {
+    console.error("atolye okunamadı, koddaki veriye düşüldü:", e);
+    return birlestir([]);
   }
+}
+
+function birlestir(satirlar: Satir[]): (AtolyeProje & { kaynak: "kod" | "panel" | "degismis" })[] {
+  const kod = new Map(atolyeProjeleri.map((p) => [p.slug, p]));
   const panel = new Map(satirlar.map((s) => [s.slug, s.veri]));
 
   const liste = atolyeProjeleri.map((p) => {
@@ -172,9 +179,17 @@ export async function tumAtolye(): Promise<
   return [...liste, ...eklenen].sort(sirala);
 }
 
+const sakliSatirlar = onbellekli("atolye", satirlariOku);
+
 /** Sitede görünen projeler. */
 export async function getAtolye(): Promise<AtolyeProje[]> {
-  return (await tumAtolye()).filter((p) => p.yayinda);
+  let satirlar: Satir[] = [];
+  try {
+    if (sql) satirlar = await sakliSatirlar();
+  } catch (e) {
+    derlemedeYut(e, "atolye okunamadı, koddaki veriye düşüldü:");
+  }
+  return birlestir(satirlar).filter((p) => p.yayinda);
 }
 
 export const BOS_METIN: Metin = { tr: "", en: "", bs: "" };

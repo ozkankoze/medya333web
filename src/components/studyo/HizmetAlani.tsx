@@ -4,7 +4,7 @@ import type { DilKodu } from "@/lib/diller";
 import { SOZLUK } from "@/lib/diller";
 import { getAtolye } from "@/lib/atolye";
 import { ATOLYE_SOZLUK, LOCALE } from "@/lib/atolye-dil";
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { hizmetler, hizmetYolu, type Hizmet, type HizmetKodu } from "@/lib/hizmetler";
 import { kirintiSemasi, sssSemasi } from "@/lib/seo";
 import { EK_ICERIK } from "@/lib/hizmet-detay";

@@ -9,7 +9,8 @@ import {
   updateLeadStatusAction,
   deleteLeadAction,
 } from "./actions";
-import { tohumlaEgerBosse, type Project } from "@/lib/projects";
+import { type Project } from "@/lib/projects";
+import { tohumlaEgerBosse } from "@/lib/projects-db";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {

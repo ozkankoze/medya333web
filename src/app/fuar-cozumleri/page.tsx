@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Cursor from "@/components/Cursor";
 import Chat from "@/components/Chat";
 import Footer from "@/components/Footer";
-import { getProjects, metricList, prettyHost } from "@/lib/projects";
+import { metricList, prettyHost } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { mockupSrc } from "@/lib/mockup";
 import { site, waLink } from "@/lib/site";
 import { hizmetSemasi, kirintiSemasi, sssSemasi } from "@/lib/seo";
@@ -12,7 +13,7 @@ import OlayLink from "./OlayLink";
 import StickyCta from "./StickyCta";
 import HeroKampanya from "./HeroKampanya";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const ACCENT = "#3B6EF0";
 

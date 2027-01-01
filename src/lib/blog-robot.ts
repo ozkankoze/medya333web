@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { veriTazele } from "@/lib/onbellek";
 import {
   blogAyari, blogTablolari, durumYaz, kayitBul, kayitEkle, konuDurumu, konular, tumKayitlar, kategoriler,
   type KonuKaydi,
@@ -248,6 +249,7 @@ export async function gunlukUretim({ elle = false }: { elle?: boolean } = {}): P
 
 /** Blogla ilgili bütün sayfaları tazeler. */
 export function blogTazele() {
+  veriTazele();
   for (const y of ["/blog", "/en/blog", "/sitemap.xml", "/llms.txt", "/panel/blog"]) revalidatePath(y);
   revalidatePath("/blog/[slug]", "page");
   revalidatePath("/en/blog/[slug]", "page");

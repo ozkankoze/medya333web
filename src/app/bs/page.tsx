@@ -4,7 +4,7 @@ import { SOZLUK } from "@/lib/diller";
 
 const s = SOZLUK.bs;
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: s.meta.baslik,

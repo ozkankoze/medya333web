@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { isLoggedIn } from "@/lib/auth";
 import { sql } from "@/lib/db";
+import { veriTazele } from "@/lib/onbellek";
 import { tumHizmetler } from "@/lib/hizmet-rehberi";
 import {
   atolyeTablosu,
@@ -62,6 +63,7 @@ async function yaz(p: AtolyeProje) {
 
 /** Değişiklik sitenin üç dilinde de hemen görünsün. */
 function tazele() {
+  veriTazele();
   for (const d of ["", "/en", "/bs"]) {
     revalidatePath(d || "/");
     revalidatePath(`${d}/atolye`);

@@ -2,7 +2,7 @@ import AnaSayfa from "@/components/AnaSayfa";
 import { faqs } from "@/lib/content";
 import { sssSemasi } from "@/lib/seo";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default function Home() {
   /**

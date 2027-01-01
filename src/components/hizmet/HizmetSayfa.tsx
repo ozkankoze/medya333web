@@ -10,7 +10,7 @@ import "@/components/studyo/studyo.css";
 import { getAtolye } from "@/lib/atolye";
 import { ilgiliYazilar } from "@/lib/blog";
 import type { HizmetSayfasi } from "@/lib/hizmet-detay";
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { kirintiSemasi, sssSemasi } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Anlatim, Baglantilar, Kesit, Liste, Sorular, Surec, Teklif, Teslim } from "./Bolumler";

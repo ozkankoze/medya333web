@@ -1,4 +1,4 @@
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { yazilar } from "@/lib/blog";
 import { sektorler } from "@/lib/sektor";
 import { hizmetler, hizmetYolu } from "@/lib/hizmetler";

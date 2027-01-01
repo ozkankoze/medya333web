@@ -6,7 +6,7 @@ import { HizmetSemasi, hizmetMeta } from "@/components/studyo/HizmetAlani";
 import { hizmetSayfalari, sayfaBul } from "@/lib/hizmet-detay";
 import { hizmetBul, hizmetler } from "@/lib/hizmetler";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 // false olursa blog panelinden gelen tazeleme (revalidatePath) sayfayı 404 yapar.
 // Listede olmayan adresi aşağıdaki notFound() karşılar.
 export const dynamicParams = true;

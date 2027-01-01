@@ -12,7 +12,7 @@ import { kapakYolu, tarihYaz, yaziYolu, type Yazi } from "@/lib/blog";
 import { kelimeSay } from "@/lib/blog-md";
 import { hizmetler } from "@/lib/hizmetler";
 import { hizmetYoluSlug, tumHizmetler } from "@/lib/hizmet-rehberi";
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { gorselSemasi, kirintiSemasi, markdownSss, sssSemasi } from "@/lib/seo";
 import { site, waLink } from "@/lib/site";
 import { BLOG_METIN } from "./metin";

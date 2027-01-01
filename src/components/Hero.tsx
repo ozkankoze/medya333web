@@ -1,4 +1,4 @@
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { waLink } from "@/lib/site";
 import { STUDYO } from "@/lib/studyo-dil";
 import { mockupSrc } from "@/lib/mockup";

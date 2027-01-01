@@ -4,7 +4,7 @@ import Cursor from "@/components/Cursor";
 import Chat from "@/components/Chat";
 import Footer from "@/components/Footer";
 import Menu from "@/components/studyo/Menu";
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { sektorler } from "@/lib/sektor";
 import { site, waLink } from "@/lib/site";
 import { kirintiSemasi, sssSemasi } from "@/lib/seo";

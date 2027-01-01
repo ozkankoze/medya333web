@@ -1,4 +1,5 @@
 import { ensureSchema, sql } from "@/lib/db";
+import { onbellekli } from "@/lib/onbellek";
 import { BOS_YAZI, type BlogDil, type BlogKaydi, type YaziDurumu, type YaziVerisi } from "@/lib/blog-tur";
 import { TAKVIM, type Konu } from "@/lib/blog-takvim";
 
@@ -118,13 +119,21 @@ export async function tumKayitlar(): Promise<BlogKaydi[]> {
   return ((await sql`SELECT * FROM blog_yazilari ORDER BY COALESCE(yayin, guncellendi) DESC`) as Satir[]).map(kayit);
 }
 
-/** Yayında olanlar ve yayın saati gelmiş zamanlanmış yazılar. */
+const yayinAdaylari = onbellekli("blog", async () => {
+  await blogTablolari();
+  return ((await sql!`SELECT * FROM blog_yazilari
+    WHERE durum IN ('yayinda', 'zamanli') ORDER BY yayin DESC`) as Satir[]).map(kayit);
+});
+
+/**
+ * Yayında olanlar ve yayın saati gelmiş zamanlanmış yazılar. Saat, önbellekten
+ * sonra denetlenir: zamanlanmış yazı veritabanı yeniden okunmadan da yayına girer.
+ */
 export async function yayindakiKayitlar(): Promise<BlogKaydi[]> {
   if (!sql) return [];
-  await blogTablolari();
-  return ((await sql`SELECT * FROM blog_yazilari
-    WHERE durum = 'yayinda' OR (durum = 'zamanli' AND yayin <= NOW())
-    ORDER BY yayin DESC`) as Satir[]).map(kayit);
+  return (await yayinAdaylari()).filter(
+    (k) => k.durum === "yayinda" || (k.yayin && Date.parse(k.yayin) <= Date.now())
+  );
 }
 
 export async function kayitBul(id: number): Promise<BlogKaydi | null> {

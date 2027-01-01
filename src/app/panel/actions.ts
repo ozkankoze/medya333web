@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { veriTazele } from "@/lib/onbellek";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { sql, ensureSchema } from "@/lib/db";
@@ -12,7 +13,7 @@ import {
   COOKIE_MAX_AGE,
 } from "@/lib/auth";
 import { denemeAc, KILIT_MESAJI } from "@/lib/portal/guvenlik";
-import { tohumlaEgerBosse } from "@/lib/projects";
+import { tohumlaEgerBosse } from "@/lib/projects-db";
 
 const str = (fd: FormData, k: string, max = 500) =>
   String(fd.get(k) ?? "").trim().slice(0, max);
@@ -84,7 +85,7 @@ export async function saveProjectAction(fd: FormData) {
               ${data.image_url},${data.tags},${data.metrics},${data.accent},${data.sort_order},${data.published})
     `;
   }
-  revalidatePath("/");
+  veriTazele();
   revalidatePath("/panel");
 }
 
@@ -92,7 +93,7 @@ export async function deleteProjectAction(fd: FormData) {
   await guard();
   const id = Number(fd.get("id") || 0);
   if (id > 0) await sql!`DELETE FROM projects WHERE id=${id}`;
-  revalidatePath("/");
+  veriTazele();
   revalidatePath("/panel");
 }
 
@@ -100,7 +101,7 @@ export async function deleteProjectAction(fd: FormData) {
 export async function importSeedAction() {
   await guard();
   await tohumlaEgerBosse();
-  revalidatePath("/");
+  veriTazele();
   revalidatePath("/panel");
 }
 

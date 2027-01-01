@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import BlogListe, { blogListeMeta } from "@/components/blog/BlogListe";
 import { yazilar } from "@/lib/blog";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const generateMetadata = () => blogListeMeta("en");
 

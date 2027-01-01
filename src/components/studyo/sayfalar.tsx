@@ -8,7 +8,7 @@ import { getAtolye } from "@/lib/atolye";
 import { ATOLYE_SOZLUK, LOCALE } from "@/lib/atolye-dil";
 import type { DilKodu } from "@/lib/diller";
 import { hizmetler, hizmetYolu, wa } from "@/lib/hizmetler";
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { projeleriCevir } from "@/lib/proje-ceviri";
 import { hizmetGruplari, hizmetYoluSlug } from "@/lib/hizmet-rehberi";
 import { kirintiSemasi } from "@/lib/seo";

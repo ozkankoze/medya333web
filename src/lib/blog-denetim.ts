@@ -5,7 +5,7 @@ import type { BlogDil, BlogKaydi, YaziVerisi } from "@/lib/blog-tur";
 import { getAtolye } from "@/lib/atolye";
 import { tumHizmetler } from "@/lib/hizmet-rehberi";
 import { hizmetler } from "@/lib/hizmetler";
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { sektorler } from "@/lib/sektor";
 
 /** Denetimin karşılaştıracağı her şey: öteki yazılar, sitedeki yollar, referanslar. */

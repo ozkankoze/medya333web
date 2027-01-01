@@ -1,5 +1,3 @@
-import { sql, ensureSchema } from "./db";
-
 export type Project = {
   id: number;
   title: string;
@@ -297,7 +295,7 @@ export const seedProjects: Project[] = [
 ];
 
 /** Adresleri karşılaştırmak için sadeleştirir: protokol, www ve son / atılır. */
-function anahtarla(url: string): string {
+export function anahtarla(url: string): string {
   return (url || "")
     .trim()
     .toLowerCase()
@@ -310,67 +308,7 @@ function anahtarla(url: string): string {
  * Sitede artık gösterilmeyen referanslar (adrese göre).
  * Veritabanında kaydı dursa bile hiçbir sayfada görünmez.
  */
-const GIZLI = new Set(["ekedurunleri.com"]);
-
-export async function getProjects(
-  includeUnpublished = false
-): Promise<Project[]> {
-  if (!sql)
-    return includeUnpublished
-      ? seedProjects
-      : seedProjects.filter((p) => p.published);
-  try {
-    await ensureSchema();
-    const rows = includeUnpublished
-      ? await sql`SELECT * FROM projects ORDER BY sort_order ASC, id ASC`
-      : await sql`SELECT * FROM projects WHERE published = TRUE ORDER BY sort_order ASC, id ASC`;
-    if (!rows.length) {
-      return includeUnpublished
-        ? seedProjects
-        : seedProjects.filter((p) => p.published);
-    }
-
-    // Veritabanı asıl kaynak. Ama koda yeni bir referans eklendiğinde
-    // panele girilmeden de görünsün diye, veritabanında karşılığı
-    // olmayan seed kayıtlarını listeye ekliyoruz (adrese göre eşleştirme).
-    // Not: buradan gelen bir referansı panelden silersen koddan da
-    // silmen gerekir, yoksa tekrar görünür.
-    const dbRows = (rows as Project[]).filter(
-      (r) => includeUnpublished || !GIZLI.has(anahtarla(r.url))
-    );
-    const mevcut = new Set(dbRows.map((r) => anahtarla(r.url)));
-    const eksik = seedProjects.filter(
-      (p) => !mevcut.has(anahtarla(p.url)) && (includeUnpublished || p.published)
-    );
-
-    return [...dbRows, ...eksik].sort(
-      (a, b) => a.sort_order - b.sort_order || a.id - b.id
-    );
-  } catch (e) {
-    console.error("getProjects başarısız, seed verisine düşüldü:", e);
-    return seedProjects;
-  }
-}
-
-/**
- * Veritabanı boşsa koddaki referansları aktarır.
- * Böylece DATABASE_URL ilk bağlandığında liste bir anda boşalmaz.
- * Döndürdüğü sayı: kaç referans yazıldı (zaten doluysa 0).
- */
-export async function tohumlaEgerBosse(): Promise<number> {
-  if (!sql) return 0;
-  await ensureSchema();
-  const rows = await sql`SELECT COUNT(*)::int AS c FROM projects`;
-  if ((rows[0]?.c ?? 0) > 0) return 0;
-  for (const p of seedProjects) {
-    await sql`
-      INSERT INTO projects (title,url,category,description,image_url,tags,metrics,accent,sort_order,published)
-      VALUES (${p.title},${p.url},${p.category},${p.description},
-              ${p.image_url},${p.tags},${p.metrics},${p.accent},${p.sort_order},${p.published})
-    `;
-  }
-  return seedProjects.length;
-}
+export const GIZLI = new Set(["ekedurunleri.com"]);
 
 /** "E-Ticaret,SEO" -> ["E-Ticaret", "SEO"] */
 export function tagList(tags: string): string[] {

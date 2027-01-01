@@ -8,7 +8,7 @@ import { atolyeDilleri } from "@/lib/atolye-dil";
 import { hizmetler } from "@/lib/hizmetler";
 import { ucYol } from "@/lib/studyo-dil";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 /**
  * Sabit sayfaların içeriğinin en son değiştiği gün. Bir sayfanın metni

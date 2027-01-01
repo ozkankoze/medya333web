@@ -1,6 +1,6 @@
 import { ProjeDetay, detayMeta, detayYollari } from "@/components/atolye/sayfalar";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 export const generateStaticParams = detayYollari;
 
 type Props = { params: Promise<{ slug: string }> };

@@ -5,7 +5,7 @@ import { HizmetSemasi, hizmetMeta } from "@/components/studyo/HizmetAlani";
 import { SOZLUK } from "@/lib/diller";
 import { hizmetBul, hizmetler } from "@/lib/hizmetler";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 export const dynamicParams = false;
 
 type Props = { params: Promise<{ hizmet: string }> };

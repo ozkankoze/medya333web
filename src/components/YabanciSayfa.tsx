@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { getProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { mockupSrc } from "@/lib/mockup";
 import { prettyHost } from "@/lib/projects";
 import Cursor from "./Cursor";

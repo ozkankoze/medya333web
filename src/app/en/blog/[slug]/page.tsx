@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import YaziSayfasi, { digerYazilar, yaziMeta } from "@/components/blog/YaziSayfasi";
 import { yaziBul, yazilar } from "@/lib/blog";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 // Panelden ve otomasyondan gelen yazılar yeni bir dağıtım beklemeden açılır.
 export const dynamicParams = true;
 

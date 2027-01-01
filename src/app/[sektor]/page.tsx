@@ -4,13 +4,14 @@ import Cursor from "@/components/Cursor";
 import Chat from "@/components/Chat";
 import Footer from "@/components/Footer";
 import Menu from "@/components/studyo/Menu";
-import { getProjects, metricList, prettyHost } from "@/lib/projects";
+import { metricList, prettyHost } from "@/lib/projects";
+import { getProjects } from "@/lib/projects-db";
 import { sektorBul, sektorler } from "@/lib/sektor";
 import { hizmetSemasi, kirintiSemasi, sssSemasi } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { wa } from "@/lib/hizmetler";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 export const dynamicParams = false;
 
 export function generateStaticParams() {

@@ -20,7 +20,9 @@ export async function proxy(istek: NextRequest) {
   // İç adres dışarıdan açılmaz.
   if (slug === "portal") return NextResponse.rewrite(new URL("/_portal-yok", url), { status: 404 });
   const yonetim = slug === "panel";
-  if (!yonetim && !(ADRES_DESENI.test(slug) && (await portalAdresiVar(slug)))) return NextResponse.next();
+  // Tarayıcılar sayfa açarken bu başlığı gönderir, adres tarayan botların çoğu göndermez.
+  const kisi = istek.headers.get("sec-fetch-mode") === "navigate";
+  if (!yonetim && !(ADRES_DESENI.test(slug) && (await portalAdresiVar(slug, kisi)))) return NextResponse.next();
 
   const nonce = Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString("base64");
   const gelistirme = process.env.NODE_ENV === "development";
