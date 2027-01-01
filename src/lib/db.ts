@@ -1,4 +1,9 @@
-import { neon } from "@neondatabase/serverless";
+import { neon, neonConfig } from "@neondatabase/serverless";
+
+// Yerel geliştirme: adres bu bilgisayarı gösteriyorsa istekler
+// scripts/yerel-db.mjs'ye gider. Canlı Neon adresinde bu satırın etkisi yoktur.
+const yerel = /@(localhost|127\.0\.0\.1)(?::(\d+))?\//.exec(process.env.DATABASE_URL ?? "");
+if (yerel) neonConfig.fetchEndpoint = `http://127.0.0.1:${yerel[2] || 54433}/sql`;
 
 /**
  * Neon Postgres bağlantısı.

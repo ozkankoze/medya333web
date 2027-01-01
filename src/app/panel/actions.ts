@@ -11,6 +11,7 @@ import {
   COOKIE_NAME,
   COOKIE_MAX_AGE,
 } from "@/lib/auth";
+import { denemeAc, KILIT_MESAJI } from "@/lib/portal/guvenlik";
 import { tohumlaEgerBosse } from "@/lib/projects";
 
 const str = (fd: FormData, k: string, max = 500) =>
@@ -27,7 +28,12 @@ export async function loginAction(_prev: string | null, fd: FormData) {
   if (!process.env.ADMIN_PASSWORD) {
     return "ADMIN_PASSWORD ortam değişkeni tanımlı değil.";
   }
+  // Panel artık müşteri projelerini de koruduğu için deneme sayısı sınırlı.
+  // Veritabanı yanıt vermezse giriş eskisi gibi çalışır, panel kilitlenmez.
+  const deneme = sql ? await denemeAc("panel").catch(() => null) : null;
+  if (deneme && !deneme.izin) return KILIT_MESAJI;
   if (!checkPassword(pw)) return "Şifre hatalı.";
+  await deneme?.temizle().catch(() => null);
   const store = await cookies();
   store.set(COOKIE_NAME, makeToken(), {
     httpOnly: true,

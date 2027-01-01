@@ -9,6 +9,8 @@ const eskiPanel = process.env.ESKI_PANEL_URL?.trim();
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Yalnızca yerel geliştirmede görünen Next simgesi; alt menünün üstüne biniyordu.
+  devIndicators: false,
   async headers() {
     return [
       {

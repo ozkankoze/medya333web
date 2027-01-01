@@ -45,3 +45,7 @@ next-env.d.ts
 
 # SEO raporları: Search Console verisi içerir, herkese açık depoya girmez
 /seo-raporlari/
+
+# Müşteri portalı: yerel veritabanı, şifreler ve müşteriye özel planlar.
+# Depo herkese açık; bu klasör hiçbir zaman commit edilmez.
+/ozel/

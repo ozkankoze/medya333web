@@ -87,6 +87,9 @@ export default async function AdminPage() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <a href="/panel/portal" className="rounded-lg border border-line px-3.5 py-2 text-[13.5px] text-muted hover:text-ink">
+              Müşteri portalları
+            </a>
             <a href="/panel/blog" className="rounded-lg border border-line px-3.5 py-2 text-[13.5px] text-muted hover:text-ink">
               Blog
             </a>
